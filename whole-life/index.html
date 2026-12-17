@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>종신보장 상담 시뮬레이터 | 가족보장 · 환급 · 연금전환</title>
+<meta name="description" content="가족 필요 사망보장 진단, 종신보험 납입기간별 해지환급금 비교, 연금전환 시뮬레이션까지 한 화면에서 확인하는 상담용 계산기.">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M16 6.5 24 9.8v5.6c0 4-2.9 7.2-8 8.5-5.1-1.3-8-4.5-8-8.5V9.8l8-3.3Z' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M12.6 15.4 15 17.8l4.6-4.9' fill='none' stroke='%2360A5FA' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ============ Design tokens ============ */
+:root{
+  --white:#FFFFFF;
+  --bg:#F8FAFC;
+  --navy:#0F172A;
+  --navy-soft:#1E293B;
+  --slate:#64748B;
+  --slate-2:#475569;
+  --line:#E2E8F0;
+  --line-2:#EDF1F7;
+  --blue:#2563EB;
+  --blue-700:#1D4ED8;
+  --blue-50:#EFF6FF;
+  --blue-100:#DBEAFE;
+  --teal:#0F766E;
+  --teal-50:#ECFDF5;
+  --amber:#B45309;
+  --amber-50:#FFFBEB;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05);
+  --shadow-md:0 8px 24px -12px rgba(15,23,42,.18);
+  --r-lg:16px;
+  --r-md:12px;
+  --r-sm:10px;
+  --num:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--navy);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:14px;line-height:1.5;letter-spacing:-.011em;word-break:keep-all;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,p,figure{margin:0}
+button{font-family:inherit}
+input,select{font-family:inherit}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ============ Top bar ============ */
+.topbar{
+  position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(37,99,235,.35),transparent);
+}
+.topbar-in{max-width:1400px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{
+  width:34px;height:34px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(150deg,#0F172A 0%,#1E3A8A 100%);
+  display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 10px -4px rgba(15,23,42,.5);
+}
+.brand-mark svg{width:18px;height:18px;display:block}
+.brand-txt strong{display:block;font-size:14.5px;font-weight:750;letter-spacing:-.02em;white-space:nowrap}
+.brand-txt span{display:block;font-size:10.5px;color:var(--slate);letter-spacing:.01em;margin-top:1px;white-space:nowrap}
+.tabs{display:flex;gap:2px;margin-left:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  position:relative;border:0;background:transparent;cursor:pointer;
+  padding:9px 13px;border-radius:9px;font-size:13px;font-weight:600;color:var(--slate);
+  white-space:nowrap;display:flex;align-items:center;gap:7px;transition:color .16s,background .16s;
+}
+.tab .tno{font-size:10px;font-weight:700;color:#94A3B8;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.tab:hover{color:var(--navy);background:#F1F5F9}
+.tab.active{color:var(--navy);background:var(--blue-50)}
+.tab.active .tno{color:var(--blue)}
+.top-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.btn{
+  border:1px solid var(--line);background:#fff;color:var(--navy);
+  padding:9px 14px;border-radius:10px;font-size:12.8px;font-weight:650;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;transition:.16s;white-space:nowrap;
+}
+.btn:hover{border-color:#CBD5E1;background:#F8FAFC}
+.btn svg{width:15px;height:15px}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 1px 2px rgba(15,23,42,.2)}
+.btn.primary:hover{background:#1E293B;border-color:#1E293B}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.blue:hover{background:var(--blue-700);border-color:var(--blue-700)}
+.btn.sm{padding:6px 10px;font-size:11.8px;border-radius:8px}
+
+/* ============ Page shell ============ */
+.page{max-width:1400px;margin:0 auto;padding:20px 24px 72px}
+.profile{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:12px 16px;margin-bottom:18px;box-shadow:var(--shadow-sm);
+}
+.profile .plabel{font-size:11px;font-weight:700;letter-spacing:.08em;color:#94A3B8;text-transform:uppercase;margin-right:2px}
+.pfield{display:flex;align-items:center;gap:7px;background:#F8FAFC;border:1px solid var(--line);border-radius:9px;padding:6px 10px}
+.pfield label{font-size:11.5px;color:var(--slate);font-weight:600;white-space:nowrap}
+.pfield input{
+  border:0;background:transparent;outline:none;font-size:13.5px;font-weight:700;color:var(--navy);
+  width:74px;text-align:right;font-variant-numeric:tabular-nums;
+}
+.pfield input[type=text]{width:96px;text-align:left;font-weight:600}
+.pfield input:focus{color:var(--blue-700)}
+.pfield .pu{font-size:11px;color:var(--slate)}
+.privacy-chip{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--slate);background:#F8FAFC;border:1px dashed var(--line);padding:6px 11px;border-radius:999px}
+.privacy-chip svg{width:13px;height:13px;color:var(--teal)}
+
+.layout{display:grid;grid-template-columns:390px minmax(0,1fr);gap:20px;align-items:start}
+.panel{min-width:0;display:flex;flex-direction:column;gap:16px}
+.inputs{position:sticky;top:84px}
+@media(max-width:1120px){
+  .layout{grid-template-columns:1fr}
+  .inputs{position:static}
+}
+
+/* ============ Cards ============ */
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-sm);padding:18px 18px 16px;
+}
+.card.flush{padding:0;overflow:hidden}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card-head h3{font-size:14px;font-weight:750;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.card-head h3 .dot{width:5px;height:5px;border-radius:50%;background:var(--blue);flex:0 0 auto}
+.card-head .hint{font-size:11.5px;color:var(--slate);font-weight:500}
+.card-pad{padding:18px}
+.sec-title{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#94A3B8;margin:0 0 10px}
+
+/* ============ Form controls ============ */
+.field{margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field .lbl{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--slate-2);font-weight:600;margin-bottom:6px}
+.field .lbl small{font-weight:500;color:#94A3B8;font-size:11px}
+.inp{
+  display:flex;align-items:center;height:40px;padding:0 11px;
+  border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;transition:.15s;
+}
+.inp:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.inp input{
+  border:0;outline:none;background:transparent;width:100%;text-align:right;
+  font-size:14.5px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+}
+.inp .unit{font-size:11.5px;color:var(--slate);margin-left:7px;flex:0 0 auto;font-weight:600}
+.inp select{border:0;outline:none;background:transparent;font-size:13.5px;font-weight:650;color:var(--navy);width:100%}
+.inp .pre{font-size:11.5px;color:var(--slate);margin-right:6px;font-weight:600}
+
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:999px;
+  background:linear-gradient(90deg,var(--blue) var(--p,0%),#E2E8F0 var(--p,0%));
+  outline:none;margin:9px 0 4px;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:#fff;
+  border:2px solid var(--blue);box-shadow:0 1px 5px rgba(37,99,235,.35);cursor:grab;
+}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:2px solid var(--blue);cursor:grab}
+.range-row{display:flex;align-items:center;gap:10px}
+.range-row .rval{font-size:12px;color:var(--slate);min-width:56px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+
+.seg{display:inline-flex;padding:3px;background:#F1F5F9;border-radius:10px;gap:2px;flex-wrap:wrap}
+.seg button{
+  border:0;background:transparent;padding:6px 12px;border-radius:8px;
+  font-size:12.2px;font-weight:650;color:var(--slate);cursor:pointer;transition:.14s;
+}
+.seg button:hover{color:var(--navy)}
+.seg button.active{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(15,23,42,.1)}
+.seg.full{display:flex;width:100%}
+.seg.full button{flex:1;text-align:center}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row-chip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:650;
+  background:var(--blue-50);color:var(--blue-700);padding:4px 8px;border-radius:6px;
+}
+.chip.gray{background:#F1F5F9;color:var(--slate-2)}
+.chip.teal{background:var(--teal-50);color:var(--teal)}
+.chip.amber{background:var(--amber-50);color:var(--amber)}
+.chip button{border:0;background:transparent;color:inherit;cursor:pointer;font-size:11px;text-decoration:underline;padding:0}
+.divider{height:1px;background:var(--line-2);margin:16px 0}
+
+/* ============ KPI ============ */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:15px 16px 14px;box-shadow:var(--shadow-sm);min-width:0;
+}
+.kpi .k{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#94A3B8;display:flex;align-items:center;gap:5px}
+.kpi .v{font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-.028em;margin-top:7px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v small{font-size:13px;font-weight:700;color:var(--slate);margin-left:2px}
+.kpi .s{font-size:11.5px;color:var(--slate);margin-top:4px;font-weight:500}
+.kpi.hero{background:radial-gradient(120% 140% at 100% 0%,#1E3A8A 0%,#0F172A 58%);border-color:#0F172A;color:#fff}
+.kpi.hero .k{color:#93A7C4}
+.kpi.hero .v{color:#fff}
+.kpi.hero .v small{color:#C7D2E4}
+.kpi.hero .s{color:#A7B6CD}
+.kpi.accent{border-color:var(--blue-100);background:linear-gradient(180deg,#F8FBFF,#fff)}
+.kpi.accent .v{color:var(--blue-700)}
+
+/* ============ Meter ============ */
+.meter{height:8px;border-radius:999px;background:#EEF2F7;overflow:hidden;position:relative;margin-top:10px}
+.meter > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#3B82F6,#1D4ED8);transition:width .35s ease}
+.meter > i.warn{background:linear-gradient(90deg,#F59E0B,#D97706)}
+.meter > i.good{background:linear-gradient(90deg,#10B981,#047857)}
+.meter-legend{display:flex;justify-content:space-between;font-size:10.5px;color:#94A3B8;margin-top:6px;font-variant-numeric:tabular-nums}
+
+/* ============ Chart ============ */
+.chart-wrap{position:relative;width:100%}
+.chart-wrap svg{display:block;width:100%;height:auto;overflow:visible}
+.chart-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
+.chart-legend span{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--slate);font-weight:600}
+.chart-legend i{width:14px;height:3px;border-radius:2px;display:block}
+.chart-legend i.sq{height:10px;width:10px;border-radius:3px}
+.chart-note{font-size:11px;color:#94A3B8;margin-top:8px}
+
+/* ============ Breakdown ============ */
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:4px 0 14px;background:#F1F5F9}
+.stack i{display:block;height:100%}
+.legend-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+@media(max-width:600px){.legend-grid{grid-template-columns:1fr}}
+.lg-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line-2);font-size:12.5px}
+.lg-row:last-child{border-bottom:0}
+.lg-row .sw{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+.lg-row .nm{color:var(--slate-2);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg-row .vl{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lg-row.minus .vl{color:#B91C1C}
+.lg-row.total{border-top:1px solid var(--line);border-bottom:0;margin-top:2px;padding-top:10px}
+.lg-row.total .nm{font-weight:700;color:var(--navy)}
+
+/* ============ Table ============ */
+.tbl-scroll{overflow-x:auto;margin:0 -2px;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:100%}
+.tbl th{
+  font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#94A3B8;text-transform:uppercase;
+  text-align:right;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:9px 8px;border-bottom:1px solid var(--line-2);text-align:right;font-variant-numeric:tabular-nums;color:#334155;white-space:nowrap}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl td.hl{font-weight:750;color:var(--navy)}
+.tbl tr.mark td{background:#F8FAFC}
+.tbl .pos{color:var(--teal);font-weight:700}
+.tbl .neg{color:#B91C1C;font-weight:700}
+.tbl caption{caption-side:bottom;text-align:left;font-size:11px;color:#94A3B8;padding-top:8px}
+
+/* ============ Notes / callouts ============ */
+.note{
+  display:flex;gap:9px;background:#F8FAFC;border:1px solid var(--line);border-radius:var(--r-md);
+  padding:10px 12px;font-size:11.8px;line-height:1.6;color:var(--slate-2);
+}
+.note svg{width:14px;height:14px;flex:0 0 auto;margin-top:2px;color:#94A3B8}
+.note b{color:var(--navy);font-weight:700}
+.note.blue{background:var(--blue-50);border-color:var(--blue-100);color:#1E40AF}
+.note.blue svg{color:var(--blue)}
+.note.amber{background:var(--amber-50);border-color:#FDE68A;color:#92400E}
+.note.amber svg{color:var(--amber)}
+
+/* ============ Insight banner ============ */
+.insight{
+  background:linear-gradient(180deg,#F8FBFF,#fff);border:1px solid var(--blue-100);
+  border-left:3px solid var(--blue);border-radius:var(--r-md);padding:12px 14px;
+  font-size:12.8px;line-height:1.65;color:#1E293B;
+}
+.insight b{color:var(--blue-700);font-weight:750;font-variant-numeric:tabular-nums}
+.insight .lead{font-size:10.5px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:5px}
+
+/* ============ Point cards ============ */
+.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:980px){.points{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.points{grid-template-columns:1fr}}
+.point{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;transition:.16s}
+.point:hover{border-color:#CBD5E1;box-shadow:var(--shadow-md)}
+.point .tag{display:inline-block;font-size:10px;font-weight:750;letter-spacing:.06em;color:var(--blue);background:var(--blue-50);padding:3px 7px;border-radius:6px;margin-bottom:10px}
+.point h4{font-size:13.5px;font-weight:750;letter-spacing:-.015em;margin-bottom:7px}
+.point p{font-size:12px;line-height:1.62;color:var(--slate-2)}
+.point p + p{margin-top:6px}
+.point .kbd{font-size:11px;color:var(--slate);margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:8px}
+.point .kbd b{color:var(--navy);font-variant-numeric:tabular-nums}
+
+/* ============ Comparison columns ============ */
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.compare > div{padding:14px 15px;border-right:1px solid var(--line);background:#fff}
+.compare > div:last-child{border-right:0}
+.compare .ch{font-size:11px;font-weight:750;letter-spacing:.04em;color:var(--slate);text-transform:uppercase;margin-bottom:8px}
+.compare .cv{font-size:15px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.compare ul{margin:9px 0 0;padding:0;list-style:none;font-size:11.8px;color:var(--slate-2);line-height:1.75}
+.compare li{display:flex;gap:6px}
+.compare li::before{content:"·";color:#94A3B8}
+.compare .pick{background:linear-gradient(180deg,#F8FBFF,#fff);box-shadow:inset 0 3px 0 var(--blue)}
+@media(max-width:720px){.compare{grid-template-columns:1fr}.compare > div{border-right:0;border-bottom:1px solid var(--line)}.compare > div:last-child{border-bottom:0}}
+
+/* ============ Modal ============ */
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-back{position:absolute;inset:0;background:rgba(15,23,42,.42);backdrop-filter:blur(2px)}
+.modal-card{position:relative;background:#fff;border-radius:18px;width:100%;max-width:420px;box-shadow:0 24px 60px -20px rgba(15,23,42,.45);overflow:hidden}
+.modal-head{padding:18px 20px 0;display:flex;align-items:flex-start;justify-content:space-between}
+.modal-head h3{font-size:15px;font-weight:750}
+.modal-head p{font-size:11.8px;color:var(--slate);margin-top:4px}
+.modal-body{padding:16px 20px 4px}
+.modal-foot{padding:14px 20px 18px;display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--line-2);margin-top:8px;background:#FCFDFE}
+.icon-btn{border:0;background:transparent;color:#94A3B8;cursor:pointer;padding:4px;border-radius:6px;line-height:0}
+.icon-btn:hover{background:#F1F5F9;color:var(--navy)}
+
+/* ============ Footer ============ */
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:#94A3B8;line-height:1.7}
+.foot b{color:var(--slate);font-weight:650}
+
+/* ============ Views ============ */
+.view{display:none}
+.view.active{display:flex;flex-direction:column;gap:16px;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ============ Print report ============ */
+.report{display:none}
+@media(max-width:900px){
+  .topbar-in{height:auto;flex-wrap:wrap;padding:10px 16px;gap:8px 12px}
+  .brand{order:1}
+  .top-actions{order:2;margin-left:auto}
+  .tabs{order:3;flex:0 0 100%;width:100%;margin:0;padding:2px 0 4px;gap:4px}
+  .tab{padding:8px 11px;font-size:12.5px}
+  .page{padding:16px 16px 56px}
+  .profile{gap:8px;padding:10px 12px}
+  .privacy-chip{margin-left:0}
+  .kpis{gap:10px}
+  .kpi .v{font-size:19.5px}
+  .card{padding:16px 14px 14px}
+  .card-head h3{font-size:13.5px}
+  .legend-grid{gap:2px 14px}
+  .tbl{font-size:12px}
+  .tbl th{font-size:10px;padding:7px 6px}
+  .tbl td{padding:8px 6px}
+  .compare .cv{font-size:14px}
+  .points{grid-template-columns:1fr}
+  .insight{font-size:12.2px}
+}
+@media(max-width:520px){
+  .brand-txt span{display:none}
+  .btn{padding:8px 10px;font-size:12px}
+  .topbar-in{padding:9px 12px}
+  .brand-txt strong{font-size:13.5px}
+  .pfield{padding:5px 9px}
+  .pfield input{width:62px}
+  .kpi .v{font-size:18px}
+  .kpi{padding:13px 13px 12px}
+}
+@media(max-width:660px){
+  .tbl.cmp-tbl thead{display:none}
+  .tbl.cmp-tbl,.tbl.cmp-tbl tbody,.tbl.cmp-tbl tr,.tbl.cmp-tbl td{display:block;width:100%}
+  .tbl.cmp-tbl tr{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px}
+  .tbl.cmp-tbl tbody tr:last-child{margin-bottom:0}
+  .tbl.cmp-tbl td{border:0;padding:4px 0;text-align:right;white-space:normal;font-size:12.5px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .tbl.cmp-tbl td:first-child{text-align:left;font-weight:750;color:var(--navy);border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:4px}
+  .tbl.cmp-tbl td[data-label]::before{content:attr(data-label);color:#94A3B8;font-size:11px;font-weight:600}
+  .tbl.cmp-tbl td.cmp-desc{display:block;text-align:left}
+  .tbl.cmp-tbl td.cmp-desc::before{display:block;margin-bottom:2px}
+}
+@media print{
+  @page{size:A4 portrait;margin:9mm}
+  html,body{background:#fff !important}
+  body{font-size:9pt}
+  .topbar,.page,.foot,.modal,.toast{display:none !important}
+  .report{display:block;width:100%;color:#0F172A}
+  .rp-head{display:flex;align-items:flex-start;justify-content:space-between;padding-bottom:6pt;border-bottom:2.2pt solid #0F172A}
+  .rp-brand{display:flex;gap:8pt;align-items:center}
+  .rp-mark{width:27pt;height:27pt;border-radius:7pt;background:#0F172A;display:grid;place-items:center}
+  .rp-mark svg{width:15pt;height:15pt}
+  .rp-brand-t{font-size:15pt;font-weight:800;letter-spacing:-.02em;line-height:1.22}
+  .rp-brand-s{font-size:8pt;color:#64748B;margin-top:1.5pt}
+  .rp-date{font-size:8pt;color:#64748B;text-align:right;line-height:1.55;max-width:70mm}
+  .rp-date b{display:block;font-size:9.6pt;color:#0F172A;letter-spacing:-.01em}
+  .rp-client{display:flex;align-items:center;gap:9pt;margin:7pt 0;font-size:8.8pt;color:#475569;flex-wrap:wrap}
+  .rp-client b{color:#0F172A;font-size:10pt}
+  .rp-badge{font-size:7.2pt;font-weight:750;letter-spacing:.02em;color:#1D4ED8;background:#EFF6FF;border-radius:3.5pt;padding:2.4pt 6pt}
+  .rp-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6pt;margin-bottom:7pt}
+  .rp-kpi{border:.7pt solid #E2E8F0;border-radius:6pt;padding:6pt 7.5pt}
+  .rp-kpi.dark{background:#0F172A;border-color:#0F172A;color:#fff}
+  .rp-kpi .k{font-size:7pt;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#94A3B8}
+  .rp-kpi.dark .k{color:#93A7C4}
+  .rp-kpi .v{font-size:13.6pt;font-weight:800;letter-spacing:-.025em;margin-top:2.6pt;font-variant-numeric:tabular-nums}
+  .rp-kpi .s{font-size:7pt;color:#64748B;margin-top:1.6pt}
+  .rp-kpi.dark .s{color:#A7B6CD}
+  .rp-cols{display:grid;grid-template-columns:1fr 1fr;gap:10pt}
+  .rp-sec{margin-bottom:5pt}
+  .rp-sec h4{font-size:9pt;font-weight:800;letter-spacing:.01em;margin-bottom:5pt;display:flex;align-items:center;gap:5pt}
+  .rp-sec h4 .n{font-size:7.2pt;color:#2563EB;background:#EFF6FF;padding:2pt 5pt;border-radius:3pt;font-weight:800}
+  .rp-tbl{width:100%;border-collapse:collapse;font-size:8.4pt}
+  .rp-tbl th{font-size:7pt;color:#64748B;font-weight:700;text-align:right;padding:3.4pt 4pt;border-bottom:.7pt solid #E2E8F0}
+  .rp-tbl th:first-child,.rp-tbl td:first-child{text-align:left}
+  .rp-tbl td{padding:3.3pt 4pt;text-align:right;border-bottom:.55pt solid #EDF1F7;font-variant-numeric:tabular-nums}
+  .rp-tbl tr:last-child td{border-bottom:0}
+  .rp-tbl td.b{font-weight:750;color:#0F172A}
+  .rp-tbl tr.sum td{border-top:.7pt solid #E2E8F0;border-bottom:0;font-weight:800;color:#0F172A;padding-top:4.2pt}
+  .rp-note{font-size:7pt;line-height:1.55;color:#64748B;margin-top:4pt}
+  .rp-ck{list-style:none;margin:0;padding:0;font-size:7.6pt;line-height:1.52;color:#334155}
+  .rp-ck li{display:flex;gap:4pt;margin-bottom:2.6pt}
+  .rp-ck li::before{content:"\25AA";color:#2563EB;font-size:6.6pt;line-height:1.85}
+  .rp-ck b{color:#0F172A}
+  .rp-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6pt;margin-top:4pt}
+  .rp-strip > div{border:.7pt solid #E2E8F0;border-radius:5pt;padding:5.5pt 6.5pt;background:#FCFDFE}
+  .rp-strip .t{font-size:7pt;font-weight:700;color:#2563EB;letter-spacing:.03em}
+  .rp-strip .m{font-size:11pt;font-weight:800;margin-top:2pt;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .rp-strip .d{font-size:6.8pt;color:#64748B;margin-top:1.5pt}
+  .rp-chart{margin-top:2pt;border:.7pt solid #EDF1F7;border-radius:4pt;padding:3pt 4pt;background:#FCFDFE}
+  .rp-chart svg{width:100%;height:auto;display:block}
+  .rp-legend{display:flex;align-items:center;gap:9pt;font-size:6.8pt;color:#64748B;margin-top:2.5pt}
+  .rp-legend i{display:inline-block;vertical-align:middle;margin-right:3pt;border-radius:1pt}
+  .rp-legend i.ln{width:12pt;height:1.6pt;background:#2563EB}
+  .rp-legend i.ds{width:12pt;height:1.2pt;background:#CBD5E1}
+  .rp-legend .rt{margin-left:auto;color:#94A3B8}
+  .rp-foot{margin-top:5pt;padding-top:5pt;border-top:.6pt solid #E2E8F0;font-size:6.8pt;line-height:1.6;color:#8A97A8}
+  .rp-foot b{color:#475569}
+  .rp-sign{display:flex;align-items:flex-end;justify-content:space-between;margin-top:4pt;padding-top:4pt;border-top:.7pt solid #E2E8F0;font-size:8pt;color:#475569}
+  .rp-sign .who b{color:#0F172A;font-size:9pt;margin-right:6pt}
+  .rp-sign .sg{display:flex;align-items:flex-end;gap:6pt;font-size:7.4pt;color:#94A3B8}
+  .rp-sign .line{display:inline-block;width:110pt;border-bottom:.6pt solid #94A3B8;height:11pt}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6 20 6v6.2c0 4.4-3.2 7.9-8 9.2-4.8-1.3-8-4.8-8-9.2V6l8-3.4Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.6 12.2 11 14.6l4.6-4.8" stroke="#60A5FA" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <div class="brand-txt">
+        <strong>종신보장 상담 시뮬레이터</strong>
+        <span>가족보장 진단 · 환급 · 연금전환</span>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="상담 단계">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="need"><span class="tno">01</span>가족보장 진단</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="design"><span class="tno">02</span>환급·상품 비교</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="pension"><span class="tno">03</span>연금전환</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="points"><span class="tno">04</span>상담 포인트</button>
+    </nav>
+
+    <div class="top-actions">
+      <button class="btn" id="btnSettings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M4.6 20c.7-3.6 3.7-5.6 7.4-5.6s6.7 2 7.4 5.6" stroke-linecap="round"/></svg>
+        상담사 정보
+      </button>
+      <button class="btn primary" id="btnPrint" title="인쇄 창에서 PDF로 저장할 수도 있습니다">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 9V4h10v5M7 18H5.5A1.5 1.5 0 0 1 4 16.5v-5A1.5 1.5 0 0 1 5.5 10h13A1.5 1.5 0 0 1 20 11.5v5A1.5 1.5 0 0 1 18.5 18H17" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="14" width="10" height="6" rx="1.2"/></svg>
+        리포트 인쇄
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <!-- ================= SHARED PROFILE ================= -->
+  <div class="profile">
+    <span class="plabel">고객</span>
+    <div class="pfield"><label for="pName">이름</label><input type="text" id="pName" placeholder="고객" autocomplete="off"></div>
+    <div class="pfield"><label for="pAge">나이</label><input type="number" id="pAge" min="20" max="75" step="1" value="42"><span class="pu">세</span></div>
+    <div class="pfield" style="padding:4px 6px">
+      <div class="seg" id="genderSeg" role="group" aria-label="성별">
+        <button type="button" data-g="M" class="active">남</button>
+        <button type="button" data-g="F">여</button>
+      </div>
+    </div>
+    <div class="pfield"><label for="pIncome">연 소득</label><input type="text" inputmode="numeric" id="pIncome" data-min="0" data-max="100000" value="6000"><span class="pu">만원</span></div>
+    <span class="privacy-chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+      입력값은 이 브라우저에만 남습니다 · 서버 전송 없음
+    </span>
+  </div>
+
+  <!-- ============================================================
+       VIEW 1 · 가족보장 진단
+  ============================================================ -->
+  <section class="view active" id="view-need" role="tabpanel" aria-label="가족보장 진단">
+    <div class="layout">
+
+      <!-- inputs -->
+      <div class="panel inputs">
+        <div class="card">
+          <div class="card-head">
+            <h3><span class="dot"></span>고객 상황 입력</h3>
+            <span class="hint">만원 단위</span>
+          </div>
+
+          <div class="field">
+            <div class="lbl"><span>상황 프리셋</span><small>빠른 시작</small></div>
+            <div class="seg full" id="presetSeg" role="group" aria-label="상황 프리셋">
+              <button type="button" data-preset="young">30대 신혼</button>
+              <button type="button" data-preset="family" class="active">40대 가장</button>
+              <button type="button" data-preset="senior">50대 은퇴준비</button>
+            </div>
+          </div>
+          <div class="divider"></div>
+
+          <p class="sec-title">생활비 · 가족</p>
+          <div class="field">
+            <div class="lbl"><span>월 가계 생활비</span><small>부재 후 유지 기준</small></div>
+            <div class="inp"><input type="text" inputmode="numeric" id="nLiving" data-min="0" data-max="3000" value="350"><span class="unit">만원</span></div>
+            <input type="range" id="nLivingR" min="100" max="1000" step="10" value="350" aria-label="월 가계 생활비">
+          </div>
+          <div class="field">
+            <div class="lbl"><span>배우자 월 소득</span><small>없으면 0</small></div>
+            <div class="inp"><input type="text" inputmode="numeric" id="nSpouse" data-min="0" data-max="2000" value="150"><span class="unit">만원</span></div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <div class="lbl"><span>생활비 유지율</span></div>
+              <div class="inp"><input type="number" id="nKeep" min="0" max="100" step="5" value="70"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <div class="lbl"><span>막내 독립까지</span></div>
+              <div class="inp"><input type="number" id="nYears" min="0" max="40" step="1" value="20"><span class="unit">년</span></div>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <div class="lbl"><span>자녀 수</span></div>
+              <div class="inp"><input type="number" id="nKids" min="0" max="6" step="1" value="2"><span class="unit">명</span></div>
+            </div>
+            <div class="field">
+              <div class="lbl"><span>1인당 교육자금</span></div>
+              <div class="inp"><input type="text" inputmode="numeric" id="nEdu" data-min="0" data-max="30000" value="3000"><span class="unit">만원</span></div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <p class="sec-title">부채 · 정리자금</p>
+          <div class="field">
+            <div class="lbl"><span>주택담보대출 잔액</span></div>
+            <div class="inp"><input type="text" inputmode="numeric" id="nMortgage" data-min="0" data-max="300000" value="20000"><span class="unit">만원</span></div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <div class="lbl"><span>신용대출</span></div>
+              <div class="inp"><input type="text" inputmode="numeric" id="nCredit" data-min="0" data-max="100000" value="3000"><span class="unit">만원</span></div>
+            </div>
+            <div class="field">
+              <div class="lbl"><span>기타 부채</span></div>
+              <div class="inp"><input type="text" inputmode="numeric" id="nOther" data-min="0" data-max="100000" value="0"><span class="unit">만원</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <div class="lbl"><span>장례 · 의료 등 정리자금</span><small>통상 1,000만원</small></div>
+            <div class="inp"><input type="text" inputmode="numeric" id="nFinal" data-min="0" data-max="20000" value="1000"><span class="unit">만원</span></div>
+          </div>
+
+          <div class="divider"></div>
+          <p class="sec-title">현재 보유 · 가용 재원</p>
+          <div class="grid2">
+            <div class="field">
+              <div class="lbl"><span>일반사망보장</span></div>
+              <div class="inp"><input type="text" inputmode="numeric" id="nGeneral" data-min="0" data-max="300000" value="10000"><span class="unit">만원</span></div>
+            </div>
+            <div class="field">
+              <div class="lbl"><span>재해사망보장</span></div>
+              <div class="inp"><input type="text" inputmode="numeric" id="nAccident" data-min="0" data-max="300000" value="5000"><span class="unit">만원</span></div>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <div class="lbl"><span>재해 반영률</span></div>
+              <div class="inp"><input type="number" id="nAccRate" min="0" max="100" step="10" value="100"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <div class="lbl"><span>금융자산</span></div>
+              <div class="inp"><input type="text" inputmode="numeric" id="nAssets" data-min="0" data-max="300000" value="5000"><span class="unit">만원</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.2v.2M12 11v5" stroke-linecap="round"/></svg>
+          <span>생활비는 <b>“부재 후 배우자·자녀가 실제로 쓰는 금액”</b> 기준으로 넣습니다. 배우자 소득과 금융자산은 필요액에서 차감됩니다.</span>
+        </div>
+      </div>
+
+      <!-- outputs -->
+      <div class="panel">
+        <div class="kpis">
+          <div class="kpi">
+            <div class="k">필요 총 보장</div>
+            <div class="v" id="needKpiTotal">—</div>
+            <div class="s">생활비 + 교육 + 부채 + 정리자금</div>
+          </div>
+          <div class="kpi">
+            <div class="k">가용 재원</div>
+            <div class="v" id="needKpiAvail">—</div>
+            <div class="s">보유 보장 + 금융자산</div>
+          </div>
+          <div class="kpi hero">
+            <div class="k">부족 보장액</div>
+            <div class="v" id="needKpiGap">—</div>
+            <div class="s" id="needKpiGapSub">추가 준비가 필요한 금액</div>
+          </div>
+          <div class="kpi accent">
+            <div class="k">보장 충족률</div>
+            <div class="v" id="needKpiCover">—</div>
+            <div class="meter"><i id="needMeter" style="width:0%"></i></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3><span class="dot"></span>진단 요약</h3><span class="hint">상담 멘트로 바로 사용</span></div>
+          <div class="insight" id="needInsight">—</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3><span class="dot"></span>필요 보장 구성</h3><span class="hint">만원</span></div>
+          <div class="stack" id="needStack"></div>
+          <div class="legend-grid" id="needLegend"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3><span class="dot"></span>월 적정 보험료 가이드</h3><span class="hint" id="premHint">납입기간별 플랜 비교</span></div>
+          <div class="tbl-scroll">
+            <table class="tbl cmp-tbl">
+              <thead><tr><th>납입기간 플랜</th><th>완납 · 특징</th><th>월 보험료</th><th>연소득 대비</th></tr></thead>
+              <tbody id="premTbody"></tbody>
+            </table>
+          </div>
+          <div class="row-chip" id="premChips"></div>
+          <div class="note" style="margin-top:12px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5 21 20H3L12 3.5Z" stroke-linejoin="round"/><path d="M12 9.5v4.5M12 17v.2" stroke-linecap="round"/></svg>
+            <span>보험료는 <b>가정 단가</b>(40세 남 종신 1억당 월 19.5만원 수준)에 납입기간 계수를 곱해 계산한 참고값입니다. <b>납입기간이 짧을수록 월 부담은 커지고 총 납입액은 줄어듭니다.</b> 연소득 대비 부담률은 <b>10%를 적정선</b>으로 보고 표시했습니다. 실제 보험료는 상품·납입기간·특약·심사 결과에 따라 달라집니다.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3><span class="dot"></span>체크 포인트</h3></div>
+          <div class="points" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+            <div class="point">
+              <span class="tag">기간</span>
+              <h4>언제까지 버티게 할 것인가</h4>
+              <p>막내 독립까지를 기준으로 계산했습니다. 자녀가 어릴수록 필요액은 커지고, 독립 후에는 <b>부채와 정리자금</b>만 남습니다.</p>
+            </div>
+            <div class="point">
+              <span class="tag">순서</span>
+              <h4>생활비 → 부채 → 상속 순</h4>
+              <p>생활비는 매달 나가는 현금, 부채는 일시 상환, 상속재원은 마지막입니다. 우선순위를 바꾸면 같은 보험료로 체감이 달라집니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       VIEW 2 · 환급·상품 비교
+  ============================================================ -->
+  <section class="view" id="view-design" role="tabpanel" aria-label="환급·상품 비교" hidden>
+    <div class="layout">
+
+      <div class="panel inputs">
+        <div class="card">
+          <div class="card-head"><h3><span class="dot"></span>설계 조건</h3><span class="hint">만원 단위</span></div>
+
+          <div class="field">
+            <div class="lbl"><span>상품 유형</span><small>납입기간 프리셋</small></div>
+            <div class="seg full" id="productSeg" role="group" aria-label="상품 유형">
+              <button type="button" data-p="short5" class="active">5년납</button>
+              <button type="button" data-p="short7">7년납</button>
+              <button type="button" data-p="short10">10년납</button>
+              <button type="button" data-p="life20">20년납</button>
+            </div>
+            <div class="row-chip"><span class="chip gray" id="productName">단기납 종신 · 5년납</span></div>
+          </div>
+
+          <div class="field">
+            <div class="lbl"><span>사망보장 금액</span><small>진단 결과 적용 가능</small></div>
+            <div class="inp"><input type="text" inputmode="numeric" id="dCover" data-min="1000" data-max="300000" value="20000"><span class="unit">만원</span></div>
+            <div class="row-chip">
+              <span class="chip" id="gapChip">진단 부족액 —</span>
+              <button class="chip gray" type="button" id="btnApplyGap">적용</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="lbl"><span>월 납입액</span><small id="payMode">가정 단가 자동</small></div>
+            <div class="inp"><input type="text" inputmode="numeric" id="dPay" data-min="5" data-max="500" value="39"><span class="unit">만원</span></div>
+            <input type="range" id="dPayR" min="5" max="200" step="1" value="39" aria-label="월 납입액">
+            <div class="row-chip">
+              <span class="chip" id="payChip">1억당 월 —</span>
+              <button class="chip gray" type="button" id="btnApplyPrem">단가로 재계산</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="lbl"><span>적용 이율</span><small>공시이율 가정</small></div>
+            <div class="inp"><input type="number" id="dRate" min="1" max="5" step="0.1" value="2.5"><span class="unit">%</span></div>
+            <input type="range" id="dRateR" min="1" max="5" step="0.1" value="2.5" aria-label="적용 이율">
+          </div>
+
+          <div class="field">
+            <div class="lbl"><span>전환 · 은퇴 시점</span><small>연금전환 기준</small></div>
+            <div class="inp"><input type="number" id="dRetire" min="50" max="80" step="1" value="65"><span class="unit">세</span></div>
+          </div>
+
+          <div class="divider"></div>
+          <p class="sec-title">해지환급률 프리셋</p>
+          <div class="field">
+            <div class="lbl"><span>초기 해지공제 수준</span><small id="discHint">상품별 자동</small></div>
+            <div class="seg full" id="discSeg" role="group" aria-label="해지공제 수준">
+              <button type="button" data-d="auto" class="active">자동</button>
+              <button type="button" data-d="low">공제 적음</button>
+              <button type="button" data-d="high">공제 많음</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="note amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5 21 20H3L12 3.5Z" stroke-linejoin="round"/><path d="M12 9.5v4.5M12 17v.2" stroke-linecap="round"/></svg>
+          <span><b>예시 시뮬레이션입니다.</b> 환급금은 상품 약관·공시이율·경과기간에 따라 달라지며, 이 화면의 수치는 상담 설명용 가정값입니다.</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="kpis">
+          <div class="kpi">
+            <div class="k">월 납입</div>
+            <div class="v" id="dKpiPay">—</div>
+            <div class="s" id="dKpiPaySub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k">총 납입원금</div>
+            <div class="v" id="dKpiTotal">—</div>
+            <div class="s" id="dKpiTotalSub">—</div>
+          </div>
+          <div class="kpi accent">
+            <div class="k">납입완료 환급률</div>
+            <div class="v" id="dKpiRatio">—</div>
+            <div class="s" id="dKpiRatioSub">—</div>
+          </div>
+          <div class="kpi hero">
+            <div class="k">전환시점 환급금</div>
+            <div class="v" id="dKpiLump">—</div>
+            <div class="s" id="dKpiLumpSub">—</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3><span class="dot"></span>해지환급금 · 환급률 추이</h3><span class="hint" id="chartX">경과연수</span></div>
+          <div class="chart-wrap" id="designChart"></div>
+          <div class="chart-legend">
+            <span><i class="sq" style="background:#DBEAFE"></i>해지환급금</span>
+            <span><i style="background:#2563EB"></i>환급률(%)</span>
+            <span><i style="background:#CBD5E1"></i>납입원금</span>
+          </div>
+          <p class="chart-note">막대는 해지환급금, 파란 선은 납입원금 대비 환급률입니다. 납입완료 이후에도 적립금은 계속 운용됩니다.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3><span class="dot"></span>기간별 환급금</h3><span class="hint">납입원금 대비</span></div>
+          <div class="tbl-scroll">
+            <table class="tbl">
+              <thead><tr><th>시점</th><th>납입원금</th><th>해지환급금</th><th>환급률</th><th>차액</th></tr></thead>
+              <tbody id="mileTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3><span class="dot"></span>납입기간별 종신보험 비교</h3><span class="hint">같은 보장, 다른 납입구조</span></div>
+          <div class="tbl-scroll">
+            <table class="tbl cmp-tbl">
+              <thead id="cmpHead"></thead>
+              <tbody id="cmpTbody"></tbody>
+            </table>
+          </div>
+          <div class="note" style="margin-top:12px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.2v.2M12 11v5" stroke-linecap="round"/></svg>
+            <span id="cmpNote">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       VIEW 3 · 연금전환
+  ============================================================ -->
+  <section class="view" id="view-pension" role="tabpanel" aria-label="연금전환" hidden>
+    <div class="layout">
+
+      <div class="panel inputs">
+        <div class="card">
+          <div class="card-head"><h3><span class="dot"></span>전환 조건</h3><span class="hint">만원 단위</span></div>
+
+          <div class="field">
+            <div class="lbl"><span>전환 시점</span><small>해지환급금 기준</small></div>
+            <div class="inp"><input type="number" id="pStart" min="50" max="80" step="1" value="65"><span class="unit">세</span></div>
+            <div class="row-chip">
+              <span class="chip" id="pSourceChip">설계 탭 환급금 —</span>
+              <button class="chip gray" type="button" id="btnApplyLump">적용</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="lbl"><span>전환 재원</span><small>해지환급금 · 직접 입력</small></div>
+            <div class="inp"><input type="text" inputmode="numeric" id="pSource" data-min="100" data-max="300000" value="3000"><span class="unit">만원</span></div>
+          </div>
+
+          <div class="field">
+            <div class="lbl"><span>수령 방식</span></div>
+            <div class="seg full" id="pensionTypeSec" role="group" aria-label="수령 방식">
+              <button type="button" data-t="life" class="active">종신형</button>
+              <button type="button" data-t="c20">20년 확정</button>
+              <button type="button" data-t="c10">10년 확정</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="lbl"><span>운용 이율</span><small>연금 개시 후 적용</small></div>
+            <div class="inp"><input type="number" id="pRate" min="1" max="5" step="0.1" value="2.5"><span class="unit">%</span></div>
+            <input type="range" id="pRateR" min="1" max="5" step="0.1" value="2.5" aria-label="운용 이율">
+          </div>
+
+          <div class="divider"></div>
+          <p class="sec-title">비교 가정</p>
+          <div class="field">
+            <div class="lbl"><span>기대여명 가정</span><small>종신형 계산 기준</small></div>
+            <div class="inp" style="height:auto;padding:9px 11px">
+              <span style="font-size:12px;color:var(--slate);text-align:left;line-height:1.5">남 86세 · 여 90세<br><span style="font-size:10.5px">통계청 생명표 기반 참고값</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="note blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.2v.2M12 11v5" stroke-linecap="round"/></svg>
+          <span>종신보험을 해지하지 않고 <b>연금으로 전환</b>하면 사망보장을 줄이는 대신 평생 현금 흐름을 만들 수 있습니다. 전환 비율은 상품별로 50~100%까지 선택 가능한 경우가 많습니다.</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="kpis">
+          <div class="kpi hero">
+            <div class="k">예상 월 연금</div>
+            <div class="v" id="pKpiMonthly">—</div>
+            <div class="s" id="pKpiMonthlySub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k">연 수령액</div>
+            <div class="v" id="pKpiYear">—</div>
+            <div class="s">월 연금 × 12</div>
+          </div>
+          <div class="kpi">
+            <div class="k">총 수령액</div>
+            <div class="v" id="pKpiTotal">—</div>
+            <div class="s" id="pKpiTotalSub">—</div>
+          </div>
+          <div class="kpi accent">
+            <div class="k">재원 회수 시점</div>
+            <div class="v" id="pKpiBreak">—</div>
+            <div class="s" id="pKpiBreakSub">—</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3><span class="dot"></span>누적 수령액</h3><span class="hint">전환 재원 대비</span></div>
+          <div class="chart-wrap" id="pensionChart"></div>
+          <div class="chart-legend">
+            <span><i style="background:#2563EB"></i>누적 연금 수령액</span>
+            <span><i style="background:#94A3B8"></i>전환 재원</span>
+          </div>
+          <p class="chart-note" id="pensionChartNote">—</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3><span class="dot"></span>수령 방식별 비교</h3><span class="hint">같은 재원, 다른 지급</span></div>
+          <div class="tbl-scroll">
+            <table class="tbl">
+              <thead><tr><th>수령 방식</th><th>월 연금</th><th>지급 기간</th><th>총 수령액</th><th>재원 대비</th></tr></thead>
+              <tbody id="pTypeTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3><span class="dot"></span>선택 비교</h3><span class="hint">해지 · 유지 · 전환</span></div>
+          <div class="compare">
+            <div>
+              <div class="ch">종신보장 유지</div>
+              <div class="cv" id="cmpKeepLump">—</div>
+              <ul>
+                <li>사망보장 계속 유지</li>
+                <li>상속·정리자금 재원</li>
+                <li>현금 흐름은 없음</li>
+              </ul>
+            </div>
+            <div class="pick">
+              <div class="ch">연금전환 (종신형)</div>
+              <div class="cv" id="cmpPensionMonthly">—</div>
+              <ul>
+                <li>평생 월 현금 흐름</li>
+                <li>사망보장 축소·소멸</li>
+                <li>연금소득세 3.3~5.5%</li>
+              </ul>
+            </div>
+            <div>
+              <div class="ch">즉시 해지</div>
+              <div class="cv" id="cmpSurrender">—</div>
+              <ul>
+                <li>해지환급금 일시 수령</li>
+                <li>보장 완전 소멸</li>
+                <li>보험차익 비과세</li>
+              </ul>
+            </div>
+          </div>
+          <div class="note" style="margin-top:12px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.2v.2M12 11v5" stroke-linecap="round"/></svg>
+            <span>해지환급금의 보험차익은 비과세이지만, 연금으로 전환해 받으면 <b>연금소득세(70세 미만 5.5% · 70~80세 4.4% · 80세 이상 3.3%)</b>가 적용됩니다. 세율은 지급 개시 나이 기준입니다.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       VIEW 4 · 상담 포인트
+  ============================================================ -->
+  <section class="view" id="view-points" role="tabpanel" aria-label="상담 포인트" hidden>
+    <div class="panel">
+      <div class="card" style="background:linear-gradient(180deg,#0F172A,#16233B);border-color:#0F172A;color:#fff">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:10.5px;font-weight:750;letter-spacing:.1em;color:#93A7C4;text-transform:uppercase">Consulting Points</div>
+            <h2 style="font-size:20px;font-weight:800;letter-spacing:-.03em;margin-top:6px">상속세 재원과 유동성, 이 두 가지로 정리됩니다</h2>
+            <p style="font-size:12.5px;color:#A7B6CD;margin-top:6px">종신보험은 “남는 돈”이 아니라 <b style="color:#fff">세금을 낼 현금을 남기는 장치</b>로 설명할 때 가장 설득력이 있습니다.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span class="chip" style="background:rgba(255,255,255,.1);color:#DBEAFE">상속세 신고·납부 6개월</span>
+            <span class="chip" style="background:rgba(255,255,255,.1);color:#DBEAFE">최고세율 50%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="points">
+        <div class="point">
+          <span class="tag">상속세</span>
+          <h4>사망보험금도 상속재산입니다</h4>
+          <p>수익자를 지정해도 상속세 과세 대상에는 포함됩니다. 다만 수익자 고유재산으로 보아 <b>피상속인의 채무 변제 대상에서는 제외</b>되는 것이 원칙입니다.</p>
+          <p>공제는 일괄공제 5억, 배우자공제 최소 5억, 자녀 1인당 5천만원, 금융재산공제(금융재산의 20%, 최대 2억)로 구성됩니다.</p>
+          <div class="kbd"><span>세율</span><b>10 ~ 50%</b></div>
+        </div>
+
+        <div class="point">
+          <span class="tag">유동성</span>
+          <h4>세금은 6개월 안에 현금으로</h4>
+          <p>상속세 신고·납부 기한은 상속개시일이 속한 달의 말일부터 <b>6개월</b>(외국 거주 9개월)입니다. 부동산은 이 기간에 팔기 어렵습니다.</p>
+          <p>연부연납(10년)과 물납 제도가 있지만 요건과 가산금리가 붙습니다. 보험금은 심사 없이 바로 현금이 됩니다.</p>
+          <div class="kbd"><span>연부연납</span><b>최대 10년</b></div>
+        </div>
+
+        <div class="point">
+          <span class="tag">활용</span>
+          <h4>약관대출로 급한 현금 확보</h4>
+          <p>해지하지 않고 해지환급금 범위 안에서 대출이 가능합니다(통상 50~90%). 보장은 유지되지만 <b>이자가 붙고 미납 시 해지</b>될 수 있습니다.</p>
+          <p>일시적인 자금 사정에는 해지보다 약관대출이 유리하고, 장기적으로는 감액완납으로 보장을 줄여 유지하는 방법도 있습니다.</p>
+          <div class="kbd"><span>대출 한도</span><b>환급금의 50~90%</b></div>
+        </div>
+
+        <div class="point">
+          <span class="tag">설계</span>
+          <h4>계약자·수익자 설계</h4>
+          <p>수익자를 배우자·자녀로 지정하면 상속재산 분할 협의 없이 바로 지급됩니다. 상속인들이 받는 보험금은 <b>유류분 산정 기초재산에 포함</b>될 수 있어 금액 설계가 필요합니다.</p>
+          <p>미성년 자녀를 수익자로 두면 친권자가 대리 수령하므로, 성년 후 직접 받는 구조와 구분해 설명합니다.</p>
+          <div class="kbd"><span>지급</span><b>3영업일 내 원칙</b></div>
+        </div>
+
+        <div class="point">
+          <span class="tag">세제</span>
+          <h4>해지환급금은 비과세</h4>
+          <p>종신보험의 해지환급금에서 생기는 보험차익은 소득세가 부과되지 않습니다. 같은 돈을 예금·펀드에 두면 이자·배당에 15.4%가 붙습니다.</p>
+          <p>연금으로 전환해 받을 때만 연금소득세가 적용되므로, <b>“해지는 비과세, 연금은 저율 과세”</b>로 정리하면 이해가 빠릅니다.</p>
+          <div class="kbd"><span>보험차익</span><b>비과세</b></div>
+        </div>
+
+        <div class="point">
+          <span class="tag">주의</span>
+          <h4>재해사망 특약은 조건부</h4>
+          <p>재해사망보장은 재해로 사망했을 때만 지급되고, 질병 사망에는 일반사망보장이 지급됩니다. 필요보장 계산에서 재해분을 100%로 잡으면 과대평가가 됩니다.</p>
+          <p>진단 탭의 <b>재해 반영률</b>을 조정해 보수적으로 계산하는 것을 권합니다.</p>
+          <div class="kbd"><span>권장</span><b>재해 30~50% 반영</b></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3><span class="dot"></span>상속세 간이 추정</h3><span class="hint">참고용 · 공제 가정 적용</span></div>
+        <div class="layout" style="grid-template-columns:340px minmax(0,1fr);gap:22px">
+          <div>
+            <div class="field">
+              <div class="lbl"><span>부동산 · 기타 재산</span></div>
+              <div class="inp"><input type="text" inputmode="numeric" id="xEstate" data-min="0" data-max="500000" value="80000"><span class="unit">만원</span></div>
+            </div>
+            <div class="field">
+              <div class="lbl"><span>금융재산</span></div>
+              <div class="inp"><input type="text" inputmode="numeric" id="xFin" data-min="0" data-max="300000" value="20000"><span class="unit">만원</span></div>
+            </div>
+            <div class="field">
+              <div class="lbl"><span>사망보험금</span><small>설계 탭 보장금액</small></div>
+              <div class="inp"><input type="text" inputmode="numeric" id="xIns" data-min="0" data-max="300000" value="20000"><span class="unit">만원</span></div>
+            </div>
+            <div class="grid2">
+              <div class="field">
+                <div class="lbl"><span>배우자</span></div>
+                <div class="seg full" id="xSpouseSeg" role="group" aria-label="배우자 유무">
+                  <button type="button" data-s="1" class="active">있음</button>
+                  <button type="button" data-s="0">없음</button>
+                </div>
+              </div>
+              <div class="field">
+                <div class="lbl"><span>자녀 수</span></div>
+                <div class="inp"><input type="number" id="xKids" min="0" max="6" step="1" value="2"><span class="unit">명</span></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+              <div class="kpi"><div class="k">상속재산 총액</div><div class="v" id="xTotal">—</div><div class="s">재산 + 보험금</div></div>
+              <div class="kpi"><div class="k">공제 합계</div><div class="v" id="xDeduct">—</div><div class="s" id="xDeductSub">—</div></div>
+              <div class="kpi hero"><div class="k">추정 상속세</div><div class="v" id="xTax">—</div><div class="s" id="xTaxRate">—</div></div>
+            </div>
+            <div class="insight" style="margin-top:12px" id="xInsight">—</div>
+            <div class="note" style="margin-top:10px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.2v.2M12 11v5" stroke-linecap="round"/></svg>
+              <span>기초공제 2억 + 자녀공제 1인당 5천만원 + 배우자공제 최소 5억과 일괄공제 5억 중 큰 금액을 적용했습니다. 배우자공제 실제 한도는 법정상속분에 따라 달라지고, 신고세액공제 3%·장례비·채무는 반영하지 않았습니다.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3><span class="dot"></span>상담 흐름 제안</h3><span class="hint">4단계</span></div>
+        <div class="points" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+          <div class="point" style="padding:14px">
+            <div class="ch" style="font-size:10px;font-weight:800;color:var(--blue);letter-spacing:.06em">STEP 1</div>
+            <h4 style="margin-top:6px">가족 상황 확인</h4>
+            <p>생활비·대출·자녀 계획을 숫자로 받아냅니다.</p>
+          </div>
+          <div class="point" style="padding:14px">
+            <div class="ch" style="font-size:10px;font-weight:800;color:var(--blue);letter-spacing:.06em">STEP 2</div>
+            <h4 style="margin-top:6px">부족액 보여주기</h4>
+            <p>진단 탭에서 필요·보유·부족을 한 화면에.</p>
+          </div>
+          <div class="point" style="padding:14px">
+            <div class="ch" style="font-size:10px;font-weight:800;color:var(--blue);letter-spacing:.06em">STEP 3</div>
+            <h4 style="margin-top:6px">환급 구조 설명</h4>
+            <p>납입완료 시점 환급률과 상속 재원을 함께.</p>
+          </div>
+          <div class="point" style="padding:14px">
+            <div class="ch" style="font-size:10px;font-weight:800;color:var(--blue);letter-spacing:.06em">STEP 4</div>
+            <h4 style="margin-top:6px">은퇴 그림 제시</h4>
+            <p>연금전환으로 노후 현금 흐름까지 연결.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <b>고지</b> · 이 도구는 상담 설명을 돕기 위한 시뮬레이터입니다. 필요보장액·보험료·해지환급금·연금액은 입력한 가정값으로 계산한 추정치이며, 실제 계약 내용은 상품 약관, 공시이율, 인수심사 결과에 따라 달라집니다. 세금 관련 내용은 일반적인 기준을 정리한 것으로 개별 상황에 대한 세무 자문이 아닙니다. 모든 계산은 사용자의 브라우저에서만 실행되며 고객 정보는 외부로 전송되지 않습니다.
+  </footer>
+</main>
+
+<!-- ================= SETTINGS MODAL ================= -->
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal-back" data-close="1"></div>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3 id="settingsTitle">상담사 정보</h3>
+        <p>리포트 상단에 표시됩니다. 비워두면 인쇄물에 나오지 않습니다.</p>
+      </div>
+      <button class="icon-btn" data-close="1" aria-label="닫기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <div class="lbl"><span>상담사 이름</span></div>
+        <div class="inp"><input type="text" id="sName" placeholder="예: 김상담" style="text-align:left;font-weight:600"></div>
+      </div>
+      <div class="field">
+        <div class="lbl"><span>소속</span></div>
+        <div class="inp"><input type="text" id="sOrg" placeholder="예: OO지점" style="text-align:left;font-weight:600"></div>
+      </div>
+      <div class="field">
+        <div class="lbl"><span>연락처</span></div>
+        <div class="inp"><input type="text" id="sPhone" placeholder="예: 010-0000-0000" style="text-align:left;font-weight:600"></div>
+      </div>
+      <div class="note" style="margin-top:4px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+        <span>입력한 정보는 이 브라우저에만 저장되며 외부로 전송되지 않습니다.</span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn sm" id="btnResetAll" type="button">입력값 초기화</button>
+      <button class="btn primary sm" id="btnSaveSettings" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PRINT REPORT ================= -->
+<article class="report" id="report" aria-hidden="true"></article>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   0. 유틸
+============================================================ */
+var $ = function(s,r){ return (r||document).querySelector(s); };
+var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+var clamp = function(v,a,b){ return Math.min(b, Math.max(a, v)); };
+var num = function(v){ var n = parseFloat(String(v).replace(/,/g,'')); return isFinite(n) ? n : 0; };
+var MONEY = {nLiving:1,nSpouse:1,nEdu:1,nMortgage:1,nCredit:1,nOther:1,nFinal:1,nGeneral:1,nAccident:1,nAssets:1,dCover:1,dPay:1,pSource:1,xEstate:1,xFin:1,xIns:1,pIncome:1};
+var fmtInt = function(v){ return Math.round(num(v)).toLocaleString('ko-KR'); };
+
+/* 만원 단위 → "1억 2,300만" */
+function fmtM(v){
+  v = num(v);
+  var sign = v < 0 ? '-' : ''; v = Math.abs(v);
+  var eok = Math.floor(v/10000), man = v%10000;
+  var manStr = (!eok && man < 10) ? String(Math.round(man*10)/10) : Math.round(man).toLocaleString('ko-KR');
+  if(eok && Math.round(man) > 0) return sign + eok + '억 ' + manStr + '만';
+  if(eok) return sign + eok + '억';
+  return sign + manStr + '만';
+}
+/* 만원 단위 → "8.63억" / "3,280만" (KPI용) */
+function kpiM(v){
+  v = num(v);
+  if(v >= 10000){
+    var e = v/10000;
+    var s = e >= 10 ? e.toFixed(1) : e.toFixed(2);
+    return s.replace(/\.?0+$/,'') + '억';
+  }
+  return Math.round(v).toLocaleString('ko-KR') + '만';
+}
+function pct(v,d){ return (isFinite(v)? v : 0).toFixed(d===undefined?0:d) + '%'; }
+function won(n){ return Math.round(num(n)).toLocaleString('ko-KR'); }
+
+/* ============================================================
+   1. 상태 · 기본값
+============================================================ */
+var DEFAULTS = {
+  profile:{ name:'', age:42, gender:'M', income:6000 },
+  need:{ living:350, spouse:150, keep:70, years:20, kids:2, edu:3000,
+         mortgage:20000, credit:3000, other:0, final:1000,
+         general:10000, accident:5000, accRate:100, assets:5000 },
+  design:{ product:'short5', cover:10000, pay:47, rate:2.5, retire:65, disc:'auto' },
+  pension:{ start:65, source:3000, type:'life', rate:2.5 },
+  tax:{ estate:80000, fin:20000, ins:10000, spouse:1, kids:2 },
+  ui:{ tab:'need', payAuto:true, sourceAuto:true, insAuto:true, activePreset:'family' }
+};
+var S = JSON.parse(JSON.stringify(DEFAULTS));
+
+/* 상품 프리셋: 납입기간 · 적립비중(사업비·위험보험료 차감 후) · 초기 해지공제 */
+var PRODUCTS = {
+  short5:{ label:'단기납 종신 · 5년납', years:5, sav:0.86, start:0.30, factor:2.15, disc:'low' },
+  short7:{ label:'단기납 종신 · 7년납', years:7, sav:0.88, start:0.26, factor:1.75, disc:'low' },
+  short10:{ label:'단기납 종신 · 10년납', years:10, sav:0.90, start:0.24, factor:1.42, disc:'mid' },
+  life20:{ label:'일반 종신 · 20년납', years:20, sav:0.72, start:0.16, factor:1.00, disc:'high' }
+};
+
+/* 가정 단가: 1억당 월 보험료(만원) — 20년납 종신 기준 */
+var UNIT_AGES = [30,35,40,45,50,55];
+var UNIT = {
+  M:{ wl:[12.5,15.5,19.5,25.0,33.0,46.0] },
+  F:{ wl:[9.8,12.0,15.0,19.5,26.0,36.0] }
+};
+function unitInterp(arr, age){
+  if(age <= UNIT_AGES[0]) return arr[0];
+  if(age >= UNIT_AGES[UNIT_AGES.length-1]) return arr[arr.length-1];
+  for(var i=0;i<UNIT_AGES.length-1;i++){
+    if(age >= UNIT_AGES[i] && age <= UNIT_AGES[i+1]){
+      var r = (age-UNIT_AGES[i])/(UNIT_AGES[i+1]-UNIT_AGES[i]);
+      return arr[i] + (arr[i+1]-arr[i])*r;
+    }
+  }
+  return arr[arr.length-1];
+}
+function unitWL(){ return unitInterp(UNIT[S.profile.gender].wl, S.profile.age); }
+function payFor(cover, productKey){
+  var p = PRODUCTS[productKey] || PRODUCTS.short5;
+  var v = (cover/10000) * unitWL() * p.factor;
+  return Math.max(1, Math.round(v));
+}
+
+/* ============================================================
+   2. 계산
+============================================================ */
+function calcNeed(){
+  var n = S.need;
+  var years = clamp(num(n.years),0,40);
+  var living = num(n.living)*12*years*clamp(num(n.keep),0,100)/100;
+  var spouseInc = num(n.spouse)*12*years;
+  var netLiving = Math.max(0, living - spouseInc);
+  var edu = clamp(num(n.kids),0,6) * num(n.edu);
+  var debt = num(n.mortgage)+num(n.credit)+num(n.other);
+  var fin = num(n.final);
+  var total = netLiving + edu + debt + fin;
+  var existing = num(n.general) + num(n.accident)*clamp(num(n.accRate),0,100)/100;
+  var assets = num(n.assets);
+  var avail = existing + assets;
+  var gap = Math.max(0, total - avail);
+  var cover = total > 0 ? clamp(avail/total*100, 0, 100) : 100;
+  return { living:living, spouseInc:spouseInc, netLiving:netLiving, edu:edu, debt:debt,
+           fin:fin, total:total, existing:existing, assets:assets, avail:avail, gap:gap, cover:cover, years:years };
+}
+
+function refundSeries(prod, pay, rate, startAge, retireAge, disc){
+  var n = prod.years, sav = prod.sav;
+  var base = prod.start;
+  var startF = disc === 'low' ? base*0.82 : disc === 'high' ? base*1.4 : base;
+  startF = clamp(startF, 0.08, 0.62);
+  var horizon = Math.max(n, Math.min(40, Math.max(1, retireAge - startAge)));
+  var i = rate/100/12;
+  var v = 0, out = [];
+  for(var m=1; m<=horizon*12; m++){
+    v = v*(1+i);
+    if(m <= n*12) v += pay*sav;
+    if(m % 12 === 0){
+      var y = m/12;
+      var f = y >= n ? 1 : (startF + (1-startF)*Math.pow(y/n, 0.85));
+      var refund = v*f;
+      var paid = pay*Math.min(y,n)*12;
+      out.push({ y:y, refund:refund, paid:paid, ratio: paid>0 ? refund/paid*100 : 0 });
+    }
+  }
+  return out;
+}
+
+function designResult(){
+  var prod = PRODUCTS[S.design.product] || PRODUCTS.short5;
+  var pay = Math.max(1, num(S.design.pay));
+  var rate = clamp(num(S.design.rate),0.5,6);
+  var age = clamp(num(S.profile.age),20,75);
+  var retire = clamp(num(S.design.retire), age+1, 90);
+  var pHorizon = clamp(num(S.pension.start),45,85);
+  var series = refundSeries(prod, pay, rate, age, Math.max(retire, pHorizon), S.design.disc);
+  var atN = series[Math.min(prod.years, series.length)-1];
+  var last = series[Math.min(retire-age, series.length)-1];
+  var totalPaid = pay*prod.years*12;
+  return { prod:prod, pay:pay, rate:rate, age:age, retire:retire, series:series,
+           atN:atN, last:last, totalPaid:totalPaid,
+           lump:last.refund, lumpAge:retire, cover:S.design.cover };
+}
+
+function pensionCalc(lump, startAge, type, rate){
+  var i = rate/100/12;
+  var lifeAge = S.profile.gender === 'M' ? 86 : 90;
+  var months = type === 'life' ? Math.round((lifeAge - startAge)*12)
+             : type === 'c20' ? 240 : 120;
+  months = Math.max(12, months);
+  var a = (1 - Math.pow(1+i, -months))/i * (1+i);
+  var monthly = (lump/a) * 0.96;      /* 사업비·위험률 반영 계수 */
+  var total = monthly*months;
+  var breakMonths = monthly > 0 ? lump/monthly : months;
+  return { months:months, monthly:monthly, total:total, factor:a,
+           breakYears:breakMonths/12, breakAge: startAge + breakMonths/12,
+           lifeAge:lifeAge };
+}
+
+function taxCalc(){
+  var t = S.tax;
+  var total = num(t.estate)+num(t.fin)+num(t.ins);
+  var itemized = 20000 + 5000*clamp(num(t.kids),0,6) + (num(t.spouse)? 50000 : 0);
+  var ded = Math.max(50000, itemized);
+  var taxable = Math.max(0, total-ded);
+  var tax = 0, rate = 0;
+  if(taxable <= 10000){ rate=10; tax = taxable*0.10; }
+  else if(taxable <= 50000){ rate=20; tax = taxable*0.20 - 1000; }
+  else if(taxable <= 100000){ rate=30; tax = taxable*0.30 - 6000; }
+  else if(taxable <= 300000){ rate=40; tax = taxable*0.40 - 16000; }
+  else { rate=50; tax = taxable*0.50 - 46000; }
+  tax = Math.max(0, tax);
+  return { total:total, ded:ded, itemized:itemized, taxable:taxable, tax:tax, rate:rate };
+}
+
+/* ============================================================
+   3. 차트
+============================================================ */
+function svgWrap(inner, w, h, label){
+  return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+(label||'차트')+'" preserveAspectRatio="none" style="height:auto">'+inner+'</svg>';
+}
+
+function chartDesign(d){
+  var series = d.series;
+  if(!series.length) return '';
+  var W=780, H=300, pl=62, pr=50, pt=16, pb=30;
+  var iw = W-pl-pr, ih = H-pt-pb;
+  var maxRef = 1, maxRatio = 110, maxPaid = 1;
+  series.forEach(function(s){
+    maxRef = Math.max(maxRef, s.refund);
+    maxPaid = Math.max(maxPaid, s.paid);
+    maxRatio = Math.max(maxRatio, s.ratio);
+  });
+  maxRef = Math.max(maxRef, maxPaid)*1.12;
+  maxRatio = Math.ceil(maxRatio/20)*20;
+  var n = series.length;
+  var bw = iw/n;
+  var g = '', bars = '', ratioPts = [], paidPts = [], xlab = '';
+  for(var k=0;k<=4;k++){
+    var y = pt + ih - ih*k/4;
+    g += '<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="#EEF2F7" stroke-width="1"/>';
+    g += '<text x="'+(pl-9)+'" y="'+(y+3.5)+'" text-anchor="end" font-size="10" fill="#94A3B8">'+kpiM(maxRef*k/4)+'</text>';
+    g += '<text x="'+(W-pr+9)+'" y="'+(y+3.5)+'" text-anchor="start" font-size="10" fill="#94A3B8">'+Math.round(maxRatio*k/4)+'%</text>';
+  }
+  series.forEach(function(s,idx){
+    var x = pl + iw*idx/n;
+    var hgt = ih*s.refund/maxRef;
+    var w = Math.max(3, bw*0.62);
+    bars += '<rect x="'+(x+(bw-w)/2)+'" y="'+(pt+ih-hgt)+'" width="'+w+'" height="'+Math.max(0,hgt)+'" rx="2" fill="#DBEAFE" stroke="#BFDBFE" stroke-width=".8"/>';
+    ratioPts.push([x+bw/2, pt+ih-ih*s.ratio/maxRatio]);
+    paidPts.push([x+bw/2, pt+ih-ih*s.paid/maxRef]);
+    var step = n<=10 ? 1 : 5;
+    var isLast = idx===n-1;
+    if(s.y%step===0 || (isLast && s.y%step>=3)){
+      var anx = isLast ? 'end' : 'middle';
+      var lx = isLast ? (x+bw-2) : (x+bw/2);
+      xlab += '<text x="'+lx+'" y="'+(H-10)+'" text-anchor="'+anx+'" font-size="10" fill="#94A3B8">'+s.y+'년</text>';
+    }
+  });
+  function path(pts){
+    return pts.map(function(p,i){ return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1); }).join(' ');
+  }
+  var paidLine = '<path d="'+path(paidPts)+'" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="4 3"/>';
+  var ratioLine = '<path d="'+path(ratioPts)+'" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linejoin="round"/>';
+  var dots = '';
+  [d.prod.years, n].forEach(function(yy, i){
+    if(yy>n) return;
+    var idx = yy-1, s = series[idx];
+    var p = ratioPts[idx];
+    if(!s || !p) return;
+    if(window.innerWidth < 640) return;
+    var lbl = (i===0?'납입완료 ':'전환 ')+Math.round(s.ratio)+'%';
+    var ly = Math.max(pt+10, p[1]-10);
+    var anchor = (i===1 || idx>=n-2) ? 'end' : 'start';
+    var lxTxt = anchor==='end' ? p[0]-4 : p[0]+4;
+    dots += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.4" fill="#fff" stroke="#2563EB" stroke-width="2"/>';
+    dots += '<text x="'+lxTxt.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+anchor+'" font-size="10.5" font-weight="700" fill="#1D4ED8">'+lbl+'</text>';
+  });
+  var axis = '<line x1="'+pl+'" x2="'+pl+'" y1="'+pt+'" y2="'+(pt+ih)+'" stroke="#E2E8F0"/>';
+  return svgWrap(g+axis+bars+paidLine+ratioLine+dots+xlab, W, H, '해지환급금과 환급률 추이');
+}
+
+function chartPension(lump, p, startAge){
+  var W=780, H=280, pl=62, pr=24, pt=18, pb=32;
+  var iw=W-pl-pr, ih=H-pt-pb;
+  var totalYears = p.months/12;
+  var steps = 60;
+  var pts = [], maxV = Math.max(lump, p.total);
+  for(var k=0;k<=steps;k++){
+    var yr = totalYears*k/steps;
+    var paidMonths = Math.min(p.months, yr*12);
+    var cum = p.monthly*paidMonths;
+    var x = pl + iw*k/steps;
+    var y = pt + ih - ih*cum/(maxV*1.1);
+    pts.push([x,y]);
+  }
+  var g='', xl='';
+  for(var k=0;k<=4;k++){
+    var y = pt + ih - ih*k/4;
+    g += '<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="#EEF2F7"/>';
+    g += '<text x="'+(pl-9)+'" y="'+(y+3.5)+'" text-anchor="end" font-size="10" fill="#94A3B8">'+kpiM(maxV*1.1*k/4)+'</text>';
+  }
+  var ageTicks = 5, span = totalYears;
+  for(var a=0;a<=ageTicks;a++){
+    var age = startAge + span*a/ageTicks;
+    var x = pl + iw*a/ageTicks;
+    xl += '<text x="'+x+'" y="'+(H-10)+'" text-anchor="middle" font-size="10" fill="#94A3B8">'+Math.round(age)+'세</text>';
+  }
+  var lumpY = pt + ih - ih*lump/(maxV*1.1);
+  var lumpLine = '<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+lumpY+'" y2="'+lumpY+'" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5 4"/>'+
+    '<text x="'+(W-pr-2)+'" y="'+(lumpY-6)+'" text-anchor="end" font-size="10" fill="#64748B">전환 재원 '+fmtM(lump)+'</text>';
+  var beX = pl + iw*Math.min(1, Math.max(0, (p.breakAge-startAge)/totalYears));
+  var beMark = '<line x1="'+beX.toFixed(1)+'" x2="'+beX.toFixed(1)+'" y1="'+lumpY+'" y2="'+(pt+ih)+'" stroke="#2563EB" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>'+
+    '<circle cx="'+beX.toFixed(1)+'" cy="'+lumpY+'" r="3" fill="#fff" stroke="#2563EB" stroke-width="2"/>'+
+    '<text x="'+(beX+6).toFixed(1)+'" y="'+(lumpY+13)+'" font-size="10" font-weight="700" fill="#1D4ED8">회수 '+Math.round(p.breakAge)+'세</text>';
+  var dpath = pts.map(function(p2,i){ return (i?'L':'M')+p2[0].toFixed(1)+' '+p2[1].toFixed(1); }).join(' ');
+  var area = dpath+' L '+pts[pts.length-1][0].toFixed(1)+' '+(pt+ih)+' L '+pts[0][0].toFixed(1)+' '+(pt+ih)+' Z';
+  return svgWrap(
+    '<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563EB" stop-opacity=".18"/><stop offset="100%" stop-color="#2563EB" stop-opacity="0"/></linearGradient></defs>'+
+    g+lumpLine+beMark+'<path d="'+area+'" fill="url(#pg)"/><path d="'+dpath+'" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linejoin="round"/>'+xl,
+    W,H,'연금 누적 수령액');
+}
+
+/* ============================================================
+   4. 렌더 · 진단 탭
+============================================================ */
+function renderNeed(){
+  var r = calcNeed();
+  $('#needKpiTotal').textContent = kpiM(r.total);
+  $('#needKpiAvail').textContent = kpiM(r.avail);
+  $('#needKpiGap').textContent = kpiM(r.gap);
+  $('#needKpiGapSub').textContent = r.gap>0 ? '추가로 준비해야 할 사망보장' : '현재 보장으로 충족됩니다';
+  $('#needKpiCover').textContent = pct(r.cover,0);
+  var m = $('#needMeter');
+  m.style.width = clamp(r.cover,0,100)+'%';
+  m.className = r.cover>=100 ? 'good' : r.cover>=60 ? '' : 'warn';
+
+  var name = S.profile.name ? S.profile.name : '고객';
+  var totalTxt = fmtM(r.total), gapTxt = fmtM(r.gap);
+  $('#needInsight').innerHTML =
+    '<span class="lead">상담 멘트</span>'+
+    (r.gap > 0
+      ? name+' 님은 <b>'+S.profile.age+'세 '+ (S.profile.gender==='M'?'남성':'여성') +'</b>, 막내 독립까지 <b>'+r.years+'년</b> 동안 월 <b>'+won(S.need.living)+'만원</b> 생활비와 대출 <b>'+fmtM(r.debt)+'</b>을 감당해야 합니다. '+
+        '필요 보장 <b>'+totalTxt+'</b>에서 현재 보장·자산 <b>'+fmtM(r.avail)+'</b>을 빼면 <b>'+gapTxt+'</b>이 부족합니다.'
+      : name+' 님은 필요 보장 <b>'+totalTxt+'</b> 대비 보유 재원 <b>'+fmtM(r.avail)+'</b>으로 <b>이미 충족</b> 상태입니다. '+
+        '대신 상속세 재원과 은퇴 현금 흐름 관점에서 종신보장 활용을 검토할 수 있습니다.');
+
+  /* 구성 */
+  var parts = [
+    {k:'생활비 지원', v:r.netLiving, c:'#2563EB'},
+    {k:'자녀 교육', v:r.edu, c:'#60A5FA'},
+    {k:'부채 상환', v:r.debt, c:'#93C5FD'},
+    {k:'정리자금', v:r.fin, c:'#CBD5E1'}
+  ];
+  var stackHtml = parts.map(function(p){
+    if(p.v<=0 || r.total<=0) return '';
+    return '<i style="width:'+(p.v/r.total*100).toFixed(2)+'%;background:'+p.c+'"></i>';
+  }).join('');
+  $('#needStack').innerHTML = stackHtml || '<i style="width:100%;background:#F1F5F9"></i>';
+
+  var legend = parts.map(function(p){
+    return '<div class="lg-row"><span class="sw" style="background:'+p.c+'"></span><span class="nm">'+p.k+'</span><span class="vl">'+fmtM(p.v)+'</span></div>';
+  }).join('');
+  legend += '<div class="lg-row total"><span class="sw" style="background:#0F172A"></span><span class="nm">필요 총 보장</span><span class="vl">'+fmtM(r.total)+'</span></div>';
+  legend += '<div class="lg-row minus"><span class="sw" style="background:#FCA5A5"></span><span class="nm">보유 사망보장</span><span class="vl">−'+fmtM(r.existing)+'</span></div>';
+  legend += '<div class="lg-row minus"><span class="sw" style="background:#FCA5A5"></span><span class="nm">금융자산</span><span class="vl">−'+fmtM(r.assets)+'</span></div>';
+  legend += '<div class="lg-row total"><span class="sw" style="background:#2563EB"></span><span class="nm">부족 보장액</span><span class="vl">'+fmtM(r.gap)+'</span></div>';
+  $('#needLegend').innerHTML = legend;
+
+  /* 보험료 가이드 — 종신보험 납입기간별 플랜 */
+  var gap = r.gap;
+  var base = gap > 0 ? gap : 10000;          /* 보장 충족 시 1억 기준 참고 */
+  var inc = num(S.profile.income);            /* 0이면 부담률 미산출 */
+  var GRID = [
+    {k:'life20',  n:'① 20년납 표준형',      d:'20년 완납 · 월 부담 최소'},
+    {k:'short10', n:'② 10년납 균형형',      d:'10년 완납 · 부담과 환급의 균형'},
+    {k:'short7',  n:'③ 7년납 단기납',       d:'7년 완납 · 속도와 부담 절충'},
+    {k:'short5',  n:'④ 5년납 단기납 집중형', d:'5년 완납 · 완납 후 환급률 우선'}
+  ];
+  var rows = GRID.map(function(g){
+    var prod = PRODUCTS[g.k];
+    var pay = payFor(base, g.k);
+    return { n:g.n, d:g.d, pay:pay, total:pay*prod.years*12, ratio: inc>0 ? pay*12/inc*100 : null };
+  });
+  /* 추천: 연 부담률 10% 이하 중 가장 빨리 완납되는 플랜 (없으면 20년납) */
+  var pickRow = rows[0];
+  for(var pi=rows.length-1; pi>=0; pi--){ if(rows[pi].ratio !== null && rows[pi].ratio <= 10){ pickRow = rows[pi]; break; } }
+  $('#premTbody').innerHTML = rows.map(function(row){
+    var cls = row.ratio === null ? '' : (row.ratio>10 ? 'neg' : 'pos');
+    var ratioTxt = row.ratio === null ? '—' : row.ratio.toFixed(1)+'%';
+    var isPick = row === pickRow;
+    return '<tr class="'+(isPick?'mark':'')+'"><td class="hl">'+row.n+(isPick?' <span style="font-size:10px;color:#2563EB;margin-left:3px">추천</span>':'')+'</td>'+
+      '<td class="cmp-desc" data-label="완납 · 특징" style="color:#64748B;font-size:11.5px;white-space:normal;text-align:left"><span>'+row.d+
+        '<br><span style="font-size:10.5px;color:#94A3B8">총 납입 '+fmtM(row.total)+'</span></span></td>'+
+      '<td class="hl" data-label="월 보험료">'+fmtM(row.pay)+'원</td><td class="'+cls+'" data-label="연소득 대비">'+ratioTxt+'</td></tr>';
+  }).join('');
+  var pickName = pickRow.n.replace(/^[①-⑳]\s*/,'');
+  var pickChip = pickRow.ratio === null
+    ? '추천 '+pickName+' · 연소득 입력 시 부담률 산출'
+    : '추천 '+pickName+' · 연 부담률 '+pickRow.ratio.toFixed(1)+'%'+(pickRow.ratio>10 ? ' · 10% 초과, 보장금액 재조정 필요' : ' · 적정 범위(10% 이내)');
+  $('#premChips').innerHTML =
+    '<span class="chip'+(pickRow.ratio !== null && pickRow.ratio>10 ? ' amber' : ' teal')+'">'+pickChip+'</span>'+
+    '<span class="chip gray">'+(gap>0 ? '부족액 '+kpiM(gap)+' 기준' : '보장 충족 · 1억 기준 참고')+'</span>';
+  $('#premHint').textContent = gap>0 ? '납입기간별 플랜 비교' : '보장이 충족되어 참고용';
+}
+
+/* ============================================================
+   5. 렌더 · 설계 탭
+============================================================ */
+function renderDesign(){
+  var d = designResult();
+  var r = calcNeed();
+
+  $('#productName').textContent = d.prod.label;
+  $('#gapChip').textContent = '진단 부족액 ' + kpiM(r.gap);
+  $('#payChip').textContent = '1억당 월 ' + (unitWL()*d.prod.factor).toFixed(1) + '만원';
+  $('#payMode').textContent = S.ui.payAuto ? '가정 단가 자동' : '직접 입력';
+  $('#discHint').textContent = d.prod.disc==='low' ? '단기납 · 공제 빠름' : d.prod.disc==='high' ? '일반형 · 공제 큼' : '중간';
+
+  $('#dKpiPay').textContent = fmtM(d.pay)+'원';
+  $('#dKpiPaySub').textContent = d.prod.years + '년 납입 · 보장 ' + fmtM(d.cover);
+  $('#dKpiTotal').textContent = kpiM(d.totalPaid);
+  $('#dKpiTotalSub').textContent = d.prod.years + '년 × 12개월';
+  $('#dKpiRatio').textContent = d.atN ? pct(d.atN.ratio,1) : '—';
+  $('#dKpiRatioSub').textContent = d.prod.years + '년 납입완료 시점';
+  $('#dKpiLump').textContent = kpiM(d.lump);
+  $('#dKpiLumpSub').textContent = d.retire + '세 기준 · 납입 대비 ' + (d.totalPaid>0 ? pct(d.lump/d.totalPaid*100,0) : '—');
+
+  $('#designChart').innerHTML = chartDesign(d);
+
+  /* 기간별 표 */
+  var marks = [];
+  [3,5,7,10,15,20,25,30].forEach(function(y){ if(y<=d.series.length) marks.push(y); });
+  if(d.series.length && marks.indexOf(d.series.length)===-1) marks.push(d.series.length);
+  marks = marks.sort(function(a,b){return a-b;});
+  var rows = marks.map(function(y){
+    var s = d.series[y-1]; if(!s) return '';
+    var diff = s.refund - s.paid;
+    return '<tr'+(y===d.prod.years?' class="mark"':'')+'><td class="hl">'+y+'년'+(y===d.prod.years?' <span style="font-size:10px;color:#2563EB;margin-left:3px">납입완료</span>':'')+(y===d.series.length?' <span style="font-size:10px;color:#64748B">전환</span>':'')+'</td>'+
+      '<td>'+fmtM(s.paid)+'</td><td class="hl">'+fmtM(s.refund)+'</td><td>'+s.ratio.toFixed(1)+'%</td>'+
+      '<td class="'+(diff>=0?'pos':'neg')+'">'+(diff>=0?'+':'−')+fmtM(Math.abs(diff))+'</td></tr>';
+  }).join('');
+  $('#mileTbody').innerHTML = rows;
+
+  /* 납입기간별 비교 — 같은 보장·같은 이율, 납입기간만 변경 */
+  var cover = num(d.cover);
+  var ageNow = clamp(num(S.profile.age),20,75);
+  var CMP_KEYS = ['short5','short7','short10','life20'];
+  var CMP_NAME = { short5:'5년 단기납', short7:'7년 단기납', short10:'10년납', life20:'20년납' };
+  var CMP_FIT = {
+    short5:'목돈 여유 · 완납 우선',
+    short7:'5~10년 절충',
+    short10:'부담 · 환급 균형',
+    life20:'월 부담 최소'
+  };
+  var cmp = CMP_KEYS.map(function(k){
+    var prod = PRODUCTS[k];
+    var pay = payFor(cover, k);
+    var ser = refundSeries(prod, pay, d.rate, ageNow, Math.max(d.retire, ageNow+1), S.design.disc);
+    var rIdx = Math.min(ser.length, Math.max(1, d.retire-ageNow))-1;
+    return { key:k, prod:prod, pay:pay, total:pay*prod.years*12,
+             at10: ser[9] || ser[ser.length-1], atRetire: ser[rIdx] || ser[ser.length-1] };
+  });
+  $('#cmpHead').innerHTML = '<tr><th>납입기간</th><th>월 납입액</th><th>총 납입원금</th><th>완납 시점</th>'+
+    '<th>10년 시점 환급금</th><th>'+d.retire+'세 시점 환급금</th><th>적합한 고객</th></tr>';
+  $('#cmpTbody').innerHTML = cmp.map(function(c){
+    var on = c.key === S.design.product;
+    return '<tr'+(on?' class="mark"':'')+'><td class="hl">'+CMP_NAME[c.key]+(on?' <span style="font-size:10px;color:#2563EB;margin-left:3px">선택</span>':'')+'</td>'+
+      '<td class="hl" data-label="월 납입액">'+fmtM(c.pay)+'원</td>'+
+      '<td data-label="총 납입원금">'+fmtM(c.total)+'</td>'+
+      '<td data-label="완납 시점">'+c.prod.years+'년 후 · '+(ageNow+c.prod.years)+'세</td>'+
+      '<td data-label="10년 시점 환급금"><span>'+fmtM(c.at10.refund)+' <span style="font-size:11px;color:#64748B">('+c.at10.ratio.toFixed(0)+'%)</span></span></td>'+
+      '<td data-label="'+d.retire+'세 시점 환급금"><span>'+fmtM(c.atRetire.refund)+' <span style="font-size:11px;color:#64748B">('+c.atRetire.ratio.toFixed(0)+'%)</span></span></td>'+
+      '<td style="text-align:left;color:#475569" data-label="적합한 고객">'+CMP_FIT[c.key]+'</td></tr>';
+  }).join('');
+  var gapNow = calcNeed().gap;
+  var resid = Math.max(0, gapNow - cover);
+  var first20 = cmp[3], first5 = cmp[0];
+  $('#cmpNote').textContent =
+    '보장 '+fmtM(cover)+'을 같은 이율('+d.rate+'%)로 두고 납입기간만 바꾼 비교입니다. '+
+    '5년 단기납은 월 '+fmtM(first5.pay)+'원으로 부담이 가장 크지만 총 납입이 '+fmtM(first5.total)+'에서 끝나고, '+
+    '20년납은 월 '+fmtM(first20.pay)+'원으로 가장 가볍지만 총 납입이 '+fmtM(first20.total)+'입니다. '+
+    (resid>0
+      ? '부족액 중 잔여 '+fmtM(resid)+'은 같은 납입기간에서 주계약 보장금액을 늘리거나 재해·질병·수술 특약으로 채우고, 월 부담이 넘치면 납입기간을 10·20년납으로 늘려 맞춥니다.'
+      : '부족액은 현재 보장금액에 모두 반영되어 있습니다.')+
+    ' 환급금은 상품별 적립비중·해지공제를 적용한 가정값입니다.'+
+    (S.ui.payAuto ? '' : ' 표의 월 납입액은 가정 단가 기준이며, 직접 입력한 월 납입액은 차트·리포트에만 반영됩니다.');
+
+  if(S.ui.insAuto && document.activeElement !== $('#xIns')){
+    $('#xIns').value = fmtInt(cover);
+    S.tax.ins = Math.round(cover);
+  }
+}
+
+/* ============================================================
+   6. 렌더 · 연금 탭
+============================================================ */
+function renderPension(){
+  var d = designResult();
+  var start = clamp(num(S.pension.start), 45, 85);
+  var type = S.pension.type, rate = clamp(num(S.pension.rate),0.5,6);
+
+  if(S.ui.sourceAuto){
+    var idx = Math.min(d.series.length, Math.max(1, Math.round(start - d.age)));
+    var lump = d.series[idx-1] ? d.series[idx-1].refund : d.lump;
+    S.pension.source = Math.round(lump);
+    if(document.activeElement !== $('#pSource')) $('#pSource').value = fmtInt(S.pension.source);
+  }
+  var lump = Math.max(0, num(S.pension.source));
+  var p = pensionCalc(lump, start, type, rate);
+  var typeName = type==='life' ? '종신형' : type==='c20' ? '20년 확정형' : '10년 확정형';
+
+  $('#pSourceChip').textContent = '설계 환급금 ' + kpiM(d.series[Math.min(d.series.length, Math.max(1,Math.round(start-d.age)))-1]? d.series[Math.min(d.series.length, Math.max(1,Math.round(start-d.age)))-1].refund : d.lump) + ' · ' + start + '세';
+  $('#pKpiMonthly').textContent = fmtM(p.monthly)+'원';
+  $('#pKpiMonthlySub').textContent = typeName + ' · ' + start + '세 개시';
+  $('#pKpiYear').textContent = kpiM(p.monthly*12);
+  $('#pKpiTotal').textContent = kpiM(p.total);
+  $('#pKpiTotalSub').textContent = (p.months/12).toFixed(0) + '년 수령 기준';
+  $('#pKpiBreak').textContent = isFinite(p.breakAge) ? Math.round(p.breakAge)+'세' : '—';
+  $('#pKpiBreakSub').textContent = '납입 재원 회수 시점';
+
+  $('#pensionChart').innerHTML = chartPension(lump, p, start);
+  $('#pensionChartNote').textContent =
+    '전환 재원 ' + fmtM(lump) + '을 연 ' + rate + '%로 운용한다고 가정했습니다. 누적 수령액이 재원을 넘어서는 시점은 ' +
+    (isFinite(p.breakAge) ? Math.round(p.breakAge) + '세 전후' : '계산 불가') + '입니다.' + (type==='life' ? ' 종신형은 기대여명('+(S.profile.gender==='M'?'남 86세':'여 90세')+')까지 지급되는 것으로 계산했습니다.' : '');
+
+  /* 수령 방식 비교 */
+  var types = [['life','종신형'],['c20','20년 확정형'],['c10','10년 확정형']];
+  $('#pTypeTbody').innerHTML = types.map(function(t){
+    var q = pensionCalc(lump, start, t[0], rate);
+    var isCur = t[0]===type;
+    return '<tr'+(isCur?' class="mark"':'')+'><td class="hl">'+t[1]+(isCur?' <span style="font-size:10px;color:#2563EB">선택</span>':'')+'</td>'+
+      '<td class="hl">'+fmtM(q.monthly)+'원</td><td>'+(q.months/12).toFixed(0)+'년</td><td>'+fmtM(q.total)+'</td><td>'+pct(q.total/Math.max(1,lump)*100,0)+'</td></tr>';
+  }).join('');
+
+  $('#cmpKeepLump').textContent = fmtM(lump)+' 유지';
+  $('#cmpPensionMonthly').textContent = '월 '+fmtM(p.monthly)+'원';
+  $('#cmpSurrender').textContent = fmtM(lump);
+}
+
+/* ============================================================
+   7. 렌더 · 상담 포인트
+============================================================ */
+function renderPoints(){
+  var t = taxCalc();
+  $('#xTotal').textContent = kpiM(t.total);
+  $('#xDeduct').textContent = kpiM(t.ded);
+  $('#xDeductSub').textContent = num(S.tax.spouse) ? '배우자공제 포함' : '일괄공제 기준';
+  $('#xTax').textContent = t.tax>0 ? kpiM(t.tax) : '0';
+  $('#xTaxRate').textContent = t.tax>0 ? '과세표준 '+kpiM(t.taxable)+' · '+t.rate+'% 구간' : '공제 범위 내';
+  $('#xInsight').innerHTML = '<span class="lead">간이 추정</span>' +
+    (t.tax>0
+      ? '상속재산 <b>'+fmtM(t.total)+'</b>에서 공제 <b>'+fmtM(t.ded)+'</b>을 빼면 과세표준 <b>'+fmtM(t.taxable)+'</b>, 예상 상속세는 약 <b>'+fmtM(t.tax)+'</b>입니다. 상속세는 <b>현금</b>으로 6개월 안에 납부해야 하므로, 부동산 비중이 높을수록 사망보험금의 역할이 커집니다.'
+      : '상속재산 <b>'+fmtM(t.total)+'</b>이 공제 한도 안에 있어 상속세 부담은 크지 않습니다. 다만 향후 부동산 가치 상승과 금융재산 증가를 감안해 여유 있게 설계하는 편이 좋습니다.');
+}
+
+/* ============================================================
+   8. 리포트 (A4)
+============================================================ */
+function rpChart(d){
+  var series = d.series;
+  if(!series.length) return '';
+  var W=700,H=108,pl=32,pr=8,pt=8,pb=13;
+  var iw=W-pl-pr, ih=H-pt-pb;
+  var maxV=1;
+  series.forEach(function(s){ maxV=Math.max(maxV,s.refund,s.paid); });
+  maxV*=1.08;
+  var n=series.length;
+  var rp=[], pp=[];
+  series.forEach(function(s,i){
+    var x=pl+iw*i/Math.max(1,n-1);
+    rp.push([x, pt+ih-ih*s.refund/maxV]);
+    pp.push([x, pt+ih-ih*s.paid/maxV]);
+  });
+  function path(a2){ return a2.map(function(q,i){ return (i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1); }).join(' '); }
+  var grid='';
+  for(var k=0;k<=2;k++){
+    var y=pt+ih-ih*k/2;
+    grid+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="#EDF1F7" stroke-width="1"/>';
+    grid+='<text x="'+(pl-5)+'" y="'+(y+3)+'" text-anchor="end" font-size="8" fill="#94A3B8">'+kpiM(maxV*k/2)+'</text>';
+  }
+  var xl='';
+  series.forEach(function(s,i){
+    var isLast=i===n-1;
+    if(s.y%10===0 || isLast){
+      var x=pl+iw*i/Math.max(1,n-1);
+      xl+='<text x="'+x.toFixed(1)+'" y="'+(H-4)+'" text-anchor="'+(isLast?'end':'middle')+'" font-size="8" fill="#94A3B8">'+s.y+'년</text>';
+    }
+  });
+  var mk='', mi=Math.min(d.prod.years,n)-1;
+  if(rp[mi]){
+    mk+='<circle cx="'+rp[mi][0].toFixed(1)+'" cy="'+rp[mi][1].toFixed(1)+'" r="2.6" fill="#fff" stroke="#2563EB" stroke-width="1.6"/>';
+    mk+='<text x="'+(rp[mi][0]+4).toFixed(1)+'" y="'+(rp[mi][1]-5).toFixed(1)+'" font-size="8.4" font-weight="700" fill="#1D4ED8">납입완료 '+Math.round(series[mi].ratio)+'%</text>';
+  }
+  var last=rp[n-1];
+  mk+='<circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="2.6" fill="#fff" stroke="#2563EB" stroke-width="1.6"/>';
+  mk+='<text x="'+(last[0]-4).toFixed(1)+'" y="'+(last[1]-5).toFixed(1)+'" text-anchor="end" font-size="8.4" font-weight="700" fill="#1D4ED8">'+d.retire+'세 '+Math.round(series[n-1].ratio)+'%</text>';
+  var area = path(rp)+' L '+rp[n-1][0].toFixed(1)+' '+(pt+ih)+' L '+rp[0][0].toFixed(1)+' '+(pt+ih)+' Z';
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="해지환급금 추이">'+
+    '<defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563EB" stop-opacity=".16"/><stop offset="100%" stop-color="#2563EB" stop-opacity="0"/></linearGradient></defs>'+
+    grid+'<path d="'+area+'" fill="url(#rg)"/>'+
+    '<path d="'+path(pp)+'" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 3"/>'+
+    '<path d="'+path(rp)+'" fill="none" stroke="#2563EB" stroke-width="1.8"/>'+mk+xl+'</svg>';
+}
+
+function buildReport(){
+  var r = calcNeed(), d = designResult();
+  var start = clamp(num(S.pension.start),45,85);
+  var idx = Math.min(d.series.length, Math.max(1, Math.round(start - d.age)));
+  var lump = d.series[idx-1] ? d.series[idx-1].refund : d.lump;
+  var p = pensionCalc(lump, start, S.pension.type, clamp(num(S.pension.rate),0.5,6));
+  var t = taxCalc();
+  var today = new Date();
+  var dstr = today.getFullYear()+'.'+String(today.getMonth()+1).padStart(2,'0')+'.'+String(today.getDate()).padStart(2,'0');
+  var c = loadConsultant();
+  var cInfo = [c.name, c.org, c.phone].filter(Boolean).join(' · ');
+  var name = S.profile.name || '고객';
+  var pType = S.pension.type==='life' ? '종신형' : S.pension.type==='c20' ? '20년 확정형' : '10년 확정형';
+
+  var needRows = [
+    ['생활비 지원 (배우자 소득 차감)', fmtM(r.netLiving)],
+    ['자녀 교육자금', fmtM(r.edu)],
+    ['부채 상환', fmtM(r.debt)],
+    ['정리자금', fmtM(r.fin)],
+    ['필요 보장 합계', fmtM(r.total)],
+    ['− 보유 사망보장', fmtM(r.existing)],
+    ['− 금융자산', fmtM(r.assets)],
+    ['부족 보장액', fmtM(r.gap)]
+  ];
+  var needTbl = needRows.map(function(row,i){
+    var isSum = i===4 || i===7;
+    return '<tr class="'+(isSum?'sum':'')+'"><td>'+row[0]+'</td><td class="b">'+row[1]+'</td></tr>';
+  }).join('');
+
+  var residual = Math.max(0, r.gap - d.cover);
+  var afterCover = r.total>0 ? Math.min(100, (r.avail + d.cover + residual)/r.total*100) : 100;
+  var designRows = [
+    ['사망보장 금액', fmtM(d.cover)+' (종신)'],
+    ['월 납입액 · 기간', fmtM(d.pay)+'원 · '+d.prod.years+'년납'],
+    ['부족액 반영', residual>0 ? '잔여 '+fmtM(residual)+' → 주계약·특약 보완' : '부족액 전액 반영'],
+    ['제안 후 보장 충족률', pct(afterCover,0)],
+    ['총 납입원금', fmtM(d.totalPaid)],
+    [d.prod.years+'년 시점 환급률', d.atN? d.atN.ratio.toFixed(1)+'%' : '—'],
+    [d.retire+'세 전환시점 환급금', fmtM(d.lump)]
+  ];
+  var designTbl = designRows.map(function(row){
+    return '<tr><td>'+row[0]+'</td><td class="b">'+row[1]+'</td></tr>';
+  }).join('');
+
+  var checks = [
+    '월 '+won(S.need.living)+'만원 생활비가 '+r.years+'년간 유지되어야 하며, 배우자 소득·금융자산을 제외하면 '+fmtM(r.gap)+'이 부족합니다.',
+    '현재 보장 충족률은 '+pct(r.cover,0)+'입니다. 부족분은 생활비(소득보장) → 대출 상환 → 상속재원 순으로 배치합니다.',
+    '종신보험 '+fmtM(d.cover)+'을 '+d.prod.years+'년납 월 '+fmtM(d.pay)+'원으로 설계하면, '+d.prod.years+'년 시점 환급률 '+ (d.atN? d.atN.ratio.toFixed(1):'—') +'% · '+d.retire+'세 환급금 '+fmtM(d.lump)+'이 남습니다.'+(residual>0 ? ' 잔여 부족분 '+fmtM(residual)+'은 주계약 증액·특약 또는 납입기간 조정으로 채우는 설계가 필요합니다.' : ''),
+    start+'세에 연금으로 전환하면 '+pType+' 기준 월 '+fmtM(p.monthly)+'원을 '+ (p.months/12).toFixed(0) +'년간 받을 수 있습니다(연금소득세 3.3~5.5%).',
+    '상속세는 약 '+ (t.tax>0?fmtM(t.tax):'0원') +'으로 추정됩니다. 상속세는 6개월 내 현금 납부가 원칙이므로 사망보험금이 유동성 재원이 됩니다.'
+  ];
+
+  var html =
+  '<div class="rp-head">'+
+    '<div class="rp-brand">'+
+      '<span class="rp-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6 20 6v6.2c0 4.4-3.2 7.9-8 9.2-4.8-1.3-8-4.8-8-9.2V6l8-3.4Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.6 12.2 11 14.6l4.6-4.8" stroke="#60A5FA" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'+
+      '<div><div class="rp-brand-t">종신보장 상담 요약</div><div class="rp-brand-s">가족보장 진단 · 환급 · 연금전환 시뮬레이션</div></div>'+
+    '</div>'+
+    '<div class="rp-date"><b>'+dstr+'</b>'+(cInfo? cInfo : '상담용 자료')+'</div>'+
+  '</div>'+
+  '<div class="rp-client"><b>'+name+'</b> · '+S.profile.age+'세 '+(S.profile.gender==='M'?'남':'여')+' · 연소득 '+won(S.profile.income)+'만원 <span class="rp-badge">보장 충족률 '+pct(r.cover,0)+'</span><span class="rp-badge">월 납입 '+fmtM(d.pay)+'원</span></div>'+
+  '<div class="rp-kpis">'+
+    '<div class="rp-kpi"><div class="k">필요 총 보장</div><div class="v">'+fmtM(r.total)+'</div><div class="s">생활비·교육·부채·정리</div></div>'+
+    '<div class="rp-kpi"><div class="k">가용 재원</div><div class="v">'+fmtM(r.avail)+'</div><div class="s">보유 보장 + 금융자산</div></div>'+
+    '<div class="rp-kpi dark"><div class="k">부족 보장액</div><div class="v">'+fmtM(r.gap)+'</div><div class="s">추가 준비 필요</div></div>'+
+    '<div class="rp-kpi"><div class="k">65세 예상 월 연금</div><div class="v">'+fmtM(p.monthly)+'원</div><div class="s">'+pType+' · 재원 '+fmtM(lump)+'</div></div>'+
+  '</div>'+
+  '<div class="rp-cols">'+
+    '<div class="rp-sec"><h4><span class="n">01</span>가족보장 진단</h4><table class="rp-tbl"><tbody>'+needTbl+'</tbody></table>'+
+      '<p class="rp-note">월 생활비 '+won(S.need.living)+'만원 · 유지율 '+S.need.keep+'% · '+r.years+'년 기준 · 재해사망 반영률 '+S.need.accRate+'%</p></div>'+
+    '<div class="rp-sec"><h4><span class="n">02</span>제안 설계</h4><table class="rp-tbl"><tbody>'+designTbl+'</tbody></table>'+
+      '<p class="rp-note">'+d.prod.label+' · 적용이율 '+d.rate+'% 가정 · 총 납입 '+fmtM(d.totalPaid)+'</p></div>'+
+  '</div>'+
+  '<div class="rp-sec"><h4><span class="n">03</span>해지환급금 추이</h4>'+
+    '<div class="rp-chart">'+rpChart(d)+'</div>'+
+    '<div class="rp-legend"><span><i class="ln"></i>해지환급금</span><span><i class="ds"></i>납입원금</span><span class="rt">'+d.prod.label+' · 월 '+fmtM(d.pay)+'원 · 적용이율 '+d.rate+'%</span></div>'+
+  '</div>'+
+  '<div class="rp-sec"><h4><span class="n">04</span>은퇴 · 연금전환</h4>'+
+    '<div class="rp-strip">'+
+      '<div><div class="t">전환 시점 · 재원</div><div class="m">'+start+'세 · '+fmtM(lump)+'</div><div class="d">해지환급금 기준</div></div>'+
+      '<div><div class="t">예상 월 연금 ('+pType+')</div><div class="m">'+fmtM(p.monthly)+'원</div><div class="d">연 '+fmtM(p.monthly*12)+'원</div></div>'+
+      '<div><div class="t">총 수령액</div><div class="m">'+fmtM(p.total)+'</div><div class="d">'+(p.months/12).toFixed(0)+'년 · 재원 대비 '+pct(p.total/Math.max(1,lump)*100,0)+'</div></div>'+
+    '</div>'+
+  '</div>'+
+  '<div class="rp-sec"><h4><span class="n">05</span>상속세 · 유동성</h4>'+
+    '<div class="rp-strip">'+
+      '<div><div class="t">상속재산 총액</div><div class="m">'+fmtM(t.total)+'</div><div class="d">부동산·금융 + 사망보험금</div></div>'+
+      '<div><div class="t">공제 합계 (일괄·배우자·자녀)</div><div class="m">'+fmtM(t.ded)+'</div><div class="d">과세표준 '+fmtM(t.taxable)+'</div></div>'+
+      '<div><div class="t">추정 상속세</div><div class="m">'+(t.tax>0?fmtM(t.tax):'0원')+'</div><div class="d">'+(t.tax>0?t.rate+'% 구간 · 6개월 내 현금 납부':'공제 범위 내')+'</div></div>'+
+    '</div>'+
+    '<p class="rp-note">상속세는 신고·납부 기한이 6개월이라 부동산을 팔아 마련하기 어렵습니다. 사망보험금은 분할 협의 없이 현금으로 지급되어 상속세 재원이 됩니다.</p>'+
+  '</div>'+
+  '<div class="rp-sec"><h4><span class="n">06</span>상담 체크포인트</h4><ul class="rp-ck">'+
+    checks.map(function(x){ return '<li><span>'+x+'</span></li>'; }).join('')+
+  '</ul></div>'+
+  '<div class="rp-foot"><b>고지</b> · 본 자료는 상담 설명용 시뮬레이션으로, 입력한 가정값에 따라 계산된 추정치입니다. 실제 보험료·해지환급금·연금액은 상품 약관, 공시이율, 인수심사 결과에 따라 달라질 수 있으며, 세금은 개별 상황에 따라 달라질 수 있습니다. 계약 전 약관과 상품설명서를 반드시 확인하시기 바랍니다.</div>'+
+  '<div class="rp-sign">'+(cInfo ? '<div class="who"><b>상담</b>'+cInfo+'</div>' : '<div></div>')+
+    '<div class="sg"><span>고객 확인</span><span class="line"></span></div></div>';
+
+  $('#report').innerHTML = html;
+}
+
+/* ============================================================
+   9. 저장
+============================================================ */
+var SKEY='wl_sim_state_v1', CKEY='wl_sim_consultant_v1';
+function saveState(){ try{ localStorage.setItem(SKEY, JSON.stringify(S)); }catch(e){} }
+function loadState(){
+  try{
+    var raw = localStorage.getItem(SKEY);
+    if(!raw) return;
+    var o = JSON.parse(raw);
+    ['profile','need','design','pension','tax','ui'].forEach(function(g){
+      if(o[g]) for(var k in o[g]) if(o[g].hasOwnProperty(k)) S[g][k]=o[g][k];
+    });
+  }catch(e){}
+}
+function loadConsultant(){
+  try{ return JSON.parse(localStorage.getItem(CKEY)||'{}')||{}; }catch(e){ return {}; }
+}
+function saveConsultant(o){ try{ localStorage.setItem(CKEY, JSON.stringify(o)); }catch(e){} }
+
+/* ============================================================
+   10. 입력 연결
+============================================================ */
+var NUM_BIND = [
+  ['pAge','profile','age',20,75], ['pIncome','profile','income',0,100000],
+  ['nLiving','need','living',0,3000], ['nSpouse','need','spouse',0,2000],
+  ['nKeep','need','keep',0,100], ['nYears','need','years',0,40],
+  ['nKids','need','kids',0,6], ['nEdu','need','edu',0,30000],
+  ['nMortgage','need','mortgage',0,300000], ['nCredit','need','credit',0,100000],
+  ['nOther','need','other',0,100000], ['nFinal','need','final',0,20000],
+  ['nGeneral','need','general',0,300000], ['nAccident','need','accident',0,300000],
+  ['nAccRate','need','accRate',0,100], ['nAssets','need','assets',0,300000],
+  ['dCover','design','cover',1000,300000], ['dPay','design','pay',1,1000],
+  ['dRate','design','rate',1,5], ['dRetire','design','retire',50,80],
+  ['pStart','pension','start',45,85], ['pSource','pension','source',0,300000],
+  ['pRate','pension','rate',1,5],
+  ['xEstate','tax','estate',0,500000], ['xFin','tax','fin',0,300000],
+  ['xIns','tax','ins',0,300000], ['xKids','tax','kids',0,6]
+];
+
+function bindNumber(){
+  NUM_BIND.forEach(function(b){
+    var el = document.getElementById(b[0]);
+    if(!el) return;
+    el.addEventListener('input', function(){
+      var v = num(el.value);
+      S[b[1]][b[2]] = v;
+      if(b[0]==='dPay'){ S.ui.payAuto = false; }
+      if(b[0]==='pSource'){ S.ui.sourceAuto = false; }
+      if(b[0]==='xIns'){ S.ui.insAuto = false; }
+      if(b[0]==='dRetire' && S.ui.sourceAuto){
+        S.pension.start = clamp(v,45,85);
+        var pe = document.getElementById('pStart');
+        if(pe && pe !== document.activeElement) pe.value = Math.round(S.pension.start*10)/10;
+      }
+      renderAll(false);
+    });
+    el.addEventListener('change', function(){
+      var v = clamp(num(el.value), b[3], b[4]);
+      S[b[1]][b[2]] = v;
+      el.value = MONEY[b[0]] ? fmtInt(v) : Math.round(v*10)/10;
+      renderAll(false);
+    });
+  });
+}
+
+function bindRange(rangeId, numId, min, max){
+  var rEl = document.getElementById(rangeId), nEl = document.getElementById(numId);
+  if(!rEl || !nEl) return;
+  rEl.addEventListener('input', function(){
+    nEl.value = rEl.value;
+    nEl.dispatchEvent(new Event('input',{bubbles:true}));
+    paintRange(rEl);
+  });
+  nEl.addEventListener('input', function(){
+    rEl.value = clamp(num(nEl.value), min, max);
+    paintRange(rEl);
+  });
+}
+function paintRange(el){
+  if(!el) return;
+  var min = num(el.min), max = num(el.max), v = num(el.value);
+  var p = max>min ? (v-min)/(max-min)*100 : 0;
+  el.style.setProperty('--p', clamp(p,0,100).toFixed(1)+'%');
+}
+
+function bindSeg(containerId, attr, onChange){
+  var box = document.getElementById(containerId);
+  if(!box) return;
+  box.addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-'+attr+']');
+    if(!btn) return;
+    $$('button', box).forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    onChange(btn.getAttribute('data-'+attr));
+  });
+}
+
+/* 상황 프리셋 */
+var PRESETS = {
+  young:{ need:{living:280, spouse:280, keep:70, years:28, kids:1, edu:3000, mortgage:30000, credit:2000, other:0, final:1000, general:5000, accident:3000, accRate:50, assets:3000},
+          profile:{age:33, income:5200} },
+  family:{ need:{living:350, spouse:150, keep:70, years:20, kids:2, edu:3000, mortgage:20000, credit:3000, other:0, final:1000, general:10000, accident:5000, accRate:100, assets:5000},
+          profile:{age:42, income:6000} },
+  senior:{ need:{living:300, spouse:80, keep:60, years:8, kids:0, edu:0, mortgage:8000, credit:1000, other:0, final:1500, general:15000, accident:5000, accRate:50, assets:20000},
+          profile:{age:54, income:8000} }
+};
+
+function syncInputs(){
+  NUM_BIND.forEach(function(b){
+    var el = document.getElementById(b[0]);
+    if(!el) return;
+    var v = S[b[1]][b[2]];
+    if(el !== document.activeElement) el.value = MONEY[b[0]] ? fmtInt(v) : Math.round(v*10)/10;
+  });
+  ['nLivingR','dPayR','dRateR','pRateR'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var map = {nLivingR:'nLiving', dPayR:'dPay', dRateR:'dRate', pRateR:'pRate'};
+    var target = document.getElementById(map[id]);
+    if(target) el.value = clamp(num(target.value), num(el.min), num(el.max));
+    paintRange(el);
+  });
+  $$('#genderSeg button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-g')===S.profile.gender); });
+  $$('#productSeg button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-p')===S.design.product); });
+  $$('#discSeg button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-d')===S.design.disc); });
+  $$('#pensionTypeSec button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-t')===S.pension.type); });
+  $$('#xSpouseSeg button').forEach(function(b){ b.classList.toggle('active', Number(b.getAttribute('data-s'))===Number(S.tax.spouse)); });
+  $$('#presetSeg button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-preset')===S.ui.activePreset); });
+  var pn = document.getElementById('pName'); if(pn && pn !== document.activeElement) pn.value = S.profile.name;
+}
+
+/* ============================================================
+   11. 탭
+============================================================ */
+function setTab(tab){
+  S.ui.tab = tab;
+  $$('.tab').forEach(function(b){
+    var on = b.getAttribute('data-tab')===tab;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  ['need','design','pension','points'].forEach(function(t){
+    var v = document.getElementById('view-'+t);
+    if(!v) return;
+    var on = t===tab;
+    v.classList.toggle('active', on);
+    if(on) v.removeAttribute('hidden'); else v.setAttribute('hidden','');
+  });
+}
+
+/* ============================================================
+   12. 전체 렌더
+============================================================ */
+function renderAll(sync){
+  if(sync !== false) syncInputs();
+  renderNeed();
+  renderDesign();
+  renderPension();
+  renderPoints();
+  buildReport();
+  saveState();
+  ['nLivingR','dPayR','dRateR','pRateR'].forEach(function(id){ paintRange(document.getElementById(id)); });
+}
+
+/* ============================================================
+   13. 이벤트
+============================================================ */
+function init(){
+  loadState();
+
+  /* 상단 탭 */
+  $$('.tab').forEach(function(b){
+    b.addEventListener('click', function(){ setTab(b.getAttribute('data-tab')); });
+  });
+
+  bindNumber();
+  bindRange('nLivingR','nLiving',100,1000);
+  bindRange('dPayR','dPay',5,200);
+  bindRange('dRateR','dRate',1,5);
+  bindRange('pRateR','pRate',1,5);
+
+  bindSeg('genderSeg','g', function(v){
+    S.profile.gender = v;
+    if(S.ui.payAuto){ S.design.pay = payFor(num(S.design.cover), S.design.product); }
+    renderAll(true);
+  });
+  bindSeg('productSeg','p', function(v){
+    S.design.product = v;
+    if(S.ui.payAuto){ S.design.pay = payFor(num(S.design.cover), v); }
+    renderAll(true);
+  });
+  bindSeg('discSeg','d', function(v){ S.design.disc = v; renderAll(false); });
+  bindSeg('pensionTypeSec','t', function(v){ S.pension.type = v; renderAll(false); });
+  bindSeg('xSpouseSeg','s', function(v){ S.tax.spouse = Number(v); renderAll(false); });
+  bindSeg('presetSeg','preset', function(v){
+    var p = PRESETS[v]; if(!p) return;
+    S.ui.activePreset = v;
+    for(var k in p.need) S.need[k] = p.need[k];
+    for(var j in p.profile) S.profile[j] = p.profile[j];
+    S.design.cover = Math.min(30000, Math.max(5000, Math.round(calcNeed().gap/1000)*1000));
+    if(S.ui.payAuto) S.design.pay = payFor(num(S.design.cover), S.design.product);
+    S.ui.sourceAuto = true; S.ui.insAuto = true;
+    renderAll(true);
+  });
+
+  /* 적용 버튼 */
+  $('#btnApplyGap').addEventListener('click', function(){
+    var gap = calcNeed().gap;
+    if(gap<=0){ toast('이미 보장이 충족되어 적용할 부족액이 없습니다.'); return; }
+    S.design.cover = Math.round(gap/1000)*1000;
+    S.design.cover = Math.min(300000, Math.max(1000, S.design.cover));
+    if(S.ui.payAuto) S.design.pay = payFor(S.design.cover, S.design.product);
+    S.ui.insAuto = true;
+    renderAll(true);
+  });
+  $('#btnApplyPrem').addEventListener('click', function(){
+    S.ui.payAuto = true;
+    S.design.pay = payFor(num(S.design.cover), S.design.product);
+    renderAll(true);
+  });
+  $('#btnApplyLump').addEventListener('click', function(){
+    var d = designResult();
+    var start = clamp(num(S.pension.start),45,85);
+    var idx = Math.min(d.series.length, Math.max(1, Math.round(start - d.age)));
+    S.pension.source = Math.round(d.series[idx-1] ? d.series[idx-1].refund : d.lump);
+    S.ui.sourceAuto = true;
+    renderAll(true);
+  });
+
+  /* 설정 */
+  var modal = $('#settingsModal');
+  function openModal(){
+    var c = loadConsultant();
+    $('#sName').value = c.name||''; $('#sOrg').value = c.org||''; $('#sPhone').value = c.phone||'';
+    modal.classList.add('open');
+  }
+  function closeModal(){ modal.classList.remove('open'); }
+  $('#btnSettings').addEventListener('click', openModal);
+  $$('[data-close]').forEach(function(el){ el.addEventListener('click', closeModal); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+  $('#btnSaveSettings').addEventListener('click', function(){
+    saveConsultant({name:$('#sName').value.trim(), org:$('#sOrg').value.trim(), phone:$('#sPhone').value.trim()});
+    buildReport();
+    closeModal();
+    toast('상담사 정보를 저장했습니다. 인쇄 리포트 상단에 표시됩니다.');
+  });
+  $('#btnResetAll').addEventListener('click', function(){
+    S = JSON.parse(JSON.stringify(DEFAULTS));
+    closeModal();
+    renderAll(true);
+    toast('모든 입력값을 처음 상태로 되돌렸습니다.');
+  });
+
+  /* 인쇄 */
+  $('#btnPrint').addEventListener('click', function(){
+    buildReport();
+    setTimeout(function(){ window.print(); }, 60);
+  });
+
+  /* 간단 토스트 */
+  var tEl = null, tTimer = null;
+  function toast(msg){
+    if(!tEl){
+      tEl = document.createElement('div');
+      tEl.className = 'toast';
+      tEl.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(10px);background:#0F172A;color:#fff;padding:11px 16px;border-radius:10px;font-size:12.5px;font-weight:600;z-index:100;opacity:0;transition:.22s;max-width:90vw;text-align:center;box-shadow:0 12px 30px -12px rgba(15,23,42,.5)';
+      document.body.appendChild(tEl);
+    }
+    tEl.textContent = msg;
+    requestAnimationFrame(function(){ tEl.style.opacity='1'; tEl.style.transform='translateX(-50%) translateY(0)'; });
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function(){ tEl.style.opacity='0'; tEl.style.transform='translateX(-50%) translateY(10px)'; }, 2400);
+  }
+  window.__toast = toast;
+
+  /* 고객명 */
+  $('#pName').addEventListener('input', function(){
+    S.profile.name = $('#pName').value;
+    renderNeed(); buildReport(); saveState();
+  });
+
+  var rzT;
+  window.addEventListener('resize', function(){
+    clearTimeout(rzT);
+    rzT = setTimeout(function(){ renderAll(false); }, 220);
+  });
+
+  /* 초기 렌더 */
+  if(S.ui.payAuto) S.design.pay = payFor(num(S.design.cover), S.design.product);
+  setTab(S.ui.tab || 'need');
+  renderAll(true);
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+})();
+</script>
+</body>
+</html>

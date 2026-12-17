@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>업무 도구함</title>
+<meta name="description" content="매일 쓰는 영업 도구를 모아둔 페이지입니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314284B'/%3E%3Cpath d='M18 26h28v20H18z' fill='none' stroke='%23C9A45C' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M26 26v-6h12v6' fill='none' stroke='%23C9A45C' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    color-scheme: light;
+    --navy:#14284B; --navy-2:#1E3A68; --gold:#B08A3E; --gold-soft:#F1E6CC;
+    --ink:#172033; --muted:#66748B; --faint:#8C97A9;
+    --bg:#F4F1E9; --card:#FFFFFF; --line:#E2E5EB;
+    --font:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      color-scheme: dark;
+      --navy:#0C182E; --navy-2:#17305A; --gold:#C9A45C; --gold-soft:#2E2612;
+      --ink:#E8EDF5; --muted:#9AA7BC; --faint:#78859A;
+      --bg:#0A1220; --card:#111C31; --line:#22304A;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--font);
+    -webkit-font-smoothing:antialiased; line-height:1.55;
+    min-height:100dvh; display:flex; flex-direction:column;
+  }
+  .wrap{width:100%; max-width:860px; margin:0 auto; padding:0 22px}
+  header{padding:56px 0 12px}
+  .mark{
+    display:inline-flex; align-items:center; gap:9px;
+    font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--gold); font-weight:700;
+  }
+  .mark::before{content:""; width:22px; height:2px; background:var(--gold); border-radius:2px}
+  h1{
+    margin:14px 0 10px; font-size:clamp(27px,5vw,40px); line-height:1.25;
+    letter-spacing:-.02em; font-weight:800;
+  }
+  h1 em{font-style:normal; color:var(--gold)}
+  .lede{margin:0; color:var(--muted); font-size:15.5px; max-width:46em}
+  main{flex:1; padding:34px 0 10px}
+  .grid{display:grid; gap:16px; grid-template-columns:1fr}
+  @media (min-width:680px){ .grid{grid-template-columns:1fr 1fr} }
+  .card{
+    position:relative; display:flex; flex-direction:column; gap:10px;
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:22px 20px 20px; text-decoration:none; color:inherit;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .card.wide{grid-column:1 / -1}
+  a.card:hover{transform:translateY(-3px); border-color:var(--gold); box-shadow:0 14px 32px rgba(20,40,75,.13)}
+  a.card:focus-visible{outline:3px solid var(--gold); outline-offset:3px}
+  .ico{
+    width:40px; height:40px; border-radius:11px; display:grid; place-items:center;
+    background:var(--navy); color:#fff; font-size:19px; flex:0 0 auto;
+  }
+  .card h2{margin:2px 0 0; font-size:17px; font-weight:750; letter-spacing:-.01em}
+  .card p{margin:0; color:var(--muted); font-size:13.5px; line-height:1.6}
+  .card .go{margin-top:auto; padding-top:12px; font-size:13px; font-weight:700; color:var(--gold); display:flex; align-items:center; gap:6px}
+  .card .go::after{content:"→"; transition:transform .16s ease}
+  a.card:hover .go::after{transform:translateX(4px)}
+  .badge{
+    align-self:flex-start; font-size:11.5px; font-weight:700; letter-spacing:.02em;
+    padding:4px 9px; border-radius:999px; background:var(--gold-soft); color:var(--gold);
+  }
+  .note{
+    margin:26px 0 0; padding:16px 18px; border-radius:14px;
+    background:var(--card); border:1px solid var(--line);
+    color:var(--muted); font-size:13px; line-height:1.65;
+  }
+  .note b{color:var(--ink)}
+  footer{padding:26px 0 34px; color:var(--faint); font-size:12px}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:8px 14px; justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark">Work Tools</div>
+    <h1>매일 쓰는 도구를 <em>한곳에</em></h1>
+    <p class="lede">상담 준비와 정리에 쓰는 도구를 모아둔 페이지입니다. 필요한 도구를 누르면 바로 열립니다.</p>
+  </header>
+
+  <main>
+    <div class="grid">
+      <a class="card" href="./bojang/">
+        <span class="ico" aria-hidden="true">📊</span>
+        <span class="badge">사용 가능</span>
+        <h2>보장분석 로봇</h2>
+        <p>보장분석지 PDF를 올리면 담보를 합산하고, 4단계 구조 리포트와 엑셀 파일로 정리합니다.</p>
+        <span class="go">열기</span>
+      </a>
+
+      <a class="card" href="./pension/">
+        <span class="ico" aria-hidden="true">💰</span>
+        <span class="badge">사용 가능</span>
+        <h2>비과세 연금보험 상담 시뮬레이터 + TA 보드</h2>
+        <p>비과세 요건 판정, 절세 비교, 건강보험료·피부양자 영향을 계산하고 상담 요약 인쇄와 TA 파이프라인까지 관리합니다.</p>
+        <span class="go">열기</span>
+      </a>
+
+      <a class="card wide" href="./whole-life/">
+        <span class="ico" aria-hidden="true">🛡️</span>
+        <span class="badge">사용 가능</span>
+        <h2>종신보험 상담 시뮬레이터</h2>
+        <p>가족 필요 사망보장 진단, 납입기간별 해지환급금 비교, 연금전환 시뮬레이션을 한 화면에서 확인합니다.</p>
+        <span class="go">열기</span>
+      </a>
+    </div>
+
+    <p class="note">
+      <b>자료는 이 브라우저 안에서만 처리됩니다.</b> 올린 PDF와 입력한 내용은 서버로 전송되지 않고,
+      새로고침하면 화면에서 사라집니다. 파일은 기기 안에서만 읽고 쓰세요.
+    </p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>업무 도구함</span>
+      <span>필요한 도구는 계속 추가됩니다.</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
