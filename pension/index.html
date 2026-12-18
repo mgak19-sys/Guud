@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0F172A">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="금리연동연금액 보증형 비과세 연금 상담 시뮬레이터 — 연단리 7%·5% 최저연금기준금액 보증, 일반연금·과세 적금 3자 비교, 비과세 요건 판정, 중도해지 유의 안내, 건강보험료·피부양자 영향, 상담 요약 인쇄와 TA 파이프라인 관리.">
-<title>금리연동연금액 보증형 비과세 연금 상담 시뮬레이터</title>
+<meta name="description" content="연단리 7.0%(20년 이내)·5.0%(20년 초과) 최저연금기준금액 보증 비과세 연금 상담 시뮬레이터 — 일반연금·과세 적금 3자 비교, 비과세 요건 판정, 중도해지 유의 안내, 건강보험료·피부양자 영향, 상담 요약 인쇄와 TA 파이프라인 관리.">
+<title>연단리 7.0%·5.0% 보증 비과세 연금 상담 시뮬레이터</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M9 21l5-6 4 3 5-7' stroke='%2334D399' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -889,6 +889,217 @@ table{border-collapse:collapse; width:100%; font-size:12.8px}
   .delay-table .dtag{font-size:10.5px; margin-top:1px}
 }
 
+/* =========================================================
+   v4 · 연단리 7.0%·5.0% 보증 최전면 강조 (공시이율은 비교·참고용)
+   ========================================================= */
+.guarantee-hero{
+  display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  background:linear-gradient(118deg,#047857 0%, #059669 52%, #0D9488 100%);
+  color:#fff; border-radius:16px; padding:13px 18px 13px; margin-bottom:16px;
+  box-shadow:0 14px 30px -20px rgba(4,120,87,.8);
+}
+.gh-main{display:flex; align-items:center; gap:12px; min-width:0}
+.gh-seal{
+  flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+  height:30px; padding:0 11px; border-radius:9px;
+  background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.38);
+  font-size:11.5px; font-weight:800; letter-spacing:.1em;
+}
+.gh-text{display:flex; flex-direction:column; gap:2px; min-width:0}
+.gh-title{font-size:17px; font-weight:770; letter-spacing:-.02em; line-height:1.35; word-break:keep-all; overflow-wrap:anywhere}
+.gh-title b{font-size:21px; font-weight:830; letter-spacing:-.035em; color:#D1FAE5}
+.gh-title small{font-size:12px; font-weight:650; color:rgba(255,255,255,.82)}
+.gh-sub{font-size:12px; color:rgba(255,255,255,.88); font-weight:560; letter-spacing:-.005em; word-break:keep-all}
+.gh-chip{
+  flex:0 0 auto; font-size:11.5px; font-weight:700; padding:5px 11px; border-radius:999px;
+  background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.34); color:#ECFDF5; white-space:nowrap;
+}
+
+/* 입력 패널 상단 보증 기준 스트립 */
+.panel-guarantee{
+  display:flex; flex-direction:column; gap:1px;
+  background:var(--emerald-soft); border:1px solid var(--emerald-line); border-left:3.4px solid var(--emerald);
+  border-radius:10px; padding:8px 11px 8px; margin-bottom:13px;
+}
+.pgu-tag{font-size:10px; font-weight:750; color:var(--emerald-dk); letter-spacing:.04em}
+.pgu-main{font-size:13.5px; font-weight:760; color:var(--ink); letter-spacing:-.015em}
+.pgu-main b{font-size:15px; font-weight:830; color:var(--emerald-dk); letter-spacing:-.03em}
+.pgu-main small{font-size:10.5px; font-weight:640; color:var(--muted)}
+.pgu-sub{font-size:10.8px; color:var(--emerald-dk); font-weight:620; letter-spacing:-.005em; word-break:keep-all}
+
+/* 비교용 공시이율 필드 톤 다운 */
+.rate-ref .label{color:var(--muted)}
+.rate-ref .value-out.ref{color:var(--muted); background:#F8FAFC; border-color:var(--line)}
+.rate-ref .tip b{color:var(--ink-2); font-weight:720}
+
+/* 3초 요약 배너 상단 보증 줄 */
+.pl-top{display:flex; align-items:center; justify-content:space-between; gap:8px 12px; flex-wrap:wrap}
+.pl-guarantee{display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:11.5px; font-weight:650; color:#A7F3D0; letter-spacing:-.005em}
+.pl-g-pill{
+  display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px;
+  background:#34D399; color:#052E23; font-size:11.5px; font-weight:820; letter-spacing:-.01em; white-space:nowrap;
+}
+.pl-guarantee em{font-style:normal; color:#FDE68A; font-weight:700}
+
+/* KPI 카드 상단 보증 리본 */
+.kpi-top{min-height:19px; margin-bottom:6px; display:flex; align-items:center}
+.kpi-ribbon{
+  display:inline-flex; align-items:center; height:19px; padding:0 8px; border-radius:5px;
+  background:linear-gradient(90deg,#047857,#059669); color:#fff;
+  font-size:10.2px; font-weight:790; letter-spacing:-.005em; white-space:nowrap;
+  box-shadow:0 3px 8px -5px rgba(4,120,87,.7);
+}
+.kpi.guarantee{border-color:var(--emerald-line); background:linear-gradient(165deg,#F4FEF9 0%, #FFFFFF 70%)}
+.kpi.guarantee .kpi-value strong{color:var(--emerald-dk)}
+.kpi.guarantee::after{content:''; position:absolute; inset:0 0 auto 0; height:2.5px; background:linear-gradient(90deg,#047857,#34D399)}
+
+/* 3자 비교 카드 — 본 연금 보증 태그 */
+.cmp-card.em .cmp-sub{white-space:normal; overflow:visible; text-overflow:clip; line-height:1.45}
+.cmp-gtag{display:block; color:var(--emerald-dk); font-weight:770; font-size:10.6px; margin-bottom:1px; letter-spacing:-.005em}
+
+/* 공시이율 민감도 — 보증 고정 문구 */
+.sens-title b{color:var(--emerald-dk); font-weight:760}
+.sens-lead{
+  font-size:11.5px; font-weight:650; color:var(--emerald-dk); line-height:1.5; letter-spacing:-.008em;
+  background:var(--emerald-soft); border:1px solid var(--emerald-line); border-radius:8px;
+  padding:6px 9px; margin-bottom:7px; word-break:keep-all;
+}
+.sens-lead b{font-weight:800}
+
+@media (max-width:720px){
+  .guarantee-hero{padding:11px 13px 11px; border-radius:13px; gap:8px; margin-bottom:13px}
+  .gh-seal{display:none}
+  .gh-title{font-size:14px}
+  .gh-title b{font-size:16.5px}
+  .gh-title small{font-size:10.5px}
+  .gh-sub{font-size:10.8px}
+  .gh-chip{font-size:10.5px; padding:4px 9px}
+  .kpi-ribbon{font-size:9.5px; padding:0 6px; height:18px}
+  .kpi-top{min-height:18px; margin-bottom:5px}
+  .pl-guarantee{font-size:10.8px}
+  .pl-g-pill{font-size:10.5px; padding:2.5px 8px}
+  .pgu-main{font-size:12.5px}
+  .pgu-main b{font-size:14px}
+}
+
+/* =========================================================
+   v5 · 개시나이 슬라이더 · 과세 적금 환산 · 휘발성 성함 · 발표 모드 · 실측값
+   ========================================================= */
+.seg-5{grid-template-columns:repeat(5,1fr)}
+.seg-5 button{padding:7px 2px; font-size:12px}
+.start-slider{display:flex; align-items:center; gap:8px; margin-top:9px}
+.start-slider input[type=range]{flex:1; margin:0}
+.ss-cap{font-size:10.5px; font-weight:650; color:var(--faint); white-space:nowrap}
+.start-hint{margin-top:6px; font-size:11px; color:var(--muted); font-weight:600; line-height:1.45; word-break:keep-all}
+
+.head-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+.mode-btn{
+  display:inline-flex; align-items:center; gap:6px;
+  border:1px solid var(--emerald-line); background:var(--emerald-soft); color:var(--emerald-dk);
+  padding:8px 13px; border-radius:999px; font-size:12.5px; font-weight:700; letter-spacing:-.01em;
+  cursor:pointer; white-space:nowrap; box-shadow:var(--shadow-xs); transition:all .15s ease;
+}
+.mode-btn svg{width:16px; height:16px}
+.mode-btn:hover{background:#DDFBEF; border-color:#8FE0C2}
+.mode-btn.is-on{background:var(--emerald); color:#fff; border-color:var(--emerald)}
+.mode-btn.exit{background:var(--emerald); color:#fff; border-color:var(--emerald)}
+.mode-btn.exit:hover{background:var(--emerald-dk)}
+
+/* 3초 배너 — 고객 성함 · 환산 · 실측값 */
+.pl-for{
+  display:inline-block; margin-bottom:8px; padding:4px 11px; border-radius:9px;
+  background:rgba(52,211,153,.18); border:1px solid rgba(110,231,183,.45);
+  font-size:14px; font-weight:780; color:#fff; letter-spacing:-.015em; word-break:keep-all;
+}
+.pl-foot{margin-top:9px; display:flex; flex-direction:column; gap:5px}
+.pl-equiv{font-size:11.8px; font-weight:620; color:#D1FAE5; letter-spacing:-.005em; word-break:keep-all}
+.pl-equiv b{color:#fff; font-weight:790}
+.pl-actual{font-size:11px; font-weight:680; color:#FDE68A; letter-spacing:-.005em}
+
+/* 과세 적금 세전 환산 박스 */
+.equiv{
+  display:flex; align-items:center; justify-content:space-between; gap:8px 16px; flex-wrap:wrap;
+  background:linear-gradient(100deg,#ECFDF5,#FFFFFF 72%); border:1px solid var(--emerald-line);
+  border-radius:12px; padding:9px 13px; margin:0 0 12px;
+}
+.equiv-main{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+.equiv-label{font-size:11.5px; font-weight:750; color:var(--emerald-dk); letter-spacing:-.01em}
+.equiv-label em{font-style:normal; font-weight:600; color:var(--muted); font-size:10.5px; margin-left:2px}
+.equiv-value{font-size:12.5px; font-weight:700; color:var(--ink-2)}
+.equiv-value b{font-size:20px; font-weight:830; color:var(--emerald-dk); letter-spacing:-.035em}
+.equiv-sub{flex:1 1 320px; font-size:11px; line-height:1.5; color:var(--muted); letter-spacing:-.005em; word-break:keep-all}
+.equiv-sub b{color:var(--ink); font-weight:730}
+
+/* 실측값 입력 */
+.actual-row{display:flex; align-items:flex-end; gap:8px; margin-top:8px}
+.actual-row .field{flex:1; min-width:0}
+.actual-row .ghost-btn{flex:0 0 auto; height:38px; white-space:nowrap}
+
+/* 고객 설명(심플 발표) 모드 */
+body.present .tabs,
+body.present .page-head,
+body.present .save-state,
+body.present #btnSettings,
+body.present .input-panel,
+body.present .verdict,
+body.present .kpis,
+body.present .delay-card,
+body.present .refund-card,
+body.present .health-card,
+body.present .faq-card,
+body.present .talk-card,
+body.present .kakao-card,
+body.present .result-actions,
+body.present .site-foot{display:none !important}
+body.present .main{max-width:1120px; padding-top:20px}
+body.present .sim-grid{grid-template-columns:minmax(0,1fr); max-width:1040px; margin:0 auto}
+body.present .results{gap:22px}
+body.present .plain-hero{padding:22px 26px 20px; border-radius:22px}
+body.present .pl-line{font-size:20px; line-height:1.55; margin-top:8px}
+body.present .pl-guarantee{font-size:13px}
+body.present .pl-g-pill{font-size:13px; padding:4px 11px}
+body.present .pl-chip{font-size:12.5px; padding:5px 12px}
+body.present .pl-equiv{font-size:13px}
+body.present .pl-for{font-size:17px}
+body.present .guarantee-hero{padding:16px 22px; margin-bottom:18px}
+body.present .gh-title{font-size:20px}
+body.present .gh-title b{font-size:25px}
+body.present .gh-sub{font-size:13px}
+body.present .card{padding:22px 24px 20px; border-radius:20px}
+body.present .card-head h2{font-size:17px}
+body.present .card-sub{font-size:12.8px}
+body.present .cmp-value{font-size:22px}
+body.present .cmp-name{font-size:12px}
+body.present .cmp-sub{font-size:11.5px}
+body.present .equiv-value b{font-size:24px}
+body.present .equiv-sub{font-size:12px}
+body.present #chart{max-height:440px}
+body.present .pd-plain, body.present .pd-facts{}
+
+@media (max-width:900px){
+  body.present .sim-grid{max-width:none}
+  body.present .cmp-cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  .head-actions{justify-content:flex-start; width:100%}
+  .mode-btn{padding:7px 11px; font-size:12px}
+  .mode-btn.exit{padding:7px 11px; font-size:11.5px}
+  body.present .main{padding:14px 12px 36px}
+  body.present .plain-hero{padding:16px 15px 14px; border-radius:18px}
+  body.present .pl-line{font-size:15.6px}
+  body.present .pl-guarantee{font-size:11.5px}
+  body.present .pl-g-pill{font-size:11.5px}
+  body.present .card{padding:15px 13px; border-radius:16px}
+  body.present .card-head h2{font-size:15px}
+  body.present .gh-title{font-size:14.5px}
+  body.present .gh-title b{font-size:17px}
+  .equiv{padding:8px 10px}
+  .equiv-value b{font-size:18px}
+  .seg-5 button{font-size:11.2px; padding:7px 0}
+  .actual-row{flex-wrap:wrap}
+  .actual-row .ghost-btn{width:100%; height:34px}
+}
+
 /* ---- _src/50.print.css ---- */
 /* =========================================================
    인쇄용 상담 요약서 (A4 1장)
@@ -1063,6 +1274,71 @@ table{border-collapse:collapse; width:100%; font-size:12.8px}
   .pd-facts em{font-size:5.9pt}
 }
 
+/* v4 · 인쇄물 최상단 연단리 7.0%·5.0% 보증 스트립 */
+.pd-guarantee{
+  display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+  background:#ECFDF5; border:1px solid #B7EBD6; border-left:3.4px solid #059669;
+  border-radius:5px; padding:3px 9px; margin-bottom:5px; line-height:1.4;
+}
+.pd-guarantee b{font-size:8.6pt; font-weight:800; color:#047857; letter-spacing:-.01em}
+.pd-guarantee span{font-size:7.2pt; color:#334155; font-weight:600}
+@media print{
+  .pd-guarantee{padding:2px 8px; margin-bottom:4px; gap:6px}
+  .pd-guarantee b{font-size:7.8pt}
+  .pd-guarantee span{font-size:6.5pt}
+}
+
+/* v4 · 1페이지 유지 보정 (보증 스트립·실측값 수용) */
+@media print{
+  .pd-head{padding-bottom:3px; margin-bottom:5px}
+  .pd-head h1{font-size:14.5pt}
+  .pd-cust{padding:2.5px 8px; margin-bottom:5px; font-size:7.5pt}
+  .pd-guarantee{padding:1.5px 7px; margin-bottom:3px}
+  .pd-guarantee b{font-size:7.3pt}
+  .pd-guarantee span{font-size:6.2pt}
+  .pd-plain{font-size:7pt; padding:2px 8px; margin-bottom:4px; line-height:1.4}
+  .pd-kpis{gap:4px; margin-bottom:5px}
+  .pd-kpis>div{padding:2.5px 7px 3px}
+  .pd-kpis p{font-size:6.3pt}
+  .pd-kpis strong{font-size:11.6pt}
+  .pd-kpis span{font-size:6.3pt}
+  .pd-facts{gap:4px; margin-bottom:4px}
+  .pd-cols{gap:9px; margin-bottom:4px}
+  .pd-sec{margin-bottom:3px}
+  .pd-sec h2{font-size:7.5pt; margin-bottom:2px}
+  .pd-table{font-size:6.9pt}
+  .pd-table th,.pd-table td{padding:1.5px 4px}
+  .pd-table thead th{font-size:6.2pt}
+  .pd-table.kv{font-size:6.9pt}
+  .pd-table.kv th,.pd-table.kv td{padding:1.3px 4px}
+  .pd-checks li{font-size:6.9pt; padding:1.1px 0}
+  .pd-checks li span{font-size:6pt; min-width:24px}
+  .pd-checks li em{font-size:6.2pt}
+  .pd-talk{gap:1px}
+  .pd-talk li{font-size:7pt; line-height:1.36}
+  .pd-note{font-size:6.2pt; margin-top:1.5px}
+  .pd-chart figcaption{font-size:6pt}
+  .pd-foot{margin-top:3px; padding-top:3px}
+  .pd-foot>p{font-size:6pt; line-height:1.4}
+  .pd-sign{margin-top:3px; font-size:7pt}
+}
+
+/* v5 · 인쇄 — 고객 성함 헤드라인 · 과세 적금 환산 · 실측값 태그 */
+.pd-equiv{
+  font-size:7.1pt; font-weight:650; color:#334155; line-height:1.4; letter-spacing:-.005em;
+  background:#F8FAFC; border:1px solid #E5EAF2; border-radius:4px; padding:2px 8px; margin:0 0 5px;
+  word-break:keep-all;
+}
+.pd-equiv b{color:#047857; font-weight:800}
+.pd-actual-tag{
+  font-style:normal; font-size:6.8pt; font-weight:750; color:#7C2D12;
+  background:#FFFBEB; border:1px solid #FCE3B0; border-radius:4px; padding:0 5px; white-space:nowrap;
+}
+@media print{
+  .pd-equiv{font-size:6.4pt; padding:1.5px 7px; margin-bottom:4px}
+  .pd-actual-tag{font-size:6.1pt}
+}
+
 </style>
 </head>
 <body>
@@ -1076,7 +1352,7 @@ table{border-collapse:collapse; width:100%; font-size:12.8px}
         </span>
         <span class="brand-text">
           <span class="brand-title">연금 상담 스튜디오</span>
-          <span class="brand-sub">금리연동연금액 보증형 비과세 연금 시뮬레이터</span>
+          <span class="brand-sub">연단리 7.0%·5.0% 보증 비과세 연금 시뮬레이터</span>
         </span>
       </div>
 
@@ -1094,6 +1370,10 @@ table{border-collapse:collapse; width:100%; font-size:12.8px}
 
       <div class="top-actions">
         <span class="save-state" id="saveState" aria-live="polite"></span>
+        <button class="mode-btn exit" id="btnPresentExit" type="button" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>고객 설명 모드 종료</span>
+        </button>
         <button class="icon-btn" id="btnSettings" aria-label="설정" title="설정">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 12.6a2.6 2.6 0 100-5.2 2.6 2.6 0 000 5.2z" stroke="currentColor" stroke-width="1.5"/><path d="M16.1 11.7a1.4 1.4 0 00.28 1.54l.05.05a1.7 1.7 0 11-2.4 2.4l-.05-.05a1.4 1.4 0 00-1.54-.28 1.4 1.4 0 00-.85 1.28v.14a1.7 1.7 0 11-3.4 0v-.08a1.4 1.4 0 00-.92-1.28 1.4 1.4 0 00-1.54.28l-.05.05a1.7 1.7 0 11-2.4-2.4l.05-.05a1.4 1.4 0 00.28-1.54 1.4 1.4 0 00-1.28-.85H2.2a1.7 1.7 0 110-3.4h.08a1.4 1.4 0 001.28-.92 1.4 1.4 0 00-.28-1.54l-.05-.05a1.7 1.7 0 112.4-2.4l.05.05a1.4 1.4 0 001.54.28h.07a1.4 1.4 0 00.85-1.28V2.2a1.7 1.7 0 013.4 0v.08a1.4 1.4 0 00.85 1.28 1.4 1.4 0 001.54-.28l.05-.05a1.7 1.7 0 112.4 2.4l-.05.05a1.4 1.4 0 00-.28 1.54v.07a1.4 1.4 0 001.28.85h.14a1.7 1.7 0 110 3.4h-.08a1.4 1.4 0 00-1.28.85z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
         </button>
@@ -1105,15 +1385,33 @@ table{border-collapse:collapse; width:100%; font-size:12.8px}
 
     <!-- ============================ TAB 1 · SIMULATOR ============================ -->
     <section class="view is-active" id="view-sim" role="tabpanel" aria-labelledby="tab-sim">
+      <!-- 최상단 보증 배지: 이 상품의 정체성 = 연단리 7.0%·5.0% 보증 -->
+      <div class="guarantee-hero" id="guaranteeHero" role="note" aria-label="이 상품의 핵심 보증">
+        <div class="gh-main">
+          <span class="gh-seal" aria-hidden="true">보증</span>
+          <span class="gh-text">
+            <span class="gh-title">연단리 <b>7.0%</b> <small>(20년 이내)</small> · <b>5.0%</b> <small>(20년 초과)</small> 최저연금기준금액 보증</span>
+            <span class="gh-sub">이 상품의 연금액은 시장 공시이율과 무관하게 이 보증금액으로 결정됩니다 — 금리가 내려가도 줄지 않습니다.</span>
+          </span>
+        </div>
+        <span class="gh-chip">공시이율 무관 · 금리 하락 방어</span>
+      </div>
+
       <div class="page-head">
         <div>
           <h1>금리연동연금액 보증형 비과세 연금</h1>
-          <p>연단리 7%·5% 최저연금기준금액 보증 구조로 연금액을 계산하고, 일반연금·과세 적금과 비교한 뒤 중도해지 유의사항까지 한 장의 상담 요약서로 인쇄하세요.</p>
+          <p>연단리 7.0%·5.0% 최저연금기준금액 보증 구조로 연금액을 계산하고, 일반연금·과세 적금과 비교한 뒤 중도해지 유의사항까지 한 장의 상담 요약서로 인쇄하세요.</p>
         </div>
-        <div class="preset-row" role="group" aria-label="고객 유형 빠른 설정">
-          <button class="preset" data-preset="rep40">대표 설계 · 40세 65세 월30만</button>
-          <button class="preset" data-preset="rep34">34세 · 65세 월30만</button>
-          <button class="preset" data-preset="mid45">45세 · 65세 월50만</button>
+        <div class="head-actions">
+          <button class="mode-btn" id="btnPresent" type="button" aria-pressed="false" title="고객에게 보여주는 심플 화면으로 전환">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.6" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M7 16.5h6M10 13.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span class="mode-label">고객 설명 모드</span>
+          </button>
+          <div class="preset-row" role="group" aria-label="고객 유형 빠른 설정">
+            <button class="preset" data-preset="rep40">대표 설계 · 40세 65세 월30만</button>
+            <button class="preset" data-preset="rep34">34세 · 65세 월30만</button>
+            <button class="preset" data-preset="mid45">45세 · 65세 월50만</button>
+          </div>
         </div>
       </div>
 
@@ -1126,11 +1424,17 @@ table{border-collapse:collapse; width:100%; font-size:12.8px}
             <button class="ghost-btn" id="btnResetSim" type="button">초기화</button>
           </div>
 
+          <div class="panel-guarantee" role="note">
+            <span class="pgu-tag">연금액 기준 · 보증</span>
+            <span class="pgu-main">연단리 <b>7.0%</b> <small>(20년 이내)</small> · <b>5.0%</b> <small>(20년 초과)</small></span>
+            <span class="pgu-sub">최저연금기준금액 보증 — 시장 공시이율과 무관하게 연금액 고정</span>
+          </div>
+
           <div class="field-group">
             <div class="grid-2">
               <label class="field">
-                <span class="label">고객 이름 <em class="opt">선택</em></span>
-                <input type="text" id="inName" maxlength="20" placeholder="예) 김00 고객" autocomplete="off">
+                <span class="label">고객 성함 <em class="opt">선택 · 저장 안 됨</em></span>
+                <input type="text" id="inName" maxlength="20" placeholder="예) 홍길동" autocomplete="off">
               </label>
               <label class="field">
                 <span class="label">나이 <em class="opt">가입 만15~49세</em></span>
@@ -1188,14 +1492,22 @@ table{border-collapse:collapse; width:100%; font-size:12.8px}
 
             <div class="field">
               <div class="label-row">
-                <span class="label">연금 개시 나이</span>
-                <span class="hint" id="deferHint">—</span>
+                <span class="label">연금 개시 나이 <em class="opt">1세 단위 조절</em></span>
+                <output class="value-out" id="outStart">65세</output>
               </div>
-              <div class="seg seg-3" id="segStart" role="group">
+              <div class="seg seg-5" id="segStart" role="group" aria-label="연금 개시 나이 빠른 선택">
                 <button type="button" data-val="55">55세</button>
                 <button type="button" data-val="60">60세</button>
                 <button type="button" data-val="65" class="is-active">65세</button>
+                <button type="button" data-val="70">70세</button>
+                <button type="button" data-val="75">75세</button>
               </div>
+              <div class="start-slider">
+                <span class="ss-cap">55</span>
+                <input type="range" id="rgStart" min="55" max="80" step="1" aria-label="연금 개시 나이 (1세 단위, 55~80세)">
+                <span class="ss-cap">80세</span>
+              </div>
+              <p class="hint start-hint" id="deferHint">—</p>
             </div>
 
             <div class="static-line">
@@ -1206,14 +1518,14 @@ table{border-collapse:collapse; width:100%; font-size:12.8px}
           </div>
 
           <div class="field-group">
-            <div class="field">
+            <div class="field rate-ref">
               <div class="label-row">
-                <span class="label">공시이율 가정 <em class="opt">현재 2.52%</em></span>
-                <output class="value-out" id="outRate">2.52%</output>
+                <span class="label">비교용 시장 공시이율 <em class="opt">일반연금·중도적립액 참고</em></span>
+                <output class="value-out ref" id="outRate">2.52%</output>
               </div>
-              <input type="range" id="rgRate" min="1" max="6" step="0.01" aria-label="공시이율 가정">
-              <div class="scale-row"><span>1.0%</span><span>2.52%</span><span>6.0%</span></div>
-              <p class="tip">보증 연금액은 최저연금기준금액(연단리 7%·5%)으로 결정되어 공시이율이 내려가도 줄지 않습니다. 공시이율은 계약자적립액과 과세 적금 비교에 반영됩니다.</p>
+              <input type="range" id="rgRate" min="1" max="6" step="0.01" aria-label="비교용 시장 공시이율 (일반연금·중도적립액 참고)">
+              <div class="scale-row"><span>1.0%</span><span>참고 2.52%</span><span>6.0%</span></div>
+              <p class="tip"><b>본 상품의 연금액은 이 값과 무관</b> — 연단리 7.0%·5.0% 최저연금기준금액 보증으로 고정됩니다. 공시이율은 일반연금 비교·계약자적립액·중도해지 환급률 참고에만 쓰입니다.</p>
             </div>
           </div>
 
@@ -1232,7 +1544,7 @@ table{border-collapse:collapse; width:100%; font-size:12.8px}
               </div>
               <div class="grid-2">
                 <label class="field sm">
-                  <span class="label">일반연금 공시이율</span>
+                  <span class="label">일반연금 시장 공시이율 <em class="opt">비교</em></span>
                   <span class="input-suffix"><input type="number" id="inGenRate" min="0" max="8" step="0.1"><span>%</span></span>
                 </label>
                 <label class="field sm">
@@ -1252,7 +1564,32 @@ table{border-collapse:collapse; width:100%; font-size:12.8px}
             </div>
           </details>
 
-          <p class="panel-foot"><span class="dot-live"></span> 입력값은 이 브라우저에만 자동 저장됩니다.</p>
+          <!-- 전산 설계서 실측값 덮어쓰기 -->
+          <details class="advanced" id="actualBox">
+            <summary>설계서 실측값 적용 <span class="sum-note">전산 수치로 덮어쓰기 · 오차 0%</span></summary>
+            <div class="adv-body">
+              <div class="grid-2">
+                <label class="field sm">
+                  <span class="label">실제 최저연금기준금액</span>
+                  <span class="input-suffix"><input type="text" id="inActualGmin" inputmode="numeric" autocomplete="off" placeholder="예) 82,905,000"><span>원</span></span>
+                </label>
+                <label class="field sm">
+                  <span class="label">실제 보증 연금액 (연)</span>
+                  <span class="input-suffix"><input type="text" id="inActualAnnuity" inputmode="numeric" autocomplete="off" placeholder="예) 3,508,540"><span>원</span></span>
+                </label>
+              </div>
+              <div class="actual-row">
+                <label class="field sm">
+                  <span class="label">또는 실제 월 연금액</span>
+                  <span class="input-suffix"><input type="text" id="inActualMonthly" inputmode="numeric" autocomplete="off" placeholder="연금액 ÷ 12"><span>원</span></span>
+                </label>
+                <button type="button" class="ghost-btn" id="btnClearActual">실측값 해제</button>
+              </div>
+              <p class="tip" id="actualNote">전산 설계서의 <b>최저연금기준금액</b> 또는 <b>보증 연금액(연/월)</b>을 넣으면 3초 결론·3자 비교·배수·카톡·인쇄물이 모두 실측값 기준으로 다시 계산됩니다. 설계 조건(나이·성별·월납·납기·개시나이)을 바꾸면 실측값은 자동 해제됩니다.</p>
+            </div>
+          </details>
+
+          <p class="panel-foot"><span class="dot-live"></span> 설계 조건은 이 브라우저에 저장됩니다.(고객 성함 제외)</p>
         </aside>
 
         <!-- ---------- results ---------- -->
@@ -1260,9 +1597,17 @@ table{border-collapse:collapse; width:100%; font-size:12.8px}
 
           <!-- ④ 3초 결론 번역 배너 -->
           <article class="plain-hero" id="plainHero">
-            <p class="pl-kicker">3초 요약 · 어려운 말 없이</p>
+            <p class="pl-for" id="plainFor" hidden></p>
+            <div class="pl-top">
+              <p class="pl-guarantee"><span class="pl-g-pill">연단리 7.0% · 5.0% 보증</span><span>20년 이내 7.0% · 20년 초과 5.0% 최저연금기준금액 보증 <em>공시이율 무관</em></span></p>
+              <p class="pl-kicker">3초 요약 · 어려운 말 없이</p>
+            </div>
             <p class="pl-line" id="plainLine">월 납입액을 입력하면 3초 요약이 바로 나옵니다.</p>
             <div class="pl-chips" id="plainChips"></div>
+            <div class="pl-foot">
+              <p class="pl-equiv" id="plainEquiv" hidden></p>
+              <p class="pl-actual" id="plainActual" hidden></p>
+            </div>
           </article>
 
           <div class="verdict" id="verdict">
@@ -1278,21 +1623,25 @@ table{border-collapse:collapse; width:100%; font-size:12.8px}
 
           <div class="kpis">
             <article class="kpi">
+              <p class="kpi-top" aria-hidden="true"></p>
               <p class="kpi-label">총 납입원금</p>
               <p class="kpi-value"><strong id="kpiPrincipal">3,600</strong><span class="unit">만 원</span></p>
               <p class="kpi-sub" id="kpiPrincipalSub">월 30만 원 × 120회</p>
             </article>
-            <article class="kpi">
+            <article class="kpi guarantee">
+              <p class="kpi-top"><span class="kpi-ribbon">연단리 7.0% · 5.0% 보증</span></p>
               <p class="kpi-label">최저연금기준금액 (보증)</p>
               <p class="kpi-value"><strong id="kpiBase">8,291</strong><span class="unit">만 원</span></p>
-              <p class="kpi-sub" id="kpiBaseSub">연단리 7%·5% 보증</p>
+              <p class="kpi-sub" id="kpiBaseSub">20년 이내 7.0% · 20년 초과 5.0%</p>
             </article>
             <article class="kpi accent">
+              <p class="kpi-top"><span class="kpi-ribbon">보증 연금액 · 금리 무관</span></p>
               <p class="kpi-label">예상 연금액 (연)</p>
               <p class="kpi-value"><strong id="kpiAnnuity">351</strong><span class="unit">만 원</span></p>
               <p class="kpi-sub" id="kpiAnnuitySub">월 29만 원 · 일반연금 대비 +126만 원</p>
             </article>
             <article class="kpi">
+              <p class="kpi-top" aria-hidden="true"></p>
               <p class="kpi-label">비과세 절세액</p>
               <p class="kpi-value"><strong id="kpiSave">722</strong><span class="unit">만 원</span></p>
               <p class="kpi-sub" id="kpiSaveSub">보험차익 × 이자소득세 15.4%</p>
@@ -1319,7 +1668,7 @@ table{border-collapse:collapse; width:100%; font-size:12.8px}
                 <p class="pg-label">연금 개시 전 사망 시 최저 보증</p>
                 <p class="pg-value"><strong id="pgDeath">8,291</strong><span class="unit">만 원</span></p>
                 <p class="pg-sub" id="pgDeathSub">계약자적립액이 아니라 최저연금기준금액으로 보증</p>
-                <p class="pg-note" id="pgDeathNote">연단리 7%·5% 보증 구조 · 상품설명서 p.10</p>
+                <p class="pg-note" id="pgDeathNote">연단리 7.0%·5.0% 보증 구조 · 상품설명서 p.10</p>
               </div>
             </div>
             <p class="protect-line" id="protectLine"></p>
@@ -1329,11 +1678,12 @@ table{border-collapse:collapse; width:100%; font-size:12.8px}
             <div class="card-head">
               <div>
                 <h2>본 연금 vs 일반연금 vs 과세 적금</h2>
-                <p class="card-sub">같은 납입 조건 · 같은 지급률 적용 가정 · 99세까지 누적 비교</p>
+                <p class="card-sub">본 연금은 <b>연단리 7.0%·5.0% 보증(금리 무관)</b> · 일반연금·과세 적금은 시장 공시이율 2.4%(변동) 가정 · 99세까지 누적 비교</p>
               </div>
-              <span class="mini-badge" id="cmpBadge">일반연금 2.4% 가정</span>
+              <span class="mini-badge" id="cmpBadge">일반연금 시장 공시이율 2.4% 가정</span>
             </div>
             <div class="cmp-cards" id="cmpCards"></div>
+            <div class="equiv" id="equivBox"></div>
             <div class="table-wrap">
               <table class="cmp-table" id="cmpTable"></table>
             </div>
@@ -1556,7 +1906,7 @@ table{border-collapse:collapse; width:100%; font-size:12.8px}
 
     <footer class="site-foot">
       <p>모든 계산과 저장은 사용자의 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.</p>
-      <p class="muted">예시 금액은 가정에 따른 추정치입니다. 실제 상품의 적립금·연금액은 공시이율, 사업비, 세법과 건강보험 규정에 따라 달라질 수 있습니다.</p>
+      <p class="muted">본 상품의 보증 연금액은 최저연금기준금액(연단리 7.0%·5.0%) 기준이며, 참고용 시장 공시이율은 일반연금·계약자적립액 비교에만 쓰입니다. 실제 적립금·연금액은 사업비, 세법과 건강보험 규정에 따라 달라질 수 있습니다.</p>
     </footer>
   </main>
 </div>
@@ -2050,6 +2400,19 @@ const Engine = (() => {
     return bal;
   }
 
+  /* 과세 적금 세전 환산 이율(%) — 같은 월납·납기로 목표 기준금액(세후)에 도달하는 세전 연이율 */
+  function equivSavingsRate(monthly, term, N, targetBase, taxRate, principal) {
+    if (!(monthly > 0) || !(targetBase > principal) || !(N > 0)) return null;
+    const need = principal + (targetBase - principal) / Math.max(1e-6, 1 - taxRate);
+    let lo = 0, hi = 50;
+    if (fvAt(monthly, term, N, hi) < need) return null;
+    for (let k = 0; k < 48; k++) {
+      const mid = (lo + hi) / 2;
+      if (fvAt(monthly, term, N, mid) < need) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
   /* 계약자적립액 (공시이율 가정) — 연금개시 전까지 */
   function achAt(monthly, term, t, ratePct) {
     const i = mRate(ratePct);
@@ -2128,7 +2491,7 @@ const Engine = (() => {
     const floor = principal > 0 ? principal + 1000 : 0;    // 「이미 납입한 보험료 + 1,000원」 최저
 
     /* 보증 기준: 최저연금기준금액 (연단리 7%·5%) */
-    const gmin = gminAt(monthly, term, N);
+    const gminCalc = gminAt(monthly, term, N);
 
     /* 공시 가정: 연금개시시점 계약자적립액 */
     const achRaw = achAt(monthly, term, N, rate);
@@ -2138,14 +2501,30 @@ const Engine = (() => {
     const baseRate = baseRateOf(startAgeEff, sex);
     const bonus = bonusOf(N);
     const payoutRate = baseRate * (1 + bonus / 100);        // %
+    const pr = payoutRate / 100;
 
-    /* 연금기준금액 = max(최저연금기준금액, 계약자적립액) */
-    const baseGuaranteed = gmin;
-    const basePublic = Math.max(gmin, ach);
-    const usedGuarantee = baseGuaranteed >= basePublic - 1e-6;  // 보증이 더 큰 경우(일반적)
+    /* 전산 설계서 실측값 덮어쓰기 (오차 0% 보정) */
+    const ovG = Math.max(0, num(s.actualGmin, 0));
+    const ovA = Math.max(0, num(s.actualAnnuity, 0)) || Math.max(0, num(s.actualMonthly, 0)) * 12;
+    const actualApplied = monthly > 0 && (ovG > 0 || ovA > 0);
 
-    const annuityG = baseGuaranteed * payoutRate / 100;     // 보증 기준 연금연액
-    const annuityP = basePublic * payoutRate / 100;         // 공시 가정 연금연액
+    /* 연금기준금액 = max(최저연금기준금액, 계약자적립액) — 실측값이 있으면 실측값을 우선 */
+    let gmin, baseGuaranteed, basePublic, usedGuarantee, annuityG, annuityP;
+    if (actualApplied) {
+      baseGuaranteed = ovG > 0 ? ovG : (pr > 0 ? ovA / pr : gminCalc);
+      gmin = baseGuaranteed;
+      annuityG = ovA > 0 ? ovA : baseGuaranteed * pr;
+      annuityP = Math.max(annuityG, ach * pr);
+      basePublic = pr > 0 ? annuityP / pr : Math.max(baseGuaranteed, ach);
+      usedGuarantee = baseGuaranteed >= basePublic - 1e-6;
+    } else {
+      gmin = gminCalc;
+      baseGuaranteed = gmin;
+      basePublic = Math.max(gmin, ach);
+      usedGuarantee = baseGuaranteed >= basePublic - 1e-6;
+      annuityG = baseGuaranteed * pr;
+      annuityP = basePublic * pr;
+    }
     const monthlyG = annuityG / 12;
     const monthlyP = annuityP / 12;
 
@@ -2154,6 +2533,9 @@ const Engine = (() => {
     const endAge = 99;
     const cumG = annuityG * payoutYears;
     const cumP = annuityP * payoutYears;
+
+    /* 과세 적금 세전 환산 이율 — 99세까지 총 수령액(비과세)과 같아지는 세전 연이율 */
+    const savEquivRate = equivSavingsRate(monthly, term, N, basePublic, taxRate, principal);
 
     /* 일반연금(해지환급형) — 공시이율 가정으로 적립 → 같은 지급률 */
     const genFund = genFundAt(monthly, term, N, genRate);
@@ -2197,13 +2579,14 @@ const Engine = (() => {
     }));
 
     /* 적립기 시계열 (0 ~ N년) */
+    const accScale = (actualApplied && gminCalc > 0) ? baseGuaranteed / gminCalc : 1;
     const acc = [];
     for (let y = 0; !light && y <= N; y += 1) {
       const paid = paidAt(monthly, term, y);
       const gross = savingsGrossAt(monthly, term, y, rate);
       acc.push({
         t: y, age: age + y,
-        gmin: gminAt(monthly, term, y),
+        gmin: gminAt(monthly, term, y) * accScale,
         paid,
         gen: genFundAt(monthly, term, y, genRate),
         save: paid + Math.max(0, gross - paid) * (1 - taxRate),
@@ -2259,7 +2642,7 @@ const Engine = (() => {
       delay = [0, 1, 5].map(d => {
         if (d === 0) return nowRow;
         const target = age + d;
-        const rr = run(Object.assign({}, s, { age: target }), { light: true });
+        const rr = run(Object.assign({}, s, { age: target, actualGmin: 0, actualAnnuity: 0, actualMonthly: 0 }), { light: true });
         const ok = rr.inputs.age === target;      // 가입연령 상한 초과로 보정된 경우
         return {
           offset: d, age: target, N: rr.N, payEndAge: rr.payEndAge, startAgeEff: rr.startAgeEff,
@@ -2268,6 +2651,10 @@ const Engine = (() => {
         };
       });
       delay.forEach(x => {
+        if (x.offset > 0 && x.ok && actualApplied && gminCalc > 0) {
+          const k = baseGuaranteed / gminCalc;
+          x.gmin *= k; x.annuity *= k; x.cum *= k;
+        }
         x.lossAnn = x.ok ? annuityP - x.annuity : 0;
         x.lossCum = x.ok ? cumP - x.cum : 0;
         x.sameStart = x.startAgeEff === startAgeEff;
@@ -2279,9 +2666,11 @@ const Engine = (() => {
       ageOk: age >= 15 && age < 50,
       N, payMonths, payEndAge, startAgeEff, endAge, payoutYears, adjusted,
       baseRate, bonus, payoutRate,
-      gmin, achRaw, ach, floor, baseGuaranteed, basePublic, usedGuarantee,
+      gmin, gminCalc, achRaw, ach, floor, baseGuaranteed, basePublic, usedGuarantee,
+      actualApplied, actualGmin: ovG, actualAnnuity: ovA,
       annuityG, annuityP, monthlyG, monthlyP, cumG, cumP,
       monthlyPayout: monthlyP, monthlyGuaranteed: monthlyG,
+      savEquivRate,
       genFund, genAnnuity, genCum,
       savGross, savInterest, savTax, savNet, savAnnuity, savCum,
       monthlyTaxed: savAnnuity / 12,
@@ -2345,7 +2734,7 @@ const Engine = (() => {
   }
 
   return {
-    run, health, gminAt, achAt, genFundAt, fvAt, surrRate,
+    run, health, gminAt, achAt, genFundAt, fvAt, surrRate, equivSavingsRate,
     baseRateOf, bonusOf, mRate,
     BASE_RATE, LONG_BONUS, SURR, SURR_GEN, GMIN, ACH
   };
@@ -2362,14 +2751,23 @@ window.Engine = Engine;
 const Sim = (() => {
 
   const DEFAULTS = {
-    name: '', age: 40, sex: 'm', monthly: 300000, term: 10, startAge: 65,
+    age: 40, sex: 'm', monthly: 300000, term: 10, startAge: 65,
     rate: 2.52, genRate: 2.4, inflation: 2.5, tax: 15.4, depLimit: 2000, property: 0,
     nps: 85, other: 0, hrate: 7.19, ltc: 13.14,
-    same: true, chartMode: 'accum'
+    same: true, chartMode: 'accum',
+    actualGmin: 0, actualAnnuity: 0, actualMonthly: 0
   };
 
+  /* 고객 성함은 휘발성(저장 안 됨) — 새로고침하면 비워집니다. */
+  let VOL = { name: '' };
+
   let S = Object.assign({}, DEFAULTS, store.get(KEYS.sim, {}));
+  delete S.name;                                           // 구버전 저장값에 남은 이름 제거(비저장)
+  if (!(Number(S.startAge) >= 55)) S.startAge = 65;
+  S.startAge = clamp(Math.round(num(S.startAge, 65)), 55, 80);
   let R = null, H = null;
+  let present = false;
+  const DESIGN_KEYS = ['age', 'sex', 'monthly', 'term', 'startAge'];
 
   const SEX_LABEL = v => v === 'f' ? '여' : '남';
 
@@ -2386,6 +2784,29 @@ const Sim = (() => {
     $('#btnToBoard').addEventListener('click', toBoard);
     $('#btnCopyTalk').addEventListener('click', copyTalk);
     $('#btnCopyKakao').addEventListener('click', copyKakao);
+
+    /* 고객 설명(심플 발표) 모드 토글 */
+    const setPresent = (on) => {
+      present = !!on;
+      document.body.classList.toggle('present', present);
+      const b = $('#btnPresent');
+      if (b) { b.setAttribute('aria-pressed', String(present)); b.classList.toggle('is-on', present); }
+      const ex = $('#btnPresentExit');
+      if (ex) ex.hidden = !present;
+      if (present) {
+        if (window.Board && $('#view-board') && !$('#view-board').hidden) switchTab('sim');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        toast('고객 설명 모드 — 3초 결론·보증 핵심·3자 비교·자금 흐름만 크게 보입니다');
+      } else {
+        toast('고객 설명 모드를 종료했습니다');
+      }
+      requestAnimationFrame(() => { if (R) { renderChart(); } });
+    };
+    if ($('#btnPresent')) $('#btnPresent').addEventListener('click', () => setPresent(!present));
+    if ($('#btnPresentExit')) $('#btnPresentExit').addEventListener('click', () => setPresent(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && present) setPresent(false);
+    });
 
     $('#segChart').addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
@@ -2406,7 +2827,6 @@ const Sim = (() => {
 
   function bindInputs() {
     const map = [
-      ['inName', 'name', 'text'],
       ['inAge', 'age', 'int'],
       ['inInflation', 'inflation', 'float'],
       ['inTax', 'tax', 'float'],
@@ -2418,6 +2838,65 @@ const Sim = (() => {
       ['inRate', 'hrate', 'float'],
       ['inLtc', 'ltc', 'float']
     ];
+
+    /* 고객 성함 — 휘발성(저장 안 됨). 입력 즉시 3초 결론·카톡·인쇄에 반영 */
+    const nameEl = $('#inName');
+    if (nameEl) {
+      nameEl.addEventListener('input', () => {
+        VOL.name = nameEl.value.trim().slice(0, 20);
+        compute();                       // 저장(saveDebounced) 없음
+      });
+      nameEl.addEventListener('blur', () => { nameEl.value = VOL.name; });
+    }
+
+    /* 연금 개시나이 슬라이더 (1세 단위) */
+    const rgStart = $('#rgStart');
+    if (rgStart) {
+      rgStart.addEventListener('input', () => {
+        const v = clamp(Math.round(num(rgStart.value, 65)), 55, 80);
+        S.startAge = v;
+        syncStartUi();
+        onInput('startAge');
+      });
+      rgStart.addEventListener('change', () => { if (R) renderChart(); });
+    }
+
+    /* 전산 설계서 실측값 덮어쓰기 */
+    const actualIds = [
+      ['inActualGmin', 'actualGmin'],
+      ['inActualAnnuity', 'actualAnnuity'],
+      ['inActualMonthly', 'actualMonthly']
+    ];
+    actualIds.forEach(([id, key]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        const digits = el.value.replace(/[^0-9]/g, '').slice(0, 12);
+        const v = digits ? Number(digits) : 0;
+        S[key] = v;
+        const peer = key === 'actualMonthly' ? 'actualAnnuity' : (key === 'actualAnnuity' ? 'actualMonthly' : null);
+        const peerId = peer === 'actualMonthly' ? 'inActualMonthly' : (peer === 'actualAnnuity' ? 'inActualAnnuity' : null);
+        if (peer) {
+          if (v > 0) {
+            const pv = key === 'actualMonthly' ? Math.round(v * 12) : Math.round(v / 12);
+            S[peer] = pv;
+            const pel = document.getElementById(peerId);
+            if (pel) pel.value = NUM.format(pv);
+          } else {
+            S[peer] = 0;
+            const pel = document.getElementById(peerId);
+            if (pel) pel.value = '';
+          }
+        }
+        const caretEnd = document.activeElement === el;
+        el.value = digits ? NUM.format(v) : '';
+        if (caretEnd) { try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} }
+        saveDebounced();
+        compute();
+      });
+      el.addEventListener('blur', () => { el.value = S[key] ? NUM.format(S[key]) : ''; compute(); });
+    });
+    if ($('#btnClearActual')) $('#btnClearActual').addEventListener('click', () => clearActual(true));
     map.forEach(([id, key, kind]) => {
       const el = document.getElementById(id);
       if (!el) return;
@@ -2506,6 +2985,7 @@ const Sim = (() => {
         const b = e.target.closest('button'); if (!b) return;
         S[key] = cast(b.dataset.val);
         highlight(S[key], sel + ' button');
+        if (key === 'startAge') syncStartUi();
         onInput(key);
         setTimeout(() => b.blur(), 0);
       });
@@ -2521,6 +3001,7 @@ const Sim = (() => {
       }[p.dataset.preset];
       if (!preset) return;
       Object.assign(S, preset);
+      clearActual(false);
       $$('.preset').forEach(x => x.classList.toggle('is-active', x === p));
       setTimeout(() => $$('.preset').forEach(x => x.classList.remove('is-active')), 1200);
       applyToInputs();
@@ -2531,8 +3012,30 @@ const Sim = (() => {
 
   function onInput(key) {
     if (key === 'monthly') ensureMonthlyView();
+    if (DESIGN_KEYS.includes(key) && hasActual(S)) clearActual(false, true);
     saveDebounced();
     compute();
+  }
+
+  function hasActual(s) {
+    return (Number(s.actualGmin) > 0) || (Number(s.actualAnnuity) > 0) || (Number(s.actualMonthly) > 0);
+  }
+
+  function clearActual(showToast, silent) {
+    S.actualGmin = 0; S.actualAnnuity = 0; S.actualMonthly = 0;
+    ['inActualGmin', 'inActualAnnuity', 'inActualMonthly'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.value = '';
+    });
+    if (!silent) saveDebounced();
+    if (showToast) { compute(); toast('전산 실측값을 해제하고 보증 구조 계산값으로 되돌렸습니다'); }
+  }
+
+  function syncStartUi() {
+    const out = $('#outStart');
+    if (out) out.textContent = `${S.startAge}세`;
+    const rg = $('#rgStart');
+    if (rg) setRange(rg, S.startAge);
+    highlight(S.startAge, '#segStart button');
   }
 
   let saveT = null;
@@ -2567,7 +3070,10 @@ const Sim = (() => {
 
   function applyToInputs() {
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-    set('inName', S.name || '');
+    set('inName', VOL.name || '');
+    set('inActualGmin', S.actualGmin ? NUM.format(S.actualGmin) : '');
+    set('inActualAnnuity', S.actualAnnuity ? NUM.format(S.actualAnnuity) : '');
+    set('inActualMonthly', S.actualMonthly ? NUM.format(S.actualMonthly) : '');
     set('inAge', S.age);
     $('#inMonthly').value = S.monthly ? NUM.format(S.monthly) : '';
     set('inInflation', S.inflation);
@@ -2582,9 +3088,9 @@ const Sim = (() => {
     setRange($('#rgRate'), S.rate);
     $('#outRate').textContent = pct(S.rate, 2);
     ensureMonthlyView();
+    syncStartUi();
     highlight(S.sex, '#segSex button');
     highlight(S.term, '#segTerm button');
-    highlight(S.startAge, '#segStart button');
     highlight(S.chartMode, '#segChart button');
     const sameEl = $('#inSame');
     if (sameEl) sameEl.checked = S.same !== false;
@@ -2658,9 +3164,11 @@ const Sim = (() => {
     const b = bigParts(R.baseGuaranteed);
     $('#kpiBase').textContent = b.n;
     $('#kpiBase').closest('.kpi').querySelector('.unit').textContent = b.u;
-    $('#kpiBaseSub').textContent = R.usedGuarantee
-      ? `최저연금기준금액 · 연단리 7%·5% 보증`
-      : `계약자적립액(공시 ${pct(R.inputs.rate, 2)})이 보증을 초과`;
+    $('#kpiBaseSub').textContent = R.actualApplied
+      ? `전산 설계서 실측값 적용 · 연단리 7%·5% 보증`
+      : (R.usedGuarantee
+        ? `연단리 7.0%·5.0% 보증 · 금리 무관`
+        : `참고 공시 ${pct(R.inputs.rate, 2)} 가정 적립액이 보증을 초과`);
 
     const a = bigParts(R.annuityP);
     $('#kpiAnnuity').textContent = a.n;
@@ -2693,6 +3201,11 @@ const Sim = (() => {
 
   function renderPlain() {
     $('#plainLine').innerHTML = plainSentence();
+    const forEl = $('#plainFor');
+    if (forEl) {
+      if (VOL.name) { forEl.textContent = `${VOL.name} 님을 위한 비과세 연금 플랜`; forEl.hidden = false; }
+      else { forEl.textContent = ''; forEl.hidden = true; }
+    }
     const chips = [];
     if (R.inputs.monthly > 0) {
       chips.push({ t: `원금의 ${multOf().toFixed(1)}배 수령` });
@@ -2700,6 +3213,20 @@ const Sim = (() => {
       chips.push({ t: `사망해도 최저 ${wonShort(R.baseGuaranteed)} 보증` });
     }
     $('#plainChips').innerHTML = chips.map(c => `<span class="pl-chip${c.warn ? ' warn' : ''}">${c.t}</span>`).join('');
+    const eqEl = $('#plainEquiv');
+    if (eqEl) {
+      if (R.inputs.monthly > 0 && R.savEquivRate != null) {
+        eqEl.innerHTML = `연단리 7.0%·5.0% 보증 = <b>과세 적금 세전 연 ${pct(R.savEquivRate, 2)}급</b> 효과`;
+        eqEl.hidden = false;
+      } else { eqEl.textContent = ''; eqEl.hidden = true; }
+    }
+    const acEl = $('#plainActual');
+    if (acEl) {
+      if (R.actualApplied) {
+        acEl.textContent = `전산 설계서 실측값 적용 중 — 최저연금기준금액 ${wonShort(R.baseGuaranteed)} · 보증 연금액 ${wonShort(R.annuityG)}`;
+        acEl.hidden = false;
+      } else { acEl.textContent = ''; acEl.hidden = true; }
+    }
   }
 
   /* ---------------- v3 · ① 배수 · 사망보증 ---------------- */
@@ -2713,7 +3240,7 @@ const Sim = (() => {
       $('#pgDeath').textContent = '—';
       $('#pgDeath').parentElement.querySelector('.unit').textContent = '';
       $('#pgDeathSub').textContent = '최저연금기준금액이 최저사망지급금으로 보증됩니다';
-      $('#pgDeathNote').textContent = '연단리 7%·5% 보증 구조 · 상품설명서 p.10';
+      $('#pgDeathNote').textContent = '연단리 7.0%·5.0% 보증 구조 · 상품설명서 p.10';
       $('#protectLine').textContent = '';
       return;
     }
@@ -2729,7 +3256,7 @@ const Sim = (() => {
       ? '계약자적립액이 아니라 최저연금기준금액으로 보증'
       : `최저연금기준금액 ${wonShort(R.gmin)} 이상은 항상 보증`;
     $('#pgDeathNote').textContent =
-      `연단리 7%·5% 보증 구조 · 공시 ${pct(R.inputs.rate, 2)} 가정 적립액 ${wonShort(R.ach)} · 상품설명서 p.10`;
+      `${R.actualApplied ? '전산 설계서 실측값 적용 · ' : ''}연단리 7.0%·5.0% 보증 구조 (공시이율 무관) · 참고 공시 ${pct(R.inputs.rate, 2)} 가정 적립액 ${wonShort(R.ach)} · 상품설명서 p.10`;
 
     const y = Math.min(5, Math.max(1, Math.floor(R.N) - 1));
     const r = Engine.surrRate(y, R.N, 'pub');
@@ -2747,11 +3274,11 @@ const Sim = (() => {
       ? `공시이율이 <b>1.0%</b>까지 떨어져도 이 상품은 <b>연 ${wonShort(sh.ownLow)}</b>이 1원도 깎이지 않습니다 (보증 우위).`
       : `공시이율이 <b>1.0%</b>로 떨어지면 연 ${wonShort(sh.ownNow)} → <b>연 ${wonShort(sh.ownLow)}</b>이지만, 최저연금기준금액 아래로는 내려가지 않습니다.`;
     box.innerHTML = `
-      <p class="shield-title">금리 1%대 하락 방어</p>
+      <p class="shield-title">금리 1%대 하락 방어 — 연단리 7.0%·5.0% 보증</p>
       <p class="shield-lead">${lead}</p>
       <div class="shield-grid">
         <div class="shield-row">
-          <p>일반 공시연금 · 지금 금리 ${pct(R.inputs.genRate, 1)}</p>
+          <p>일반 공시연금 · 지금 시장 금리 ${pct(R.inputs.genRate, 1)}</p>
           <b>연 ${wonShort(sh.genNow)}</b><em>적립금이 공시이율을 따라가는 구조</em>
         </div>
         <div class="shield-row down">
@@ -2760,10 +3287,10 @@ const Sim = (() => {
         </div>
         <div class="shield-row em">
           <p>본 상품 · 금리 1.0% 하락해도</p>
-          <b>연 ${wonShort(sh.ownLow)}</b><em>${flat ? '변동 0원 · 연단리 7%·5% 보증' : '보증 하한 적용'}</em>
+          <b>연 ${wonShort(sh.ownLow)}</b><em>${flat ? '변동 0원 · 연단리 7.0%·5.0% 보증' : '보증 하한 적용'}</em>
         </div>
       </div>
-      <p class="shield-note">같은 납입액·같은 지급률 가정입니다. 일반 공시연금은 금리가 내려가면 적립금이 줄어 연금액이 함께 줄지만, 본 상품은 최저연금기준금액(연단리 7%·5%)이 보증되어 금리 하락의 영향을 받지 않습니다.</p>`;
+      <p class="shield-note">같은 납입액·같은 지급률 가정입니다. 일반 공시연금은 금리가 내려가면 적립금이 줄어 연금액이 함께 줄지만, 본 상품은 최저연금기준금액(연단리 7.0%·5.0% 보증)이 보장되어 금리 하락의 영향을 받지 않습니다.</p>`;
   }
 
   /* ---------------- v3 · ③ 지금 시작 vs 미루기 ---------------- */
@@ -2814,7 +3341,7 @@ const Sim = (() => {
     const lateTxt = late
       ? ` 개시 나이가 ${late.startAgeEff}세로 밀려 수령 기간이 ${R.payoutYears - (100 - late.startAgeEff)}년 줄어드는 효과까지 포함했습니다.`
       : '';
-    $('#delayNote').textContent = `같은 월 납입액·납입기간으로 개시 나이만 같게 두고 가입 시점만 밀었습니다. 늦게 시작하면 보증금액이 굴러가는 기간이 줄고, 연금개시 전 보험기간이 짧아져 장기유지가산율이 낮아질 수 있습니다${bonusMoved ? ` (지금 ${R.N}년 ${R.bonus}% → 1년 뒤 ${ex1})` : ` (지금 ${R.N}년 ${R.bonus}%)`}.${lateTxt} 실제 가입 나이에 따라 기본지급률 구간도 달라질 수 있습니다.`;
+    $('#delayNote').textContent = `같은 월 납입액·납입기간으로 개시 나이만 같게 두고 가입 시점만 밀었습니다. 늦게 시작하면 보증금액이 굴러가는 기간이 줄고, 연금개시 전 보험기간이 짧아져 장기유지가산율이 낮아질 수 있습니다${bonusMoved ? ` (지금 ${R.N}년 ${R.bonus}% → 1년 뒤 ${ex1})` : ` (지금 ${R.N}년 ${R.bonus}%)`}.${lateTxt} 실제 가입 나이에 따라 기본지급률 구간도 달라질 수 있습니다.${R.actualApplied ? ' 전산 실측값 적용 중 — 미루기 비교는 보증 구조 비율을 반영한 추정치입니다.' : ''}`;
   }
 
   /* ---------------- v3 · ② 반론 Q&A ---------------- */
@@ -2852,7 +3379,7 @@ const Sim = (() => {
         <li class="${over ? 'warn' : ''}"><b>비과세 한도</b> 월 150만 원과 합산 체크 — ${over
           ? `합산 ${wonShort(sumMax)}은 한도를 넘습니다. 비과세를 유지하려면 추가납입은 월 ${wonShort(room)}까지만.`
           : `합산 ${wonShort(sumMax)}으로 한도 이내(여유 ${wonShort(1500000 - sumMax)})`}</li>
-        <li>추가납입분도 같은 최저연금기준금액(연단리 7%·5%) 보증 구조가 적용되어 연금액이 늘어납니다.</li>
+        <li>추가납입분도 같은 최저연금기준금액(연단리 7.0%·5.0%) 보증 구조가 적용되어 연금액이 늘어납니다.</li>
       </ul>
       <p class="fb-note">추가납입은 회사가 정한 납입한도·인수 조건(나이·건강)에 따라 제한될 수 있습니다.</p>`;
 
@@ -2878,11 +3405,12 @@ const Sim = (() => {
     const genLine = diff > 0
       ? `· 일반연금보다 연 ${wonShort(diff)} 더 받고, ${tax}`
       : `· 일반연금 연 ${wonShort(R.genAnnuity)} 수준이지만 금리 하락에도 보증, ${tax}`;
+    const head = VOL.name ? `[${VOL.name} 님을 위한 비과세 연금 플랜]` : '[비과세 연금 요약]';
     return [
-      `[비과세 연금 요약] 월 ${wonShort(R.inputs.monthly)} × ${R.inputs.term}년 = 총 ${wonShort(R.inputs.principal)}`,
+      `${head} 월 ${wonShort(R.inputs.monthly)} × ${R.inputs.term}년 = 총 ${wonShort(R.inputs.principal)} · 연단리 7%·5% 보증`,
       `· ${R.startAgeEff}세부터 99세까지 매년 ${wonShort(R.annuityP)} → 총 ${wonShort(R.cumP)}(원금의 ${mult.toFixed(1)}배)`,
       genLine,
-      `· 연금 시작 전 사망해도 ${wonShort(R.baseGuaranteed)} 보증 — 궁금한 점 편하게 물어보세요.`
+      `· 연단리 7%·5% 최저연금기준금액 보증이라 공시이율이 내려가도 연금액 변동 없음 — 연금 시작 전 사망해도 ${wonShort(R.baseGuaranteed)} 보증 · 궁금한 점 편하게 물어보세요.`
     ].join('\n');
   }
 
@@ -3020,8 +3548,8 @@ const Sim = (() => {
     svg.innerHTML = g;
 
     const lg = mode === 'accum'
-      ? [[C.em, '최저연금기준금액 (보증)'], [C.gen, '일반연금 적립금'], [C.sav, '과세 적금 (세후)'], [C.paid, '납입원금', 'line']]
-      : [[C.em, '본 연금 누적 수령'], [C.gen, '일반연금 누적'], [C.sav, '과세 적금 누적']];
+      ? [[C.em, '최저연금기준금액 (연단리 7%·5% 보증)'], [C.gen, '일반연금 적립금'], [C.sav, '과세 적금 (세후)'], [C.paid, '납입원금', 'line']]
+      : [[C.em, '본 연금(보증) 누적 수령'], [C.gen, '일반연금 누적'], [C.sav, '과세 적금 누적']];
     $('#legend').innerHTML = lg.map(([c, t, k]) => `<span><i class="${k || ''}" style="background:${c}"></i>${t}</span>`).join('');
 
     $('#chartSub').textContent = mode === 'accum'
@@ -3029,7 +3557,7 @@ const Sim = (() => {
       : `${R.startAgeEff}세 ~ 99세 누적 수령액 · 100세연금형`;
 
     $('#chartNote').textContent = mode === 'accum'
-      ? `최저연금기준금액은 각 납입보험료에 경과 20년까지 연단리 7.0%, 20년 초과분은 연단리 5.0%를 납입일 기준으로 계산한 보증 금액입니다. 일반연금·과세 적금은 공시이율 가정 ${pct(R.inputs.rate, 2)}(일반연금 ${pct(R.inputs.genRate, 1)})으로 적립한 추정치입니다.`
+      ? `최저연금기준금액은 각 납입보험료에 경과 20년까지 연단리 7.0%, 20년 초과분은 연단리 5.0%를 납입일 기준으로 계산한 보증 금액입니다(참고 공시이율 ${pct(R.inputs.rate, 2)}와 무관). 일반연금·과세 적금은 시장 공시이율 ${pct(R.inputs.genRate, 1)}(참고 ${pct(R.inputs.rate, 2)}) 가정으로 적립한 추정치입니다.`
       : `연금개시일부터 99세 계약해당일까지 100세연금형 연금연액을 매년 받는 것으로 단순 누적한 금액입니다(증액·물가 반영 없음).`;
 
     bindHover(svg, data, X, Y, val, pad, W, H);
@@ -3078,21 +3606,21 @@ const Sim = (() => {
   /* ---------------- compare ---------------- */
   function renderCompare() {
     const taxPct = pct(R.inputs.taxRate * 100, 1);
-    $('#cmpBadge').textContent = `일반연금 ${pct(R.inputs.genRate, 1)} 가정`;
+    $('#cmpBadge').textContent = `일반연금 시장 공시이율 ${pct(R.inputs.genRate, 1)} 가정 (변동)`;
     const delta = R.annuityP - R.genAnnuity;
     const mult = R.genAnnuity > 0 ? R.annuityP / R.genAnnuity : 0;
     const deltaSave = R.annuityP - R.savAnnuity;
 
     $('#cmpCards').innerHTML = `
       <div class="cmp-card em">
-        <p class="cmp-name">본 연금 · 보증 기준</p>
+        <p class="cmp-name">본 연금 · 연단리 7.0%·5.0% 보증</p>
         <p class="cmp-value">${wonShort(R.annuityP)}<span>/년</span></p>
-        <p class="cmp-sub">월 ${wonShort(R.monthlyP)} · 최저연금기준금액 ${wonShort(R.basePublic)}</p>
+        <p class="cmp-sub"><b class="cmp-gtag">${R.actualApplied ? '전산 실측값 반영 · ' : ''}연단리 7.0%·5.0% 보증 (금리 무관)</b>월 ${wonShort(R.monthlyP)} · 최저연금기준금액 ${wonShort(R.baseGuaranteed)}</p>
       </div>
       <div class="cmp-card">
         <p class="cmp-name">일반연금 (해지환급형)</p>
         <p class="cmp-value">${wonShort(R.genAnnuity)}<span>/년</span></p>
-        <p class="cmp-sub">공시 ${pct(R.inputs.genRate, 1)} 가정 · 적립금 ${wonShort(R.genFund)}</p>
+        <p class="cmp-sub">시장 공시이율 ${pct(R.inputs.genRate, 1)}(변동) · 적립금 ${wonShort(R.genFund)}</p>
       </div>
       <div class="cmp-card">
         <p class="cmp-name">과세 적금 (${taxPct})</p>
@@ -3105,11 +3633,24 @@ const Sim = (() => {
         <p class="cmp-sub">${mult ? mult.toFixed(2) : '—'}배 · 99세까지 +${wonShort(R.cumP - R.genCum)}</p>
       </div>`;
 
+    const eq = $('#equivBox');
+    if (eq) {
+      if (R.inputs.monthly > 0 && R.savEquivRate != null) {
+        eq.hidden = false;
+        eq.innerHTML = `
+          <div class="equiv-main">
+            <p class="equiv-label">과세 적금 세전 환산 <em>(이자소득세 ${taxPct} 반영)</em></p>
+            <p class="equiv-value">세전 연 <b>${pct(R.savEquivRate, 2)}</b>급</p>
+          </div>
+          <p class="equiv-sub">같은 월 ${wonShort(R.inputs.monthly)} × ${R.inputs.term}년을 과세 적금에 넣어 99세까지 총 <b>${wonShort(R.cumP)}</b>을 받으려면 세전 연 <b>${pct(R.savEquivRate, 2)}</b> 이자가 필요합니다 — <b>연단리 7.0%·5.0% 보증 = 과세 적금 세전 연 ${pct(R.savEquivRate, 2)}급 효과</b>.</p>`;
+      } else { eq.hidden = true; eq.innerHTML = ''; }
+    }
+
     const ref5 = Engine.surrRate(5, R.N, 'pub');
     const gen5 = Engine.surrRate(5, R.N, 'gen');
     $('#cmpTable').innerHTML = `
       <thead><tr>
-        <th>구분</th><th>본 연금 · 보증</th><th>본 연금 · 공시가정</th><th>일반연금</th><th>과세 적금</th>
+        <th>구분</th><th>본 연금 · 보증 (연단리 7%·5%)</th><th>본 연금 · 적립 참고 (공시 ${pct(R.inputs.rate, 2)})</th><th>일반연금 · 시장 공시 ${pct(R.inputs.genRate, 1)}(변동)</th><th>과세 적금 (${taxPct})</th>
       </tr></thead>
       <tbody>
         <tr><td>연금개시 기준금액</td><td class="em">${wonShort(R.baseGuaranteed)}</td><td>${wonShort(R.basePublic)}</td><td>${wonShort(R.genFund)}</td><td>${wonShort(R.savNet)}</td></tr>
@@ -3121,15 +3662,21 @@ const Sim = (() => {
         <tr class="total"><td>세금</td><td class="em">0원</td><td class="em">0원</td><td>0원</td><td>${wonShort(R.savTax)}</td></tr>
       </tbody>`;
 
+    const fixedList = R.sens.filter(x => x.guaranteed).map(x => pct(x.rate, 2));
+    const overList = R.sens.filter(x => !x.guaranteed).map(x => pct(x.rate, 2));
+    const sensLead = overList.length === 0
+      ? `참고용 시장 공시이율이 변해도(${fixedList.join(' · ')}) 본 상품 보증 연금액은 <b>연 ${wonShort(R.annuityG)}</b> 그대로입니다 — 공시이율과 무관합니다.`
+      : `참고용 공시이율 ${fixedList.join(' · ')}에서는 본 상품 보증 연금액이 <b>연 ${wonShort(R.annuityG)}</b> 그대로 고정됩니다 — ${overList.join(' · ')}처럼 계약자적립액이 보증을 넘을 때만 연금액이 늘어납니다.`;
     $('#sensBox').innerHTML = `
-      <p class="sens-title">공시이율 민감도 — 연금연액 (공시 가정)</p>
+      <p class="sens-title">참고용 시장 공시이율 민감도 — 보증 연금액은 <b>연단리 7.0%·5.0% 구조로 고정</b></p>
+      <p class="sens-lead">${sensLead}</p>
       <div class="sens-row sens-4">
         ${R.sens.map(x => `<div class="sens-item ${Math.abs(x.rate - R.inputs.rate) < 0.005 ? 'is-base' : ''}">
-          <p class="r">공시 ${pct(x.rate, 2)}${x.guaranteed ? ' · 보증 적용' : ''}</p>
+          <p class="r">참고 공시 ${pct(x.rate, 2)}${x.guaranteed ? ' · 보증 적용' : ''}</p>
           <p class="v">${wonShort(x.annuity)}/년</p>
         </div>`).join('')}
       </div>
-      <p class="chart-note">공시이율이 내려가도 연금액은 최저연금기준금액(보증) 아래로 줄지 않습니다. 공시이율이 크게 오르면 계약자적립액이 보증을 넘어 연금액이 늘어날 수 있습니다.</p>`;
+      <p class="chart-note">참고용 공시이율이 변해도 본 상품 보증 연금액은 연단리 7.0%·5.0% 최저연금기준금액 구조로 고정되어 줄지 않습니다. 공시이율은 일반연금 비교·계약자적립액 참고에만 쓰이며, 크게 오르면 계약자적립액이 보증을 넘어 연금액이 늘어날 수 있습니다.</p>`;
   }
 
   /* ---------------- refund warning ---------------- */
@@ -3141,7 +3688,7 @@ const Sim = (() => {
       <div class="rw-icon" aria-hidden="true">!</div>
       <div>
         <p class="rw-title">연금개시 전 중도해지하면 납입보험료보다 적은 해약환급금을 받습니다</p>
-        <p class="rw-sub">납입보험료 대비 환급률 — 3년 ${pctTxt(r3)} · 5년 ${pctTxt(r5)} · 7년 ${pctTxt(r7)} · 10년 ${pctTxt(r10)} (공시이율 ${pct(R.inputs.rate, 2)} 가정) ·
+        <p class="rw-sub">납입보험료 대비 환급률 — 3년 ${pctTxt(r3)} · 5년 ${pctTxt(r5)} · 7년 ${pctTxt(r7)} · 10년 ${pctTxt(r10)} (참고 공시이율 ${pct(R.inputs.rate, 2)} 가정) ·
         원금(납입보험료) 도달은 <b>연금개시 시점(경과 ${R.N}년, ${R.startAgeEff}세)</b></p>
       </div>`;
 
@@ -3157,7 +3704,7 @@ const Sim = (() => {
     $('#refundTable').innerHTML = `
       <thead><tr>
         <th>경과기간</th><th>나이</th><th>납입보험료 누계</th><th>해약환급금</th>
-        <th>환급률 (공시가정)</th><th>최저보증이율 가정</th><th>일반연금 환급률</th>
+        <th>환급률 (참고 공시 ${pct(R.inputs.rate, 2)})</th><th>최저보증이율 가정</th><th>일반연금 환급률</th>
       </tr></thead>
       <tbody>${rows}
         <tr class="total">
@@ -3234,15 +3781,15 @@ const Sim = (() => {
 
   /* ---------------- talk ---------------- */
   function talkItems() {
-    const name = (S.name || '').trim();
+    const name = (VOL.name || '').trim();
     const who = name ? `${name}님, ` : '';
     const m = wonShort(R.inputs.monthly);
     const total = wonShort(R.inputs.principal);
     const items = [];
 
-    items.push(`${who}${R.inputs.age}세에 월 ${m}, ${R.inputs.term}년 총 <b>${total}</b>을 납입하시면 ${R.startAgeEff}세부터 99세까지(100세연금형) 매년 <b>${wonShort(R.annuityP)}</b>(월 ${wonShort(R.monthlyP)})을 받습니다. 이 금액은 연단리 7%·5%로 보증된 최저연금기준금액 <b>${wonShort(R.baseGuaranteed)}</b>에 지급률 ${pct(R.payoutRate, 3)}을 적용한 보증 연금액이라, 공시이율이 내려가도 줄지 않습니다.`);
+    items.push(`${who}${R.inputs.age}세에 월 ${m}, ${R.inputs.term}년 총 <b>${total}</b>을 납입하시면 ${R.startAgeEff}세부터 99세까지(100세연금형) 매년 <b>${wonShort(R.annuityP)}</b>(월 ${wonShort(R.monthlyP)})을 받습니다. 이 금액은 연단리 7.0%·5.0%로 보증된 최저연금기준금액 <b>${wonShort(R.baseGuaranteed)}</b>에 지급률 ${pct(R.payoutRate, 3)}을 적용한 보증 연금액이라, 공시이율이 내려가도 줄지 않습니다.`);
 
-    items.push(`같은 조건 일반연금(공시 ${pct(R.inputs.genRate, 1)} 가정)은 연 ${wonShort(R.genAnnuity)}입니다. 본 연금 보증 연금액이 <b>연 ${wonShort(R.annuityP - R.genAnnuity)}</b>(${R.genAnnuity > 0 ? (R.annuityP / R.genAnnuity).toFixed(2) : '—'}배) 더 크고, 99세까지 누적하면 <b>${wonShort(R.cumP)}</b> vs ${wonShort(R.genCum)}입니다.`);
+    items.push(`같은 조건 일반연금(시장 공시이율 ${pct(R.inputs.genRate, 1)} 가정, 변동)은 연 ${wonShort(R.genAnnuity)}입니다. 본 연금 보증 연금액이 <b>연 ${wonShort(R.annuityP - R.genAnnuity)}</b>(${R.genAnnuity > 0 ? (R.annuityP / R.genAnnuity).toFixed(2) : '—'}배) 더 크고, 99세까지 누적하면 <b>${wonShort(R.cumP)}</b> vs ${wonShort(R.genCum)}입니다.`);
 
     items.push(`대신 연금개시 전 중도해지하면 해약환급금은 납입보험료의 54~58% 수준(3년 ${Engine.surrRate(3, R.N, 'pub').toFixed(1)}%, 5년 ${Engine.surrRate(5, R.N, 'pub').toFixed(1)}%, 10년 ${Engine.surrRate(10, R.N, 'pub').toFixed(1)}%)이고, 원금 회복은 연금개시 시점(경과 ${R.N}년)입니다. 최저사망보증·금리연동연금 보증은 중도해지 시 적용되지 않습니다.`);
 
@@ -3287,7 +3834,7 @@ const Sim = (() => {
     switchTab('board');
     setTimeout(() => window.Board.openForm({
       prefill: {
-        name: S.name || '',
+        name: VOL.name || '',
         product: 'bisase',
         monthly: R.inputs.monthly,
         memo: `${R.inputs.age}세 · 월 ${wonShort(R.inputs.monthly)} · ${R.inputs.term}년 납입 · ${R.startAgeEff}세 개시(100세연금형)\n최저연금기준금액 ${wonShort(R.baseGuaranteed)} / 연금액 ${wonShort(R.annuityP)}(월 ${wonShort(R.monthlyP)})`
@@ -3376,8 +3923,8 @@ const Sim = (() => {
       <div class="pd">
         <header class="pd-head">
           <div>
-            <p class="pd-kicker">상담 요약</p>
-            <h1>금리연동연금액 보증형 비과세 연금</h1>
+            <p class="pd-kicker">상담 요약 · 금리연동연금액 보증형 비과세 연금</p>
+            <h1>${VOL.name ? `${esc(VOL.name)} 님을 위한 비과세 연금 플랜` : '금리연동연금액 보증형 비과세 연금'}</h1>
           </div>
           <div class="pd-head-right">
             <p>${todayLabel()}</p>
@@ -3387,17 +3934,20 @@ const Sim = (() => {
         </header>
 
         <div class="pd-cust">
-          <span><b>고객</b> ${S.name ? esc(S.name) : '<span style="color:#94A3B8">미입력</span>'}</span>
+          <span><b>고객</b> ${VOL.name ? esc(VOL.name) : '<span style="color:#94A3B8">미입력</span>'}</span>
           <span><b>나이</b> ${R.inputs.age}세 (${SEX_LABEL(R.inputs.sex)})</span>
           <span><b>형태</b> 100세연금형 (99세까지)</span>
           <span><b>개시</b> ${R.startAgeEff}세 · 경과 ${R.N}년</span>
         </div>
 
+        <p class="pd-guarantee"><b>연단리 7.0% (20년 이내) · 5.0% (20년 초과) 최저연금기준금액 보증</b><span>이 상품의 연금액은 시장 공시이율과 무관하게 이 보증금액으로 결정됩니다</span>${R.actualApplied ? '<em class="pd-actual-tag">전산 설계서 실측값 적용</em>' : ''}</p>
+
         <p class="pd-plain">${plainSentence()}</p>
+        ${(R.inputs.monthly > 0 && R.savEquivRate != null) ? `<p class="pd-equiv">과세 적금 세전 환산 <b>세전 연 ${pct(R.savEquivRate, 2)}급</b> — 연단리 7.0%·5.0% 보증 = 과세 적금 세전 연 ${pct(R.savEquivRate, 2)}급 효과 (이자소득세 ${pct(R.inputs.taxRate * 100, 1)} 반영)</p>` : ''}
 
         <section class="pd-kpis">
           <div><p>총 납입원금</p><strong>${p.n}</strong><span>${p.u}</span></div>
-          <div><p>최저연금기준금액 (보증)</p><strong>${b.n}</strong><span>${b.u}</span></div>
+          <div><p>최저연금기준금액 · 7%·5% 보증</p><strong>${b.n}</strong><span>${b.u}</span></div>
           <div class="em"><p>예상 연금액 (연)</p><strong>${a.n}</strong><span>${a.u}</span></div>
           <div><p>비과세 절세액</p><strong>${sv.n}</strong><span>${sv.u}</span></div>
         </section>
@@ -3416,9 +3966,12 @@ const Sim = (() => {
               <tr><th>월 납입액</th><td>${wonShort(R.inputs.monthly)} × ${R.inputs.term}년 (${R.payMonths}회)</td></tr>
               <tr><th>연금개시</th><td>${R.startAgeEff}세 · 경과 ${R.N}년 · 장기유지가산율 ${R.bonus}%</td></tr>
               <tr><th>지급률</th><td>기본 ${pct(R.baseRate, 2)} × (1 + ${R.bonus}%) = ${pct(R.payoutRate, 3)}</td></tr>
-              <tr><th>연금액 산출</th><td>최저연금기준금액 ${wonShort(R.baseGuaranteed)} × ${pct(R.payoutRate, 3)} = 연 ${wonShort(R.annuityP)}</td></tr>
-              <tr><th>보증 구조</th><td>연단리 7.0% (경과 20년 이내) · 5.0% (20년 초과)</td></tr>
-              <tr><th>공시이율 가정</th><td>${pct(R.inputs.rate, 2)} · 최저보증이율 1.00%(10년 이내)/0.25%(10년 초과)</td></tr>
+              ${R.actualApplied
+                ? `<tr><th>연금액 산출</th><td>전산 설계서 실측값 기준 — 최저연금기준금액 ${wonShort(R.baseGuaranteed)} · 보증 연금액 연 ${wonShort(R.annuityG)}</td></tr>`
+                : `<tr><th>연금액 산출</th><td>최저연금기준금액 ${wonShort(R.baseGuaranteed)} × ${pct(R.payoutRate, 3)} = 연 ${wonShort(R.annuityP)}</td></tr>`}
+              <tr><th>보증 구조</th><td>연단리 7.0% (경과 20년 이내) · 5.0% (20년 초과) 최저연금기준금액 보증</td></tr>
+              <tr><th>공시이율 (참고)</th><td>비교용 시장 공시이율 ${pct(R.inputs.rate, 2)} · 공시이율 최저보증이율 1.00%(10년 이내)/0.25%(10년 초과)</td></tr>
+              ${R.actualApplied ? `<tr><th>전산 실측값</th><td>${R.actualGmin > 0 ? `최저연금기준금액 ${won(R.baseGuaranteed)}원` : ''}${R.actualGmin > 0 && R.actualAnnuity > 0 ? ' · ' : ''}${R.actualAnnuity > 0 ? `보증 연금액 ${won(R.annuityG)}원(연) · 월 ${won(R.monthlyG)}원` : ''} 적용</td></tr>` : ''}
             </table>
           </section>
 
@@ -3432,7 +3985,7 @@ const Sim = (() => {
         <section class="pd-sec">
           <h2>3자 비교 — 본 연금 vs 일반연금 vs 과세 적금</h2>
           <table class="pd-table cmp">
-            <thead><tr><th>구분</th><th>본 연금 · 보증</th><th>본 연금 · 공시가정</th><th>일반연금 (${pct(R.inputs.genRate, 1)})</th><th>과세 적금 (${pct(R.inputs.taxRate * 100, 1)})</th></tr></thead>
+            <thead><tr><th>구분</th><th>본 연금 · 보증 (7%·5%)</th><th>본 연금 · 적립 참고 (공시 ${pct(R.inputs.rate, 2)})</th><th>일반연금 (시장 ${pct(R.inputs.genRate, 1)} 변동)</th><th>과세 적금 (${pct(R.inputs.taxRate * 100, 1)})</th></tr></thead>
             <tbody>
               <tr><td>연금개시 기준금액</td><td>${won(R.baseGuaranteed)}</td><td>${won(R.basePublic)}</td><td>${won(R.genFund)}</td><td>${won(R.savNet)}</td></tr>
               <tr><td>연금연액 (월)</td><td class="em">${won(R.annuityG)} (${won(R.monthlyG)})</td><td>${won(R.annuityP)} (${won(R.monthlyP)})</td><td>${won(R.genAnnuity)} (${won(R.genAnnuity / 12)})</td><td>${won(R.savAnnuity)} (${won(R.savAnnuity / 12)})</td></tr>
@@ -3459,7 +4012,7 @@ const Sim = (() => {
         <section class="pd-sec">
           <h2>중도해지 유의사항</h2>
           <p class="pd-warn"><b>연금개시 전 중도해지 시 납입보험료보다 적은 해약환급금을 받습니다.</b>
-          환급률(공시이율 ${pct(R.inputs.rate, 2)} 가정): 3년 ${ref3.toFixed(1)}% · 5년 ${ref5.toFixed(1)}% · 7년 ${ref7.toFixed(1)}% · 10년 ${ref10.toFixed(1)}% (최대 ${refMax.toFixed(1)}%).
+          환급률(참고 공시이율 ${pct(R.inputs.rate, 2)} 가정): 3년 ${ref3.toFixed(1)}% · 5년 ${ref5.toFixed(1)}% · 7년 ${ref7.toFixed(1)}% · 10년 ${ref10.toFixed(1)}% (최대 ${refMax.toFixed(1)}%).
           원금(납입보험료) 도달은 연금개시 시점(경과 ${R.N}년, ${R.startAgeEff}세). 최저사망보증·금리연동연금액 보증은 중도해지 시 적용되지 않으며 연금개시 시점에만 적용됩니다.</p>
         </section>
 
@@ -3501,10 +4054,11 @@ const Sim = (() => {
   /* ---------------- reset ---------------- */
   function reset(opts = {}) {
     S = Object.assign({}, DEFAULTS);
+    VOL.name = '';
     store.set(KEYS.sim, S);
     applyToInputs();
     compute();
-    if (!opts.silent) toast('설계 조건을 초기화했습니다');
+    if (!opts.silent) toast('설계 조건과 고객 성함을 초기화했습니다');
   }
 
   return {
