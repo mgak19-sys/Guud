@@ -2882,8 +2882,7 @@ const Sim = (() => {
       `[비과세 연금 요약] 월 ${wonShort(R.inputs.monthly)} × ${R.inputs.term}년 = 총 ${wonShort(R.inputs.principal)}`,
       `· ${R.startAgeEff}세부터 99세까지 매년 ${wonShort(R.annuityP)} → 총 ${wonShort(R.cumP)}(원금의 ${mult.toFixed(1)}배)`,
       genLine,
-      `· 연금 시작 전 사망해도 ${wonShort(R.baseGuaranteed)} 보증`,
-      `궁금한 점 편하게 물어보세요.`
+      `· 연금 시작 전 사망해도 ${wonShort(R.baseGuaranteed)} 보증 — 궁금한 점 편하게 물어보세요.`
     ].join('\n');
   }
 
