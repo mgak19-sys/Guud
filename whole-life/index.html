@@ -1487,8 +1487,8 @@ function chartPen(p){
   out += '<path d="'+path(B)+'" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="5 3"/>';
   out += '<path d="'+path(A)+'" fill="none" stroke="#C9A227" stroke-width="2.4"/>';
   out += '<circle cx="'+X(100).toFixed(1)+'" cy="'+Y(r.totalA).toFixed(1)+'" r="4.5" fill="#fff" stroke="#C9A227" stroke-width="2.2"/>';
-  out += '<text x="'+(X(100)-6).toFixed(1)+'" y="'+(Y(r.totalA)-9).toFixed(1)+'" text-anchor="end" font-size="11" font-weight="800" fill="#A2781C">'+fmtM(r.totalA)+'</text>';
-  out += '<text x="'+(X(100)-6).toFixed(1)+'" y="'+(Y(r.totalB)+20).toFixed(1)+'" text-anchor="end" font-size="10.5" fill="#2563EB">'+fmtM(r.totalB)+'</text>';
+  out += '<text x="'+(X(100)-8).toFixed(1)+'" y="'+(Y(r.totalA)-14).toFixed(1)+'" text-anchor="end" font-size="11" font-weight="800" fill="#A2781C">'+fmtM(r.totalA)+'</text>';
+  out += '<text x="'+(X(100)-8).toFixed(1)+'" y="'+(Y(r.totalB)+26).toFixed(1)+'" text-anchor="end" font-size="10.5" fill="#2563EB">'+fmtM(r.totalB)+'</text>';
   [x0, Math.round((x0+100)/2), 100].forEach(function(a){
     out += '<text x="'+X(a).toFixed(1)+'" y="'+(H-P.b+15)+'" text-anchor="middle" font-size="10" fill="#94A3B8">'+a+'세</text>';
   });
