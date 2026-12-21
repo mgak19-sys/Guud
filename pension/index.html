@@ -1437,7 +1437,7 @@ body.present .pd-plain, body.present .pd-facts{}
                 <input type="text" id="inName" maxlength="20" placeholder="예) 홍길동" autocomplete="off">
               </label>
               <label class="field">
-                <span class="label">나이 <em class="opt">가입 만15~49세</em></span>
+                <span class="label">나이 <em class="opt">가입 만15~55세</em></span>
                 <span class="input-suffix">
                   <input type="number" id="inAge" min="15" max="60" step="1" inputmode="numeric">
                   <span>세</span>
@@ -2637,7 +2637,7 @@ const Engine = (() => {
     if (!light) {
       const nowRow = {
         offset: 0, age, N, payEndAge, startAgeEff, gmin, bonus, payoutRate,
-        annuity: annuityP, cum: cumP, ok: true, ageOk: age >= 15 && age < 50
+        annuity: annuityP, cum: cumP, ok: true, ageOk: age >= 15 && age <= 55
       };
       delay = [0, 1, 5].map(d => {
         if (d === 0) return nowRow;
@@ -2663,7 +2663,7 @@ const Engine = (() => {
 
     return {
       inputs: { age, sex, monthly, term, startAge: startAgeIn, startAgeEff, adjusted, rate, genRate, taxRate, inflation, principal },
-      ageOk: age >= 15 && age < 50,
+      ageOk: age >= 15 && age <= 55,
       N, payMonths, payEndAge, startAgeEff, endAge, payoutYears, adjusted,
       baseRate, bonus, payoutRate,
       gmin, gminCalc, achRaw, ach, floor, baseGuaranteed, basePublic, usedGuarantee,
@@ -3133,7 +3133,7 @@ const Sim = (() => {
     const ageNote = $('#ageNote');
     if (ageNote) {
       if (!R.ageOk) {
-        ageNote.textContent = `가입 연령(만 15~49세)을 벗어납니다 — 참고용 계산`;
+        ageNote.textContent = `가입 연령(만 15~55세)을 벗어납니다 — 참고용 계산`;
         ageNote.hidden = false;
       } else {
         ageNote.hidden = true;
