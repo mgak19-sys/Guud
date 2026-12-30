@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0F172A">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="연단리 7.0%(20년 이내)·5.0%(20년 초과) 최저연금기준금액 보증 비과세 연금 상담 시뮬레이터 — 일반연금·과세 적금 3자 비교, 비과세 요건 판정, 중도해지 유의 안내, 건강보험료·피부양자 영향, 상담 요약 인쇄와 TA 파이프라인 관리.">
+<meta name="description" content="2027.01 개정 반영 — 연단리 7.0%(20년 이내)·5.0%(20년 초과) 최저연금기준금액 보증 비과세 연금 상담 시뮬레이터. 개정 전·후 비교, 일반연금·과세 적금 3자 비교, 비과세 요건 판정, 중도해지 유의 안내, 건강보험료·피부양자 영향, 상담 요약 인쇄와 TA 파이프라인 관리.">
 <title>연단리 7.0%·5.0% 보증 비과세 연금 상담 시뮬레이터</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M9 21l5-6 4 3 5-7' stroke='%2334D399' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -1100,6 +1100,45 @@ body.present .pd-plain, body.present .pd-facts{}
   .actual-row .ghost-btn{width:100%; height:34px}
 }
 
+/* ===== v5 · 2027.01 개정 반영 ===== */
+.seg-8{grid-template-columns:repeat(4,1fr)}
+.rev-card{border-top:3px solid var(--emerald)}
+.rev-big{display:flex; align-items:center; gap:8px 10px; flex-wrap:wrap; border:1px solid var(--emerald-line); background:var(--emerald-soft); border-radius:12px; padding:11px 14px; margin:2px 0 10px}
+.rev-big .rb-label{font-size:11.5px; font-weight:750; color:var(--emerald-dk); letter-spacing:-.01em}
+.rev-big .rb-old{font-size:13px; color:#64748B; text-decoration:line-through; font-weight:650}
+.rev-big .rb-arrow{color:#94A3B8; font-weight:700}
+.rev-big .rb-new{font-size:20px; font-weight:850; color:var(--emerald-dk); letter-spacing:-.02em}
+.rev-big .rb-delta{font-size:11.8px; font-weight:780; color:var(--emerald-dk); background:#D1FAE5; border-radius:999px; padding:3px 9px; white-space:nowrap}
+.rev-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px}
+.rev-box{border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:var(--surface-2)}
+.rev-box p{margin:0}
+.rev-box .rv-k{font-size:11.3px; font-weight:720; color:var(--muted); letter-spacing:-.01em}
+.rev-box .rv-v{font-size:14px; font-weight:800; color:var(--ink); margin-top:3px; letter-spacing:-.02em; line-height:1.45}
+.rev-box .rv-v .old{color:#94A3B8; font-weight:600; text-decoration:line-through; font-size:12.3px}
+.rev-box .rv-v .arrow{color:#94A3B8; font-weight:600; font-size:12px; margin:0 3px}
+.rev-box .rv-s{font-size:11.4px; color:var(--ink-2); margin-top:4px; line-height:1.5}
+.rev-box.warn{border-color:var(--amber-line); background:var(--amber-soft)}
+.rev-box.warn .rv-k, .rev-box.warn .rv-v{color:var(--amber)}
+.rev-box.warn .rv-v .old{color:#B0895E}
+.rev-foot{font-size:11.1px; color:var(--muted); margin:8px 0 0; line-height:1.55}
+/* 헬스케어서비스(필수케어) 카드 */
+.care-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin:2px 0 10px}
+.care-item{border:1px solid var(--line); border-radius:10px; padding:8px 11px; background:var(--surface-2); font-size:12px; line-height:1.45}
+.care-item b{display:block; font-size:12.4px; margin-bottom:2px; color:var(--ink); letter-spacing:-.01em}
+.care-item span{color:var(--ink-2)}
+.care-meta{display:flex; flex-wrap:wrap; gap:6px 8px; margin-top:6px}
+.care-meta span{font-size:11.4px; background:#EEF2F7; border-radius:8px; padding:5px 9px; color:var(--ink-2); line-height:1.45}
+.care-meta span b{color:var(--ink); margin-right:4px}
+body.present .care-card{display:none !important}
+body.present .rev-card{padding:20px 22px 18px}
+@media (max-width:720px){
+  .rev-grid, .care-grid{grid-template-columns:1fr}
+  .rev-big .rb-new{font-size:17px}
+  .rev-big{padding:10px 11px}
+  body.present .rev-card{padding:15px 13px}
+  .rev-grid{gap:8px}
+}
+
 /* ---- _src/50.print.css ---- */
 /* =========================================================
    인쇄용 상담 요약서 (A4 1장)
@@ -1391,7 +1430,8 @@ body.present .pd-plain, body.present .pd-facts{}
           <span class="gh-seal" aria-hidden="true">보증</span>
           <span class="gh-text">
             <span class="gh-title">연단리 <b>7.0%</b> <small>(20년 이내)</small> · <b>5.0%</b> <small>(20년 초과)</small> 최저연금기준금액 보증</span>
-            <span class="gh-sub">이 상품의 연금액은 시장 공시이율과 무관하게 이 보증금액으로 결정됩니다 — 금리가 내려가도 줄지 않습니다.</span>
+            <span class="gh-sub">이 상품의 연금액은 최저연금기준금액 보증을 바탕으로 결정됩니다 — 시장 공시이율이 내려가도 보증금액 아래로는 줄지 않습니다.</span>
+            <span class="gh-sub">연단리 7%·5%는 최저연금기준금액 산정에 적용되는 비율로 실제 적립이율·해약환급금 수익률과 다릅니다.</span>
           </span>
         </div>
         <span class="gh-chip">공시이율 무관 · 금리 하락 방어</span>
@@ -1400,7 +1440,7 @@ body.present .pd-plain, body.present .pd-facts{}
       <div class="page-head">
         <div>
           <h1>금리연동연금액 보증형 비과세 연금</h1>
-          <p>연단리 7.0%·5.0% 최저연금기준금액 보증 구조로 연금액을 계산하고, 일반연금·과세 적금과 비교한 뒤 중도해지 유의사항까지 한 장의 상담 요약서로 인쇄하세요.</p>
+          <p>2027년 1월 개정 내용을 반영한 연단리 7.0%·5.0% 최저연금기준금액 보증 구조로 연금액을 계산하고, 일반연금·과세 적금과 비교한 뒤 중도해지 유의사항까지 한 장의 상담 요약서로 인쇄하세요.</p>
         </div>
         <div class="head-actions">
           <button class="mode-btn" id="btnPresent" type="button" aria-pressed="false" title="고객에게 보여주는 심플 화면으로 전환">
@@ -1427,7 +1467,7 @@ body.present .pd-plain, body.present .pd-facts{}
           <div class="panel-guarantee" role="note">
             <span class="pgu-tag">연금액 기준 · 보증</span>
             <span class="pgu-main">연단리 <b>7.0%</b> <small>(20년 이내)</small> · <b>5.0%</b> <small>(20년 초과)</small></span>
-            <span class="pgu-sub">최저연금기준금액 보증 — 시장 공시이율과 무관하게 연금액 고정</span>
+            <span class="pgu-sub">최저연금기준금액 보증 — 시장 공시이율과 무관하게 보증금액 유지</span>
           </div>
 
           <div class="field-group">
@@ -1437,9 +1477,9 @@ body.present .pd-plain, body.present .pd-facts{}
                 <input type="text" id="inName" maxlength="20" placeholder="예) 홍길동" autocomplete="off">
               </label>
               <label class="field">
-                <span class="label">나이 <em class="opt">가입 만15~55세</em></span>
+                <span class="label">나이 <em class="opt">가입 0~60세</em></span>
                 <span class="input-suffix">
-                  <input type="number" id="inAge" min="15" max="60" step="1" inputmode="numeric">
+                  <input type="number" id="inAge" min="0" max="60" step="1" inputmode="numeric">
                   <span>세</span>
                 </span>
               </label>
@@ -1482,12 +1522,17 @@ body.present .pd-plain, body.present .pd-facts{}
                 <span class="label">납입기간</span>
                 <span class="hint">비과세 요건 5년 이상</span>
               </div>
-              <div class="seg seg-4" id="segTerm" role="group">
+              <div class="seg seg-8" id="segTerm" role="group">
                 <button type="button" data-val="5">5년</button>
                 <button type="button" data-val="7">7년</button>
                 <button type="button" data-val="10" class="is-active">10년</button>
+                <button type="button" data-val="12">12년</button>
                 <button type="button" data-val="15">15년</button>
+                <button type="button" data-val="20">20년</button>
+                <button type="button" data-val="25">25년</button>
+                <button type="button" data-val="30">30년</button>
               </div>
+              <p class="hint">최소보험료 — 10년납 이상: 20세 이하 10만 · 40세 이하 20만 · 40세 초과 30만 원 / 10년납 미만: 20세 이하 10만 · 그 외 30만 원</p>
             </div>
 
             <div class="field">
@@ -1521,11 +1566,11 @@ body.present .pd-plain, body.present .pd-facts{}
             <div class="field rate-ref">
               <div class="label-row">
                 <span class="label">비교용 시장 공시이율 <em class="opt">일반연금·중도적립액 참고</em></span>
-                <output class="value-out ref" id="outRate">2.52%</output>
+                <output class="value-out ref" id="outRate">2.25%</output>
               </div>
               <input type="range" id="rgRate" min="1" max="6" step="0.01" aria-label="비교용 시장 공시이율 (일반연금·중도적립액 참고)">
-              <div class="scale-row"><span>1.0%</span><span>참고 2.52%</span><span>6.0%</span></div>
-              <p class="tip"><b>본 상품의 연금액은 이 값과 무관</b> — 연단리 7.0%·5.0% 최저연금기준금액 보증으로 고정됩니다. 공시이율은 일반연금 비교·계약자적립액·중도해지 환급률 참고에만 쓰입니다.</p>
+              <div class="scale-row"><span>1.0%</span><span>참고 2.25%</span><span>6.0%</span></div>
+              <p class="tip"><b>본 상품의 연금액은 이 값과 무관</b> — 연단리 7.0%·5.0% 최저연금기준금액 보증으로 고정됩니다. 공시이율은 일반연금 비교·계약자적립액·중도해지 환급률 참고에만 쓰입니다. <b>평균공시이율 2.25%</b>(2027.01 개정 · 현행 2.50%)이며, 개정 안내 예시에 쓰인 공시이율 2.4%와는 구분되는 참고값입니다.</p>
             </div>
           </div>
 
@@ -1608,6 +1653,47 @@ body.present .pd-plain, body.present .pd-facts{}
               <p class="pl-equiv" id="plainEquiv" hidden></p>
               <p class="pl-actual" id="plainActual" hidden></p>
             </div>
+          </article>
+
+          <!-- 2027.01 개정 전·후 비교 -->
+          <article class="card rev-card" id="revCard">
+            <div class="card-head">
+              <div>
+                <h2>2027년 1월 개정 — 전 · 후 비교</h2>
+                <p class="card-sub">개정 교육자료 반영 · 대표 예시 <b>40세 남 · 10년납 · 월 50만 원 · 65세 개시 · 공시이율 2.4%</b></p>
+              </div>
+              <span class="mini-badge em">2027.01 개정</span>
+            </div>
+            <div class="rev-big">
+              <span class="rb-label">연금연액 (연)</span>
+              <span class="rb-old">현행 5,847,566원</span>
+              <span class="rb-arrow">→</span>
+              <span class="rb-new">개정 8,446,776원</span>
+              <span class="rb-delta">+2,599,210원 · +44.5%</span>
+            </div>
+            <div class="rev-grid">
+              <div class="rev-box">
+                <p class="rv-k">① 기본지급률 상향 (100세연금형)</p>
+                <p class="rv-v">최대 <span class="old">5.25%</span><span class="arrow">→</span>5.69%</p>
+                <p class="rv-s">40세 남 개시나이별 — 55세 4.07% · 60세 4.46% · 65세 4.97% · 70세 5.69%</p>
+              </div>
+              <div class="rev-box">
+                <p class="rv-k">② 장기유지가산율 상향 (45년 미만)</p>
+                <p class="rv-v">20~25년 <span class="old">5%</span><span class="arrow">→</span>16% · 25~30년 <span class="old">15%</span><span class="arrow">→</span>23%</p>
+                <p class="rv-s">30~35년 20%→31% · 35~40년 30%→31% · 40~45년 35%→38% (연금 개시 전 보험기간 기준)</p>
+              </div>
+              <div class="rev-box warn">
+                <p class="rv-k">⚠ 45년 이상 초장기 — 가산율 하향 주의</p>
+                <p class="rv-v">45~55년 <span class="old">50%</span><span class="arrow">→</span>38% · 55년 이상 <span class="old">60%</span><span class="arrow">→</span>38%</p>
+                <p class="rv-s">20세 이하 조기 가입은 개시 전 보험기간이 45년 이상이 될 수 있어 개정 전보다 장기유지가산율이 낮아집니다. 설계 시 반드시 확인하세요.</p>
+              </div>
+              <div class="rev-box">
+                <p class="rv-k">③ 환급률 상향 · ④ 평균공시이율 변경</p>
+                <p class="rv-v">환급률 최대 <span class="old">57.7%</span><span class="arrow">→</span>58.2%</p>
+                <p class="rv-s">1·3·5·10·15·20년 시점 상향 · 평균공시이율 2.50% → 2.25% (예시 공시이율 2.4%와는 구분) · 헬스케어서비스(필수케어) 신규 부가</p>
+              </div>
+            </div>
+            <p class="rev-foot">※ 현행 수치는 2026년 12월 상품 기준입니다. 연단리 7%·5%는 최저연금기준금액 산정에 적용되는 비율이며, 장기유지가산율은 계약자적립액에 직접 가산되지 않고 금리연동연금액 지급률에 적용됩니다.</p>
           </article>
 
           <div class="verdict" id="verdict">
@@ -1740,6 +1826,35 @@ body.present .pd-plain, body.present .pd-facts{}
               <table class="cmp-table refund-table" id="refundTable"></table>
             </div>
             <ul class="refund-notes" id="refundNotes"></ul>
+          </article>
+
+          <!-- 2027.01 신규 부가 · 헬스케어서비스(필수케어) -->
+          <article class="card care-card" id="careCard">
+            <div class="card-head">
+              <div>
+                <h2>부가서비스 · 헬스케어서비스(필수케어)</h2>
+                <p class="card-sub">2027.01 신규 부가 — 평상 시 건강관리·질병 예방을 위한 <b>베이직케어 10종</b> (이용 횟수 제한 없음)</p>
+              </div>
+              <span class="mini-badge em">신규 부가</span>
+            </div>
+            <div class="care-grid">
+              <div class="care-item"><b>1. 건강정보 제공</b><span>유행질환 등 시기에 맞는 건강 정보를 모바일 알림으로 월 1회 제공</span></div>
+              <div class="care-item"><b>2. 병원·의료진 안내 및 대형병원 진료예약</b><span>질병별 전문 치료 병원·의료진 안내, 전국 대형병원 진료예약 대행</span></div>
+              <div class="care-item"><b>3. 전문의료진 건강 상담</b><span>15개 진료과목 전문의와 대형병원 임상경력 간호사의 전화상담</span></div>
+              <div class="care-item"><b>4. 운동 및 영양상담</b><span>질환·다이어트 등 고객 상황에 맞는 맞춤형 운동관리·영양 상담</span></div>
+              <div class="care-item"><b>5. 건강 검진 컨설팅·예약·결과 상담</b><span>필요 검진 항목 컨설팅, 전국 90여 개 대형병원·검진센터 예약 대행 및 결과 상담</span></div>
+              <div class="care-item"><b>6. 전화 심리 상담</b><span>전문 심리상담사의 전화 심리상담</span></div>
+              <div class="care-item"><b>7. 개인 맞춤 건강기능식품 추천</b><span>간단한 문진을 통한 영양소·건강기능식품 추천</span></div>
+              <div class="care-item"><b>8. 건강기능식품 구매 혜택</b><span>평상 시 건강 관리를 위한 건강기능식품 임직원가 구매 혜택</span></div>
+              <div class="care-item"><b>9. 비급여 치료 맞춤 병원 안내·예약</b><span>피부과·성형외과·치과·안과 등 맞춤 병원 안내 및 진료 예약 대행</span></div>
+              <div class="care-item"><b>10. 셀 뱅킹(면역세포·줄기세포) 보관 맞춤 안내 상담</b><span>면역세포·줄기세포 보관에 대한 맞춤 안내 상담</span></div>
+            </div>
+            <div class="care-meta">
+              <span><b>대상</b> 서비스 제공기간 동안 정상 유지 중인 계약의 피보험자</span>
+              <span><b>기간</b> 최초 계약일 + 30일부터 20년 이내 (단, 납입기간이 20년보다 짧으면 납입기간 이내)</span>
+              <span><b>신청</b> 헬스케어센터 평일 09:00~19:00 · 토요일 09:00~13:00</span>
+            </div>
+            <p class="rev-foot">※ 서비스 내용과 제공 조건은 사정에 따라 변경될 수 있으며, 자세한 내용은 가입 시 안내되는 서비스 안내 자료를 확인하세요.</p>
           </article>
 
           <article class="card health-card">
@@ -2305,6 +2420,8 @@ window.addEventListener('DOMContentLoaded', () => {
    - 연금기준금액 = max(최저연금기준금액, 연금개시시점 계약자적립액)
    - 비교: 일반연금(해지환급형·공시이율 가정) / 과세 적금(이자소득세 15.4%)
    - 건보료: 공적연금 50% / 피부양자 판정 100%
+   - 2027.01 개정 반영: 기본지급률·장기유지가산율·환급률 상향, 평균공시이율 2.25%,
+     가입나이 0~60세·최소 거치(50세 미만 5년 / 50세 이상 7년)
    ========================================================= */
 'use strict';
 
@@ -2314,27 +2431,38 @@ const Engine = (() => {
   const GMIN = { inYears: 20, rateIn: 0.07, rateOut: 0.05 };
 
   /* ---------- 2. 금리연동연금액 지급률 ---------- */
-  /* 기본 지급률 (%) — 연금개시나이 구간 × 성별 */
+  /* 기본 지급률 (%) — 연금개시나이 구간 × 성별 (2027.01 개정, 100세연금형)
+     - 남성: 55세 4.07 / 60세 4.46 / 65세 4.97 / 70세 이상 5.69 — 개정 교육자료 p.17 표에서 직접 확인(최대 5.69%).
+       구간은 2026.12 상품설명서의 연금개시나이 구간(55~60 / 60~65 / 65~70 / 70~75 / 75세+)을 따랐고,
+       70세 이상은 최대치 5.69%로 표기되어 있어 70~75·75세+ 구간을 5.69% 하나로 합쳤다.
+     - 여성: 교육자료에 직접 표가 없다. p.18 남녀 연금연액 예시(20·30·40·49세 남/여 4개)에서
+       65세 구간 여성 기본지급률 = 4.80%로 역산(남 4.97% 대비 0.9658배).
+       나머지 구간은 같은 비율을 적용한 역산·추정치(4.07→3.93, 4.46→4.31, 5.69→5.50)이며
+       실제 상품설명서 값과 다를 수 있어 새 설명서 확보 시 실측값으로 교체해야 한다. */
   const BASE_RATE = [
-    { lo: 55, hi: 60, m: 3.06, f: 2.92 },
-    { lo: 60, hi: 65, m: 3.30, f: 3.15 },
-    { lo: 65, hi: 70, m: 3.68, f: 3.50 },
-    { lo: 70, hi: 75, m: 4.25, f: 4.05 },
-    { lo: 75, hi: 200, m: 5.25, f: 5.03 }
+    { lo: 55, hi: 60, m: 4.07, f: 3.93 },
+    { lo: 60, hi: 65, m: 4.46, f: 4.31 },
+    { lo: 65, hi: 70, m: 4.97, f: 4.80 },
+    { lo: 70, hi: 200, m: 5.69, f: 5.50 }
   ];
-  /* 장기유지가산율 (%) — 연금개시전 보험기간(경과연수) */
+  /* 장기유지가산율 (%) — 연금개시전 보험기간(경과연수), 2027.01 개정 (교육자료 p.16 표 직접 확인)
+     ※ 45년 이상(45~55년 50%→38%, 55년 이상 60%→38%)은 오히려 하향됨에 주의 */
   const LONG_BONUS = [
-    { lo: 20, hi: 25, v: 5 }, { lo: 25, hi: 30, v: 15 }, { lo: 30, hi: 35, v: 20 },
-    { lo: 35, hi: 40, v: 30 }, { lo: 40, hi: 45, v: 35 }, { lo: 45, hi: 55, v: 50 }, { lo: 55, hi: 999, v: 60 }
+    { lo: 20, hi: 25, v: 16 }, { lo: 25, hi: 30, v: 23 }, { lo: 30, hi: 35, v: 31 },
+    { lo: 35, hi: 40, v: 31 }, { lo: 40, hi: 45, v: 38 }, { lo: 45, hi: 55, v: 38 }, { lo: 55, hi: 999, v: 38 }
   ];
 
   /* ---------- 3. 해약환급금 환급률 곡선 (예시표 기준, %) ----------
      연금개시 전 경과기간(년)별 해약환급금 ÷ 납입보험료 누계.
-     기준 예시: 남 34세 · 65세 개시(31년) · 10년납 · 월 30만 원 */
+     기준 예시: 남 34세 · 65세 개시(31년) · 10년납 · 월 30만 원.
+     ※ 2027.01 개정: 교육자료 p.15에는 '경과기간별 환급률 상향(1·3·5·10·15·20년 시점), 최대 57.7%→58.2%'만
+        공개되어 경과기간별 세부표가 없다. 기존 곡선(2026.12 상품설명서 p.12, 공시 2.52% 가정)의 골격을
+        유지하고 최대치가 58.2%가 되도록 ×1.00518 비례 보정한 추정 곡선이다(10년차 58.2%).
+        새 상품설명서의 개정 환급률 표가 나오면 그 값으로 교체할 것. */
   const SURR = {
-    pub: [[0, 0], [0.25, 6.4], [0.5, 32.8], [0.75, 41.6], [1, 46.0], [2, 52.6], [3, 54.9], [4, 56.1],
-      [5, 56.8], [6, 57.3], [7, 57.7], [8, 57.8], [9, 57.8], [10, 57.9], [15, 51.9], [20, 45.7],
-      [25, 39.2], [30, 32.3]],
+    pub: [[0, 0], [0.25, 6.4], [0.5, 33.0], [0.75, 41.8], [1, 46.2], [2, 52.9], [3, 55.2], [4, 56.4],
+      [5, 57.1], [6, 57.6], [7, 58.0], [8, 58.1], [9, 58.1], [10, 58.2], [15, 52.2], [20, 45.9],
+      [25, 39.4], [30, 32.5]],
     min: [[0, 0], [0.25, 6.2], [0.5, 32.5], [0.75, 41.2], [1, 45.5], [2, 51.7], [3, 53.6], [4, 54.3],
       [5, 54.7], [6, 54.8], [7, 54.8], [8, 54.4], [9, 54.0], [10, 53.7], [15, 42.1], [20, 31.2],
       [25, 21.0], [30, 11.4]]
@@ -2471,7 +2599,9 @@ const Engine = (() => {
      ========================================================= */
   function run(s, opts) {
     const light = !!(opts && opts.light);      // light: 화면 요약용(시계열·표 생략)
-    const age = clamp2(Math.round(num(s.age, 40)), 15, 60);
+    const ageIn = Math.round(num(s.age, 40));              // 2027.01 가입나이 0~60세 (태아 가입 불가)
+    const age = clamp2(ageIn, 0, 60);
+    const ageOk = ageIn >= 0 && ageIn <= 60;
     const sex = s.sex === 'f' ? 'f' : 'm';
     const monthly = Math.max(0, Math.round(num(s.monthly, 0)));
     const term = clamp2(Math.round(num(s.term, 10)), 1, 30);
@@ -2483,7 +2613,8 @@ const Engine = (() => {
 
     const payMonths = term * 12;
     const payEndAge = age + term;
-    const startAgeEff = Math.max(startAgeIn, payEndAge);
+    const minDefer = age < 50 ? 5 : 7;                      // 2027.01 가입조건: 50세 미만 최소 거치 5년 · 50세 이상 7년
+    const startAgeEff = Math.max(startAgeIn, payEndAge + minDefer);
     const adjusted = startAgeEff > startAgeIn + 0.001;
     const N = startAgeEff - age;                            // 연금개시전 보험기간(경과연수)
 
@@ -2637,7 +2768,7 @@ const Engine = (() => {
     if (!light) {
       const nowRow = {
         offset: 0, age, N, payEndAge, startAgeEff, gmin, bonus, payoutRate,
-        annuity: annuityP, cum: cumP, ok: true, ageOk: age >= 15 && age <= 55
+        annuity: annuityP, cum: cumP, ok: true, ageOk
       };
       delay = [0, 1, 5].map(d => {
         if (d === 0) return nowRow;
@@ -2663,8 +2794,8 @@ const Engine = (() => {
 
     return {
       inputs: { age, sex, monthly, term, startAge: startAgeIn, startAgeEff, adjusted, rate, genRate, taxRate, inflation, principal },
-      ageOk: age >= 15 && age <= 55,
-      N, payMonths, payEndAge, startAgeEff, endAge, payoutYears, adjusted,
+      ageOk,
+      N, payMonths, payEndAge, startAgeEff, minDefer, endAge, payoutYears, adjusted,
       baseRate, bonus, payoutRate,
       gmin, gminCalc, achRaw, ach, floor, baseGuaranteed, basePublic, usedGuarantee,
       actualApplied, actualGmin: ovG, actualAnnuity: ovA,
@@ -2752,7 +2883,7 @@ const Sim = (() => {
 
   const DEFAULTS = {
     age: 40, sex: 'm', monthly: 300000, term: 10, startAge: 65,
-    rate: 2.52, genRate: 2.4, inflation: 2.5, tax: 15.4, depLimit: 2000, property: 0,
+    rate: 2.25, genRate: 2.4, inflation: 2.5, tax: 15.4, depLimit: 2000, property: 0,
     nps: 85, other: 0, hrate: 7.19, ltc: 13.14,
     same: true, chartMode: 'accum',
     actualGmin: 0, actualAnnuity: 0, actualMonthly: 0
@@ -2966,7 +3097,7 @@ const Sim = (() => {
     });
 
     $('#rgRate').addEventListener('input', (e) => {
-      S.rate = Math.round(num(e.target.value, 2.52) * 100) / 100;
+      S.rate = Math.round(num(e.target.value, 2.25) * 100) / 100;
       $('#outRate').textContent = pct(S.rate, 2);
       paintRange($('#rgRate'));
       onInput('rate');
@@ -2995,9 +3126,9 @@ const Sim = (() => {
   function bindPresets() {
     $$('.preset').forEach(p => p.addEventListener('click', () => {
       const preset = {
-        rep40: { age: 40, sex: 'm', monthly: 300000, term: 10, startAge: 65, rate: 2.52, nps: 85 },
-        rep34: { age: 34, sex: 'm', monthly: 300000, term: 10, startAge: 65, rate: 2.52, nps: 70 },
-        mid45: { age: 45, sex: 'm', monthly: 500000, term: 10, startAge: 65, rate: 2.52, nps: 60 }
+        rep40: { age: 40, sex: 'm', monthly: 300000, term: 10, startAge: 65, rate: 2.25, nps: 85 },
+        rep34: { age: 34, sex: 'm', monthly: 300000, term: 10, startAge: 65, rate: 2.25, nps: 70 },
+        mid45: { age: 45, sex: 'm', monthly: 500000, term: 10, startAge: 65, rate: 2.25, nps: 60 }
       }[p.dataset.preset];
       if (!preset) return;
       Object.assign(S, preset);
@@ -3121,19 +3252,22 @@ const Sim = (() => {
   function renderDeferHint() {
     const el = $('#deferHint');
     const parts = [];
+    const deferYears = Math.max(0, R.N - R.inputs.term);
     if (R.adjusted) {
-      parts.push(`납입 종료 ${R.payEndAge}세 → ${R.startAgeEff}세 개시로 보정`);
+      parts.push(`납입 종료 ${R.payEndAge}세 → ${R.startAgeEff}세 개시로 보정 (최소 거치 ${R.minDefer}년)`);
     } else {
-      parts.push(`납입 종료 ${R.payEndAge}세 · 개시까지 ${R.N}년`);
+      parts.push(`납입 종료 ${R.payEndAge}세 · 거치 ${deferYears}년 (최소 ${R.minDefer}년)`);
     }
     if (R.bonus > 0) parts.push(`장기유지가산 ${R.bonus}%`);
+    const longWarn = R.N >= 45;
+    if (longWarn) parts.push('45년 이상 초장기 — 2027.01 개정으로 가산율 38% 하향');
     el.textContent = parts.join(' · ');
-    el.style.color = R.adjusted ? 'var(--amber)' : '';
+    el.style.color = (longWarn || R.adjusted) ? 'var(--amber)' : '';
 
     const ageNote = $('#ageNote');
     if (ageNote) {
       if (!R.ageOk) {
-        ageNote.textContent = `가입 연령(만 15~55세)을 벗어납니다 — 참고용 계산`;
+        ageNote.textContent = `가입 연령(0~60세)을 벗어납니다 — 참고용 계산`;
         ageNote.hidden = false;
       } else {
         ageNote.hidden = true;
@@ -3211,6 +3345,7 @@ const Sim = (() => {
       chips.push({ t: `원금의 ${multOf().toFixed(1)}배 수령` });
       chips.push({ t: R.taxable ? '이자 세금 붙음 — 요건 확인' : '이자·세금 0원', warn: R.taxable });
       chips.push({ t: `사망해도 최저 ${wonShort(R.baseGuaranteed)} 보증` });
+      if (R.N >= 45) chips.push({ t: `45년 이상 초장기 · 가산율 ${R.bonus}%`, warn: true });
     }
     $('#plainChips').innerHTML = chips.map(c => `<span class="pl-chip${c.warn ? ' warn' : ''}">${c.t}</span>`).join('');
     const eqEl = $('#plainEquiv');
@@ -3716,7 +3851,7 @@ const Sim = (() => {
     $('#refundNotes').innerHTML = `
       <li>해약환급금은 납입보험료에서 경과 기간의 위험보험료·계약체결비용(해약공제액 포함)·계약관리비용 등을 차감해 산출됩니다.</li>
       <li>최저사망보증과 금리연동연금액 보증은 중도해지 시 해약환급금에 적용되지 않으며, 보증금액은 연금 개시 시점에만 적용됩니다.</li>
-      <li>연금개시시점 계약자적립액은 「이미 납입한 보험료 + 1,000원」을 최저로 합니다. 위 환급률은 대표 예시(10년납·월 30만 원) 기준 곡선으로 실제 설계에 따라 달라질 수 있습니다.</li>
+      <li>연금개시시점 계약자적립액은 「이미 납입한 보험료 + 1,000원」을 최저로 합니다. 위 환급률은 2027.01 개정 환급률(최대 58.2%)에 맞춰 기존 대표 예시 곡선을 비례 보정한 추정치로, 실제 설계에 따라 달라질 수 있습니다.</li>
       <li>예금자보호: 해약환급금에 기타지급금을 합한 금액이 1인당 1억 원까지 보호됩니다(보험회사 여타 보호상품 합산, 계약자·납입자가 법인인 경우 제외).</li>`;
   }
 
@@ -3791,7 +3926,7 @@ const Sim = (() => {
 
     items.push(`같은 조건 일반연금(시장 공시이율 ${pct(R.inputs.genRate, 1)} 가정, 변동)은 연 ${wonShort(R.genAnnuity)}입니다. 본 연금 보증 연금액이 <b>연 ${wonShort(R.annuityP - R.genAnnuity)}</b>(${R.genAnnuity > 0 ? (R.annuityP / R.genAnnuity).toFixed(2) : '—'}배) 더 크고, 99세까지 누적하면 <b>${wonShort(R.cumP)}</b> vs ${wonShort(R.genCum)}입니다.`);
 
-    items.push(`대신 연금개시 전 중도해지하면 해약환급금은 납입보험료의 54~58% 수준(3년 ${Engine.surrRate(3, R.N, 'pub').toFixed(1)}%, 5년 ${Engine.surrRate(5, R.N, 'pub').toFixed(1)}%, 10년 ${Engine.surrRate(10, R.N, 'pub').toFixed(1)}%)이고, 원금 회복은 연금개시 시점(경과 ${R.N}년)입니다. 최저사망보증·금리연동연금 보증은 중도해지 시 적용되지 않습니다.`);
+    items.push(`대신 연금개시 전 중도해지하면 해약환급금은 납입보험료의 55~58% 수준(3년 ${Engine.surrRate(3, R.N, 'pub').toFixed(1)}%, 5년 ${Engine.surrRate(5, R.N, 'pub').toFixed(1)}%, 10년 ${Engine.surrRate(10, R.N, 'pub').toFixed(1)}%)이고, 원금 회복은 연금개시 시점(경과 ${R.N}년)입니다. 최저사망보증·금리연동연금 보증은 중도해지 시 적용되지 않습니다.`);
 
     if (R.taxable) {
       const bad = R.checks.filter(c => !c.ok).map(c => c.label).join(', ');
@@ -3969,8 +4104,8 @@ const Sim = (() => {
               ${R.actualApplied
                 ? `<tr><th>연금액 산출</th><td>전산 설계서 실측값 기준 — 최저연금기준금액 ${wonShort(R.baseGuaranteed)} · 보증 연금액 연 ${wonShort(R.annuityG)}</td></tr>`
                 : `<tr><th>연금액 산출</th><td>최저연금기준금액 ${wonShort(R.baseGuaranteed)} × ${pct(R.payoutRate, 3)} = 연 ${wonShort(R.annuityP)}</td></tr>`}
-              <tr><th>보증 구조</th><td>연단리 7.0% (경과 20년 이내) · 5.0% (20년 초과) 최저연금기준금액 보증</td></tr>
-              <tr><th>공시이율 (참고)</th><td>비교용 시장 공시이율 ${pct(R.inputs.rate, 2)} · 공시이율 최저보증이율 1.00%(10년 이내)/0.25%(10년 초과)</td></tr>
+              <tr><th>보증 구조</th><td>연단리 7.0% (경과 20년 이내) · 5.0% (20년 초과) 최저연금기준금액 보증 · 2027.01 개정</td></tr>
+              <tr><th>공시이율 (참고)</th><td>비교용 시장 공시이율 ${pct(R.inputs.rate, 2)} · 평균공시이율 2.25%(현행 2.50%) · 최저보증이율 1.00%/0.25%</td></tr>
               ${R.actualApplied ? `<tr><th>전산 실측값</th><td>${R.actualGmin > 0 ? `최저연금기준금액 ${won(R.baseGuaranteed)}원` : ''}${R.actualGmin > 0 && R.actualAnnuity > 0 ? ' · ' : ''}${R.actualAnnuity > 0 ? `보증 연금액 ${won(R.annuityG)}원(연) · 월 ${won(R.monthlyG)}원` : ''} 적용</td></tr>` : ''}
             </table>
           </section>
@@ -4036,7 +4171,7 @@ const Sim = (() => {
         </section>
 
         <footer class="pd-foot">
-          <p><b>유의사항</b> 본 자료는 입력한 가정에 따른 추정 예시이며 보험사의 실제 적립금·연금액을 보장하지 않습니다. 최저연금기준금액은 해지 시 지급되는 금액이 아니며 중도해지 시에는 해약환급금이 지급됩니다. 공시이율 변동, 사업비·해지공제, 세법 및 건강보험 규정에 따라 달라질 수 있습니다. 비과세는 관계법령의 요건을 충족하는 경우에만 적용되며, 가입 전 약관과 상품설명서를 확인하세요.</p>
+          <p><b>유의사항</b> 본 자료는 입력한 가정에 따른 추정 예시이며 보험사의 실제 적립금·연금액을 보장하지 않습니다. 최저연금기준금액은 해지 시 지급되는 금액이 아니며 중도해지 시에는 해약환급금이 지급됩니다. 공시이율 변동, 사업비·해지공제, 세법 및 건강보험 규정에 따라 달라질 수 있습니다. 비과세는 관계법령의 요건을 충족하는 경우에만 적용되며, 가입 전 약관과 상품설명서를 확인하세요. 부가서비스: 헬스케어서비스(필수케어) — 최초 계약일+30일부터 20년 이내(납입기간이 짧으면 납입기간 이내) 베이직케어 10종(건강정보·대형병원 진료예약·전문의 상담·운동·영양·검진 컨설팅·심리상담·건강기능식품 추천·구매 혜택·비급여 병원 안내·셀 뱅킹 상담) 무제한. 연단리 7.0%·5.0%는 최저연금기준금액 산정 비율로 실제 적립이율·해약환급금 수익률과 다르며, 장기유지가산율은 계약자적립액에 직접 가산되지 않고 금리연동연금액 지급률에 적용됩니다.</p>
           <div class="pd-sign">
             <span>고객 확인 ______________________</span>
             <span>상담일 ${todayLabel()}</span>
