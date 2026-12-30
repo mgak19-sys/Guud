@@ -1400,11 +1400,6 @@ body.present .rev-card{padding:20px 22px 18px}
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16V9m5 7V4m5 12v-5m5 5V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           상담 시뮬레이터
         </button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="board" id="tab-board">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="4.5" height="13" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="8" y="3.5" width="4.5" height="8.5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="3.5" width="4.5" height="11" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg>
-          TA 보드
-          <span class="tab-badge" id="tabBadge" hidden></span>
-        </button>
       </nav>
 
       <div class="top-actions">
@@ -1959,7 +1954,7 @@ body.present .rev-card{padding:20px 22px 18px}
     </section>
 
     <!-- ============================ TAB 2 · BOARD ============================ -->
-    <section class="view" id="view-board" role="tabpanel" aria-labelledby="tab-board" hidden>
+    <section class="view" id="view-board" role="tabpanel" aria-label="TA · 가망고객 보드" hidden>
       <div class="page-head">
         <div>
           <h1>TA · 가망고객 보드</h1>
@@ -2395,6 +2390,7 @@ function initShell() {
 
   let savedTab = 'sim';
   try { savedTab = sessionStorage.getItem(KEYS.tab) || 'sim'; } catch (e) {}
+  if (!document.querySelector('.tab[data-tab="' + savedTab + '"]')) savedTab = 'sim';
   switchTab(savedTab, { silent: true });
 
   document.addEventListener('keydown', (e) => {
@@ -3979,6 +3975,7 @@ const Sim = (() => {
 
   function updateBoardBadge() {
     const b = $('#tabBadge');
+    if (!b) return;
     const n = (window.Board ? window.Board.data() : []).filter(c => ['meeting', 'proposal'].includes(c.stage)).length;
     b.hidden = n === 0;
     b.textContent = String(n);
