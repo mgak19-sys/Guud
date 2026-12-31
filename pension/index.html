@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0F172A">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="2027.01 개정 반영 — 연단리 7.0%(20년 이내)·5.0%(20년 초과) 최저연금기준금액 보증 비과세 연금 상담 시뮬레이터. 개정 전·후 비교, 일반연금·과세 적금 3자 비교, 비과세 요건 판정, 중도해지 유의 안내, 건강보험료·피부양자 영향, 상담 요약 인쇄와 TA 파이프라인 관리.">
-<title>연단리 7.0%·5.0% 보증 비과세 연금 상담 시뮬레이터</title>
+<meta name="description" content="2027.01 개정 반영 — 연단리 7.0%(20년 이내)·5.0%(20년 초과) 최저연금기준금액 보증 비과세 연금 상담 시뮬레이터와 노후 부족액 계산기(국민연금·주택연금·기타 연금 → 매달 부족액 → 비과세 연금 월 납입액 1클릭 계산).">
+<title>연단리 7.0%·5.0% 보증 비과세 연금 상담 시뮬레이터 · 노후 부족액 계산기</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M9 21l5-6 4 3 5-7' stroke='%2334D399' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -1139,6 +1139,59 @@ body.present .rev-card{padding:20px 22px 18px}
   .rev-grid{gap:8px}
 }
 
+/* ===== v6 · 노후 부족액 계산기 ===== */
+.gap-grid{display:grid; grid-template-columns:376px minmax(0,1fr); gap:20px; align-items:start}
+.gap-hero{
+  position:relative; overflow:hidden; border-radius:var(--r-card);
+  border:1px solid var(--amber-line);
+  background:linear-gradient(135deg,#FFFBF2 0%, #FFFFFF 58%);
+  padding:20px 22px 18px; box-shadow:var(--shadow-sm);
+}
+.gap-hero.is-ok{border-color:var(--emerald-line); background:linear-gradient(135deg,#F2FEF9 0%, #FFFFFF 58%)}
+.gap-hero-kicker{font-size:11.5px; font-weight:720; letter-spacing:.1em; color:var(--amber)}
+.gap-hero.is-ok .gap-hero-kicker{color:var(--emerald-dk)}
+.gap-hero-value{margin-top:8px; display:flex; align-items:baseline; gap:5px; flex-wrap:wrap; line-height:1.05}
+.gap-hero-value strong{font-size:46px; font-weight:800; letter-spacing:-.05em; color:var(--amber); font-variant-numeric:tabular-nums}
+.gap-hero.is-ok .gap-hero-value strong{color:var(--emerald-dk)}
+.gap-hero-value .unit{font-size:16px; font-weight:700; color:var(--amber)}
+.gap-hero.is-ok .gap-hero-value .unit{color:var(--emerald-dk)}
+.gap-hero-sub{margin-top:8px; font-size:12.8px; color:var(--ink-2); line-height:1.6; letter-spacing:-.01em; word-break:keep-all}
+.gap-hero-sub b{font-weight:750; color:var(--ink)}
+.gap-hero-facts{display:flex; gap:6px; flex-wrap:wrap; margin-top:12px}
+.gap-fact{font-size:11px; font-weight:640; padding:4px 9px; border-radius:999px; background:rgba(255,255,255,.72); border:1px solid var(--line); color:var(--ink-2); white-space:nowrap; font-variant-numeric:tabular-nums}
+
+.gap-bar-wrap{margin-top:2px}
+.gap-bar{display:flex; height:26px; border-radius:8px; overflow:hidden; background:#EEF2F8; border:1px solid var(--line)}
+.gap-seg{display:block; height:100%; width:0; transition:width .28s cubic-bezier(.2,.7,.3,1)}
+.gap-seg.nps{background:#2563EB}
+.gap-seg.house{background:#6D28D9}
+.gap-seg.other{background:#0D9488}
+.gap-seg.short{background:repeating-linear-gradient(135deg,#F59E0B 0 8px, #FBBF24 8px 16px)}
+.gap-bar-legend{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:12px}
+.gap-lg{display:flex; align-items:flex-start; gap:7px; min-width:0}
+.gap-lg>i{flex:0 0 auto; width:9px; height:9px; border-radius:3px; margin-top:4px}
+.gap-lg .lg-k{font-size:11px; font-weight:620; color:var(--muted); letter-spacing:-.01em}
+.gap-lg .lg-v{font-size:14.5px; font-weight:760; color:var(--ink); letter-spacing:-.02em; margin-top:1px; white-space:nowrap; font-variant-numeric:tabular-nums}
+.gap-lg.short .lg-v{color:var(--amber)}
+.gap-lg .lg-p{font-size:10.5px; color:var(--faint); margin-top:1px; font-variant-numeric:tabular-nums}
+
+.gap-cta{display:flex; flex-direction:column; gap:11px}
+.gap-cta-btn{width:100%; padding:14px 18px; font-size:14.5px; white-space:normal; line-height:1.35}
+.gap-cta-note{font-size:11.8px; color:var(--muted); line-height:1.6; letter-spacing:-.005em; word-break:keep-all}
+.gap-cta-note b{color:var(--emerald-dk); font-weight:750}
+.gap-ok-card{border:1px solid var(--emerald-line); background:var(--emerald-soft); border-radius:12px; padding:12px 14px; font-size:12.5px; color:var(--emerald-dk); font-weight:650; line-height:1.55}
+.gap-notes{display:flex; flex-direction:column; gap:5px; margin-top:4px}
+.gap-notes li{position:relative; padding-left:10px; font-size:10.8px; line-height:1.6; color:var(--muted); letter-spacing:-.005em; word-break:keep-all}
+.gap-notes li::before{content:''; position:absolute; left:0; top:7px; width:3px; height:3px; border-radius:50%; background:var(--faint)}
+@media (max-width:1180px){ .gap-grid{grid-template-columns:340px minmax(0,1fr)} }
+@media (max-width:980px){ .gap-grid{grid-template-columns:1fr} }
+@media (max-width:720px){
+  .gap-hero{padding:16px 15px 14px}
+  .gap-hero-value strong{font-size:34px}
+  .gap-bar-legend{grid-template-columns:repeat(2,1fr)}
+  .gap-cta-btn{padding:13px 14px; font-size:13.5px}
+}
+
 /* ---- _src/50.print.css ---- */
 /* =========================================================
    인쇄용 상담 요약서 (A4 1장)
@@ -1399,6 +1452,10 @@ body.present .rev-card{padding:20px 22px 18px}
         <button class="tab is-active" role="tab" aria-selected="true" data-tab="sim" id="tab-sim">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16V9m5 7V4m5 12v-5m5 5V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           상담 시뮬레이터
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="gap" id="tab-gap">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 10V3.8M10 10l4.6 3.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          노후 부족액 계산기
         </button>
       </nav>
 
@@ -1953,6 +2010,298 @@ body.present .rev-card{padding:20px 22px 18px}
       </div>
     </section>
 
+    <!-- ============================ TAB 3 · 노후 부족액 계산기 ============================ -->
+    <section class="view" id="view-gap" role="tabpanel" aria-labelledby="tab-gap" hidden>
+      <div class="page-head">
+        <div>
+          <h1>노후 부족액 계산기</h1>
+          <p>희망 노후 생활비에서 국민연금·주택연금·기타 연금을 빼서 <b>매달 부족한 금액</b>을 확인하고, 그 부족액을 비과세 연금으로 메우려면 매달 얼마를 납입해야 하는지 바로 계산합니다.</p>
+        </div>
+        <div class="head-actions">
+          <div class="preset-row" role="group" aria-label="희망 생활비 프리셋">
+            <button class="preset" type="button" data-gap-preset="2000000">1인 · 월 200만</button>
+            <button class="preset" type="button" data-gap-preset="2500000">1인 · 월 250만</button>
+            <button class="preset" type="button" data-gap-preset="4000000">부부 · 월 400만</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gap-grid">
+        <!-- ---------- input panel ---------- -->
+        <aside class="panel input-panel" aria-label="노후 조건 입력">
+          <div class="panel-head">
+            <h2>노후 조건</h2>
+            <button class="ghost-btn" id="btnResetGap" type="button">초기화</button>
+          </div>
+
+          <div class="field-group">
+            <div class="grid-2">
+              <label class="field">
+                <span class="label">현재 나이 <em class="opt">가입 나이</em></span>
+                <span class="input-suffix">
+                  <input type="number" id="gapAge" min="0" max="60" step="1" inputmode="numeric">
+                  <span>세</span>
+                </span>
+              </label>
+              <div class="field">
+                <span class="label">성별 <em class="opt">지급률</em></span>
+                <div class="seg seg-2" id="gapSex" role="group">
+                  <button type="button" data-val="m" class="is-active">남성</button>
+                  <button type="button" data-val="f">여성</button>
+                </div>
+              </div>
+            </div>
+            <p class="hint">비과세 연금 가입 가능 나이는 만 0~60세입니다. 현재 나이는 시뮬레이터로 넘길 때 그대로 세팅됩니다.</p>
+
+            <div class="field">
+              <div class="label-row">
+                <span class="label">노후 개시 나이 <em class="opt">주택연금·연금 수령 시작</em></span>
+                <output class="value-out" id="gapStartOut">65세</output>
+              </div>
+              <div class="seg seg-5" id="gapStartSeg" role="group" aria-label="노후 개시 나이 빠른 선택">
+                <button type="button" data-val="55">55세</button>
+                <button type="button" data-val="60">60세</button>
+                <button type="button" data-val="65" class="is-active">65세</button>
+                <button type="button" data-val="70">70세</button>
+                <button type="button" data-val="75">75세</button>
+              </div>
+              <div class="start-slider">
+                <span class="ss-cap">55</span>
+                <input type="range" id="gapStart" min="55" max="80" step="1" aria-label="노후 개시 나이 (55~80세)">
+                <span class="ss-cap">80세</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <div class="label-row">
+                <span class="label">희망 노후 월 생활비 <em class="opt">1인 · 부부</em></span>
+                <span class="limit-chip" id="gapCostChip">월 250만 원</span>
+              </div>
+              <div class="money-row">
+                <span class="input-suffix lg">
+                  <input type="text" id="gapCost" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="2,500,000">
+                  <span>원</span>
+                </span>
+              </div>
+              <input type="range" id="gapCostRange" min="1000000" max="8000000" step="100000" aria-label="희망 노후 월 생활비">
+              <div class="chip-row" id="gapCostChips">
+                <button type="button" data-val="2000000">1인 200만</button>
+                <button type="button" data-val="2500000">1인 250만</button>
+                <button type="button" data-val="3000000">1인 300만</button>
+                <button type="button" data-val="4000000">부부 400만</button>
+                <button type="button" data-val="5000000">부부 500만</button>
+              </div>
+              <p class="hint">국민연금·주택연금을 포함한 세전 월 생활비 기준입니다.</p>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <span class="label" style="font-size:13.5px">예상 국민연금</span>
+              <output class="value-out" id="gapNpsOut">—</output>
+            </div>
+            <div class="seg seg-2 seg-toggle" id="gapNpsMode" role="group" aria-label="국민연금 입력 방식" style="margin-top:10px">
+              <button type="button" data-val="est" class="is-active">간이 추정</button>
+              <button type="button" data-val="direct">직접 입력</button>
+            </div>
+
+            <div id="gapNpsEstBox">
+              <div class="field" style="margin-top:12px">
+                <div class="label-row">
+                  <span class="label">월 평균 소득 <em class="opt">기준소득월액 평균</em></span>
+                  <output class="value-out" id="gapNpsIncomeOut">350만 원</output>
+                </div>
+                <span class="input-suffix">
+                  <input type="text" id="gapNpsIncome" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="3,500,000">
+                  <span>원</span>
+                </span>
+                <input type="range" id="gapNpsIncomeRange" min="1000000" max="6000000" step="100000" aria-label="국민연금 가입기간 평균 월 소득">
+                <div class="scale-row"><span>100만</span><span>350만</span><span>600만</span></div>
+              </div>
+              <div class="field">
+                <div class="label-row">
+                  <span class="label">가입기간</span>
+                  <output class="value-out" id="gapNpsYearsOut">30년</output>
+                </div>
+                <input type="range" id="gapNpsYears" min="0" max="45" step="1" aria-label="국민연금 가입기간 (년)">
+                <div class="chip-row" id="gapNpsYearsChips">
+                  <button type="button" data-val="20">20년</button>
+                  <button type="button" data-val="25">25년</button>
+                  <button type="button" data-val="30">30년</button>
+                  <button type="button" data-val="35">35년</button>
+                  <button type="button" data-val="40">40년</button>
+                </div>
+                <p class="hint" id="gapNpsHint">—</p>
+              </div>
+            </div>
+
+            <div id="gapNpsDirectBox" hidden>
+              <div class="field" style="margin-top:12px">
+                <span class="label">국민연금 예상 월액 <em class="opt">직접 입력</em></span>
+                <span class="input-suffix">
+                  <input type="text" id="gapNpsDirect" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0">
+                  <span>원</span>
+                </span>
+                <p class="hint">국민연금공단 '내 연금 알아보기 → 예상연금조회'에서 확인한 월 금액을 넣어 주세요.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <span class="label" style="font-size:13.5px">예상 주택연금</span>
+              <output class="value-out" id="gapHouseOut">—</output>
+            </div>
+            <div class="seg seg-2 seg-toggle" id="gapHouseOn" role="group" aria-label="주택연금 포함 여부" style="margin-top:10px">
+              <button type="button" data-val="on" class="is-active">주택연금 받음</button>
+              <button type="button" data-val="off">무주택 · 0원</button>
+            </div>
+
+            <div id="gapHouseBox">
+              <div class="field" style="margin-top:12px">
+                <div class="label-row">
+                  <span class="label">주택 시세 <em class="opt">공시가 아닌 시세</em></span>
+                  <output class="value-out" id="gapHousePriceOut">5억 원</output>
+                </div>
+                <span class="input-suffix">
+                  <input type="text" id="gapHousePrice" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="500,000,000">
+                  <span>원</span>
+                </span>
+                <input type="range" id="gapHousePriceRange" min="100000000" max="1200000000" step="10000000" aria-label="주택 시세 (1억~12억)">
+                <div class="scale-row"><span>1억</span><span>가입 상한 12억</span></div>
+                <div class="chip-row" id="gapHousePriceChips">
+                  <button type="button" data-val="200000000">2억</button>
+                  <button type="button" data-val="300000000">3억</button>
+                  <button type="button" data-val="400000000">4억</button>
+                  <button type="button" data-val="500000000">5억</button>
+                  <button type="button" data-val="700000000">7억</button>
+                  <button type="button" data-val="900000000">9억</button>
+                  <button type="button" data-val="1200000000">12억</button>
+                </div>
+              </div>
+              <div class="field">
+                <span class="label">지급 방식</span>
+                <div class="seg seg-2" id="gapHouseKind" role="group" aria-label="주택연금 유형">
+                  <button type="button" data-val="gen" class="is-active">일반주택 정액형</button>
+                  <button type="button" data-val="pref">우대형 (1·2억)</button>
+                </div>
+                <p class="hint">종신지급 · 정액형 기준입니다. 우대형은 부부 중 1인 기초연금 수급 + 시가 2.5억 미만 1주택 대상이고, 공개된 공식 일람표는 1억·2억만 있습니다.</p>
+              </div>
+              <label class="check-line" style="margin-top:2px">
+                <input type="checkbox" id="gapHouseDirectOn">
+                <span>실제 예상금액을 알고 있으면 <b>직접 입력</b>으로 덮어쓰기</span>
+              </label>
+              <div class="field" id="gapHouseDirectBox" hidden style="margin-top:8px">
+                <span class="input-suffix">
+                  <input type="text" id="gapHouseDirect" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0">
+                  <span>원</span>
+                </span>
+                <p class="hint">한국주택금융공사 '예상연금조회' 결과 월지급금을 넣어 주세요.</p>
+              </div>
+              <p class="hint" id="gapHouseHint" style="margin-top:8px">—</p>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <span class="label">기타 연금 <em class="opt">개인연금 · 퇴직연금 (선택)</em></span>
+              <span class="input-suffix">
+                <input type="text" id="gapOther" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0">
+                <span>원</span>
+              </span>
+              <p class="hint">개인연금·퇴직연금으로 받을 월 금액. 없으면 비워 두세요.</p>
+            </div>
+          </div>
+
+          <div class="panel-foot"><span class="dot-live"></span><span>입력값은 이 브라우저에만 자동 저장됩니다.</span></div>
+        </aside>
+
+        <!-- ---------- results ---------- -->
+        <div class="results">
+          <section class="gap-hero" id="gapHero" aria-live="polite">
+            <div class="gap-hero-kicker" id="gapHeroKicker">매달 부족한 금액</div>
+            <div class="gap-hero-value"><strong id="gapShortNum">0</strong><span class="unit">원</span></div>
+            <p class="gap-hero-sub" id="gapHeroSub">—</p>
+            <div class="gap-hero-facts" id="gapHeroFacts"></div>
+          </section>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>노후 월 소득 구성</h2>
+                <p class="card-sub">희망 생활비 대비 국민연금 · 주택연금 · 기타 · 부족분</p>
+              </div>
+              <span class="mini-badge" id="gapTotalBadge">—</span>
+            </div>
+            <div class="gap-bar-wrap">
+              <div class="gap-bar" id="gapBar" role="img" aria-label="노후 월 소득 구성 막대">
+                <span class="gap-seg nps" id="gapSegNps"></span><span class="gap-seg house" id="gapSegHouse"></span><span class="gap-seg other" id="gapSegOther"></span><span class="gap-seg short" id="gapSegShort"></span>
+              </div>
+              <div class="gap-bar-legend">
+                <div class="gap-lg"><i style="background:#2563EB"></i><div><div class="lg-k">국민연금</div><div class="lg-v" id="gapLgNps">0원</div><div class="lg-p" id="gapLgNpsP">0%</div></div></div>
+                <div class="gap-lg"><i style="background:#6D28D9"></i><div><div class="lg-k">주택연금</div><div class="lg-v" id="gapLgHouse">0원</div><div class="lg-p" id="gapLgHouseP">0%</div></div></div>
+                <div class="gap-lg"><i style="background:#0D9488"></i><div><div class="lg-k">기타 연금</div><div class="lg-v" id="gapLgOther">0원</div><div class="lg-p" id="gapLgOtherP">0%</div></div></div>
+                <div class="gap-lg short"><i style="background:#F59E0B"></i><div><div class="lg-k">부족분</div><div class="lg-v" id="gapLgShort">0원</div><div class="lg-p" id="gapLgShortP">0%</div></div></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>월 현금 흐름</h2>
+                <p class="card-sub">노후 개시(<span id="gapStartLabel">65세</span>) 이후 매달 기준</p>
+              </div>
+              <span class="mini-badge em" id="gapVerdictBadge">계산 중</span>
+            </div>
+            <div class="table-wrap">
+              <table class="cmp-table" id="gapTable">
+                <thead><tr><th>항목</th><th>월 금액</th><th>희망 생활비 대비</th></tr></thead>
+                <tbody>
+                  <tr><td>희망 노후 생활비</td><td id="gtCost">—</td><td id="gtCostP">100%</td></tr>
+                  <tr><td>국민연금</td><td id="gtNps" class="em">—</td><td id="gtNpsP">—</td></tr>
+                  <tr><td>주택연금</td><td id="gtHouse" class="em">—</td><td id="gtHouseP">—</td></tr>
+                  <tr><td>기타 연금</td><td id="gtOther" class="dim">—</td><td id="gtOtherP">—</td></tr>
+                  <tr class="total"><td>연금 합계</td><td id="gtTotal">—</td><td id="gtTotalP">—</td></tr>
+                  <tr class="total"><td>부족액</td><td id="gtShort">—</td><td id="gtShortP">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card gap-cta" id="gapCta">
+            <div class="card-head" style="margin-bottom:0">
+              <div>
+                <h2>이 부족액, 비과세 연금으로 메우려면</h2>
+                <p class="card-sub" id="gapCtaSub">부족액을 비과세 연금 월 수령액으로 받으려면 필요한 월 납입액을 계산합니다.</p>
+              </div>
+              <span class="mini-badge navy">1클릭 연결</span>
+            </div>
+            <button class="btn btn-primary gap-cta-btn" id="btnGapToSim" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="btnGapToSimLabel">비과세 연금 월 얼마? 시뮬레이터로 이동</span>
+            </button>
+            <p class="gap-cta-note" id="gapCtaNote">—</p>
+            <div class="gap-ok-card" id="gapOkCard" hidden>현재 계획상 충분해요 — 부족액이 없어 추가 납입이 필요하지 않습니다. 여유 금액은 <b id="gapSurplus">0원</b>입니다.</div>
+          </article>
+
+          <article class="card">
+            <details class="advanced" id="gapNotes">
+              <summary>계산 기준 · 출처 <span class="sum-note">2026년 공식 자료</span></summary>
+              <ul class="gap-notes">
+                <li>국민연금 — 국민연금공단 공개 산식(기본연금액 = 1.29 × (A + B) × (1 + 0.05n/12) × 지급률)을 쓴 간이 추정입니다. A값은 2026년 적용 3,193,511원(2025.12~2026.11 지급사유), 가입기간 10년 50%·이후 1개월마다 5/12%p 가산(20년 100%)이며, 20년 초과 가입월 n은 1+0.05n/12로 가산합니다. 가입기간을 모두 2026년 이후 가입(비례상수 1.29)으로 단순화했고, 월 연금액은 가입기간 평균소득(B)을 넘지 못하게 보정합니다. 실제 연금액은 연도별 비례상수·재평가율·부양가족연금·수급 시점에 따라 달라집니다.</li>
+                <li>주택연금 — 한국주택금융공사 「주택연금 월지급금 일람표」(2026.6.1 신청접수분부터 적용 · 일반주택 · 종신지급방식 · 정액형 · 부부 중 연소자 나이 기준)의 5세 단위 공개값을 나이·시세 방향으로 선형 보간한 참고 추정치입니다. 공사 산식이 아니며, 실제 월지급금은 공사가 인정한 시세(부동산원·KB 시세, 감정평가)와 신청 시점 계리모형에 따라 달라집니다. 시세 12억 원 초과분은 12억 원으로 계산하며, 가입 요건은 부부 합산 공시가격 12억 원 이하입니다.</li>
+                <li>우대형 — 부부 중 1인 기초연금 수급자, 부부 합산 1주택, 시가 2.5억 원 미만이 대상입니다. 공개된 공식 일람표가 1억·2억 원뿐이어서 그 사이만 보간하고, 2억 원 초과 시에는 일반형 표로 계산합니다.</li>
+                <li>기준 시점 2026년 12월. HF 일람표·A값·제도는 바뀔 수 있으니 상담 전 공식 홈페이지에서 최신 값을 확인하세요.</li>
+              </ul>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ============================ TAB 2 · BOARD ============================ -->
     <section class="view" id="view-board" role="tabpanel" aria-label="TA · 가망고객 보드" hidden>
       <div class="page-head">
@@ -2039,6 +2388,7 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
 const KEYS = {
   sim: 'pensionStudio.sim.v2',
+  gap: 'pensionStudio.gap.v1',
   board: 'pensionStudio.board.v1',
   settings: 'pensionStudio.settings.v1',
   tab: 'pensionStudio.tab.v1'
@@ -2234,19 +2584,20 @@ function confirmDialog({ title = '확인', message, ok = '확인', cancel = '취
 
 /* ---- 탭 ---- */
 function switchTab(name, { silent = false } = {}) {
-  const target = name === 'board' ? 'board' : 'sim';
+  const target = (name === 'board' || name === 'gap') ? name : 'sim';
   $$('.tab').forEach(t => {
     const on = t.dataset.tab === target;
     t.classList.toggle('is-active', on);
     t.setAttribute('aria-selected', String(on));
   });
-  $('#view-sim').hidden = target !== 'sim';
-  $('#view-board').hidden = target !== 'board';
-  $('#view-sim').classList.toggle('is-active', target === 'sim');
-  $('#view-board').classList.toggle('is-active', target === 'board');
+  ['sim', 'board', 'gap'].forEach(v => {
+    const el = $('#view-' + v);
+    if (el) { el.hidden = target !== v; el.classList.toggle('is-active', target === v); }
+  });
   try { sessionStorage.setItem(KEYS.tab, target); } catch (e) {}
   if (!silent) window.scrollTo({ top: 0, behavior: 'smooth' });
   if (target === 'board' && window.Board) window.Board.render();
+  if (target === 'gap' && window.Gap) window.Gap.render();
 }
 
 /* ---- 설정 ---- */
@@ -2346,9 +2697,10 @@ function openSettings() {
       ok: '모두 삭제', danger: true
     });
     if (!ok) return;
-    store.del(KEYS.board); store.del(KEYS.sim);
+    store.del(KEYS.board); store.del(KEYS.sim); store.del(KEYS.gap);
     window.Board.restore([]);
     window.Sim.reset({ silent: true });
+    if (window.Gap) window.Gap.reset({ silent: true });
     m.close();
     toast('모든 데이터를 초기화했습니다');
   });
@@ -2403,6 +2755,7 @@ function initShell() {
 
 window.Storex = store;
 window.addEventListener('DOMContentLoaded', () => {
+  if (window.Gap) window.Gap.init();
   initShell();
   window.Sim.init();
   window.Board.init();
@@ -4193,8 +4546,23 @@ const Sim = (() => {
     if (!opts.silent) toast('설계 조건과 고객 성함을 초기화했습니다');
   }
 
+  /* 부족액 계산기에서 넘어올 때 — 설계 조건만 패치하고 실측값 덮어쓰기는 해제 */
+  function setDesign(patch) {
+    const p = Object.assign({}, patch || {});
+    if ('age' in p) p.age = clamp(Math.round(num(p.age, S.age)), 0, 60);
+    if ('startAge' in p) p.startAge = clamp(Math.round(num(p.startAge, S.startAge)), 55, 80);
+    if ('monthly' in p) p.monthly = Math.max(0, Math.round(num(p.monthly, S.monthly)));
+    if ('sex' in p) p.sex = p.sex === 'f' ? 'f' : 'm';
+    Object.assign(S, p);
+    S.actualGmin = 0; S.actualAnnuity = 0; S.actualMonthly = 0;
+    applyToInputs();
+    compute();
+    store.set(KEYS.sim, S);
+    markSaved('부족액 계산기 조건 반영');
+  }
+
   return {
-    init, compute, reset, renderPrint,
+    init, compute, reset, renderPrint, setDesign,
     state: () => S,
     result: () => R,
     open: () => switchTab('sim')
@@ -4202,6 +4570,532 @@ const Sim = (() => {
 })();
 
 window.Sim = Sim;
+
+/* ================= _src/25.gap.js ================= */
+/* =========================================================
+   노후 부족액 계산기
+   - 희망 노후 월 생활비 − (국민연금 + 주택연금 + 기타 연금) = 매달 부족액
+   - 국민연금: 국민연금공단 공개 산식 간이 추정 / 직접 입력
+   - 주택연금: 한국주택금융공사 월지급금 일람표(2026.6.1) 기반 보간 추정 / 직접 입력
+   - 부족액 → 비과세 연금 월 납입액을 Engine으로 역산해 시뮬레이터 탭에 자동 세팅
+   ========================================================= */
+'use strict';
+
+const Gap = (() => {
+
+  const DEFAULTS = {
+    age: 45, sex: 'm', startAge: 65,
+    cost: 2500000,
+    npsMode: 'est', npsIncome: 3500000, npsYears: 30, npsDirect: 0,
+    houseOn: true, housePrice: 500000000, houseKind: 'gen', houseDirectOn: false, houseDirect: 0,
+    other: 0
+  };
+
+  /* 한국주택금융공사 「주택연금 월지급금 일람표」 2026.6.1 신청접수분부터 적용
+     일반주택 · 종신지급방식 · 정액형 · 부부 중 연소자 만 나이 기준 (원/월)
+     행: 55~90세(5세 단위) / 열: 주택 시세 1억~12억 */
+  const HF_AGES = [55, 60, 65, 70, 75, 80, 85, 90];
+  const HF_GEN = {
+    55: [156000, 312000, 468000, 624000, 780000, 936000, 1092000, 1248000, 1404000, 1560000, 1716000, 1872000],
+    60: [210000, 421000, 632000, 842000, 1053000, 1264000, 1475000, 1685000, 1896000, 2107000, 2318000, 2528000],
+    65: [252000, 505000, 758000, 1011000, 1264000, 1517000, 1770000, 2023000, 2276000, 2529000, 2782000, 3035000],
+    70: [307000, 615000, 923000, 1231000, 1539000, 1847000, 2155000, 2462000, 2770000, 3078000, 3386000, 3414000],
+    75: [381000, 762000, 1143000, 1525000, 1906000, 2287000, 2669000, 3050000, 3431000, 3666000, 3666000, 3666000],
+    80: [483000, 966000, 1449000, 1932000, 2416000, 2899000, 3382000, 3865000, 4060000, 4060000, 4060000, 4060000],
+    85: [635000, 1270000, 1905000, 2540000, 3176000, 3811000, 4446000, 4734000, 4734000, 4734000, 4734000, 4734000],
+    90: [882000, 1764000, 2647000, 3529000, 4412000, 5294000, 6072000, 6072000, 6072000, 6072000, 6072000, 6072000]
+  };
+  /* 우대형(기초연금 수급자 · 부부 합산 1주택 · 시가 2.5억 미만) 공개 구간: 1억·2억 */
+  const HF_PREF = {
+    55: [182000, 348000], 60: [248000, 473000], 65: [297000, 568000], 70: [363000, 694000],
+    75: [455000, 869000], 80: [590000, 1120000], 85: [791000, 1502000], 90: [1013000, 2027000]
+  };
+  const NPS_A = 3193511;     // 2026년 적용 A값 (2025.12~2026.11 지급사유 발생자)
+  const NPS_COEF = 1.29;     // 2026년 이후 가입 구간 비례상수(소득대체율 43%)
+  const NPS_MIN = 410000, NPS_MAX = 6590000;   // 2026.7~2027.6 기준소득월액 하한·상한
+
+  let S = Object.assign({}, DEFAULTS, store.get(KEYS.gap, {}));
+  let R = null;
+  normalize();
+
+  function normalize() {
+    S.age = clamp(Math.round(num(S.age, 45)), 0, 60);
+    S.sex = S.sex === 'f' ? 'f' : 'm';
+    S.startAge = clamp(Math.round(num(S.startAge, 65)), 55, 80);
+    S.cost = clamp(Math.round(num(S.cost, 2500000)), 0, 50000000);
+    S.npsMode = S.npsMode === 'direct' ? 'direct' : 'est';
+    S.npsIncome = clamp(Math.round(num(S.npsIncome, 3500000)), 0, 100000000);
+    S.npsYears = clamp(Math.round(num(S.npsYears, 30)), 0, 45);
+    S.npsDirect = Math.max(0, Math.round(num(S.npsDirect, 0)));
+    S.houseOn = S.houseOn !== false;
+    S.housePrice = Math.max(0, Math.round(num(S.housePrice, 500000000)));
+    S.houseKind = S.houseKind === 'pref' ? 'pref' : 'gen';
+    S.houseDirectOn = !!S.houseDirectOn;
+    S.houseDirect = Math.max(0, Math.round(num(S.houseDirect, 0)));
+    S.other = Math.max(0, Math.round(num(S.other, 0)));
+  }
+
+  /* ---------------- 계산 ---------------- */
+  function npsEstimate(income, years) {
+    const B = clamp(Math.round(income), NPS_MIN, NPS_MAX);
+    const months = Math.max(0, Math.round(years * 12));
+    if (B <= 0 || months < 120) return { monthly: 0, eligible: false, months, clamped: false };
+    const n = Math.max(0, months - 240);
+    const rate = months <= 240 ? 0.5 + (months - 120) * (5 / 12) / 100 : 1.0;
+    let m = NPS_COEF * (NPS_A + B) * (1 + 0.05 * n / 12) * rate / 12;
+    const raw = m;
+    m = Math.min(m, B);                            // 월 연금액은 가입기간 평균소득(B) 초과 불가
+    return { monthly: Math.round(m), eligible: true, months, capped: raw > B, clamped: income < NPS_MIN || income > NPS_MAX };
+  }
+
+  function hfRow(tbl, age) {
+    const a = clamp(Math.round(age), 55, 90);
+    const hi = HF_AGES.findIndex(x => x >= a);
+    if (hi <= 0) return tbl[HF_AGES[0]].slice();
+    const a0 = HF_AGES[hi - 1], a1 = HF_AGES[hi];
+    const w = (a - a0) / (a1 - a0);
+    return tbl[a0].map((v, i) => v + (tbl[a1][i] - v) * w);
+  }
+  function hfGen(age, price) {
+    const p = clamp(price, 100000000, 1200000000) / 100000000;   // 1~12억
+    const row = hfRow(HF_GEN, age);
+    const i = clamp(Math.floor(p), 1, 12) - 1;
+    const frac = p - (i + 1);
+    const v0 = row[i], v1 = i + 1 < 12 ? row[i + 1] : v0;
+    return Math.round((v0 + (v1 - v0) * frac) / 1000) * 1000;
+  }
+  function hfPref(age, price) {
+    const p = clamp(price, 100000000, 200000000) / 100000000;    // 1~2억
+    const row = hfRow(HF_PREF, age);
+    return Math.round((row[0] + (row[1] - row[0]) * (p - 1)) / 1000) * 1000;
+  }
+
+  function compute() {
+    const cost = S.cost;
+    const npsRes = S.npsMode === 'direct' ? null : npsEstimate(S.npsIncome, S.npsYears);
+    const nps = S.npsMode === 'direct' ? S.npsDirect : npsRes.monthly;
+
+    let house = 0, houseKindUsed = 'none';
+    const tableEst = S.houseOn ? (S.houseKind === 'pref' && S.housePrice <= 200000000 ? hfPref(S.startAge, S.housePrice) : hfGen(S.startAge, S.housePrice)) : 0;
+    if (S.houseOn) {
+      if (S.houseDirectOn && S.houseDirect > 0) { house = S.houseDirect; houseKindUsed = 'direct'; }
+      else { house = tableEst; houseKindUsed = S.houseKind === 'pref' && S.housePrice <= 200000000 ? 'pref' : 'gen'; }
+    }
+    const other = Math.max(0, S.other);
+    const total = nps + house + other;
+    const shortfall = Math.max(0, cost - total);
+    const surplus = Math.max(0, total - cost);
+    R = { cost, nps, house, other, total, shortfall, surplus, npsRes, houseKindUsed, tableEst };
+    render();
+  }
+
+  /* 부족액을 메우는 최소 월 납입액 (10,000원 단위, 시뮬레이터 조건 그대로) */
+  function linkPlan(shortfall) {
+    const sim = (window.Sim && Sim.state) ? Sim.state() : { term: 10 };
+    const age = clamp(S.age, 0, 60);
+    const startAge = clamp(S.startAge, 55, 80);
+    const base = Object.assign({}, sim, {
+      age, sex: S.sex, startAge,
+      actualGmin: 0, actualAnnuity: 0, actualMonthly: 0
+    });
+    const payoutOf = m => Engine.run(Object.assign({}, base, { monthly: m }), { light: true });
+    const MAX = 1500000;
+    const maxRun = payoutOf(MAX);
+    let capped = false, monthly;
+    if (maxRun.monthlyPayout < shortfall) {
+      capped = true; monthly = MAX;
+    } else {
+      let lo = 10, hi = 150;                 // 10,000원 단위 (10만 ~ 150만)
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (payoutOf(mid * 10000).monthlyPayout >= shortfall) hi = mid; else lo = mid + 1;
+      }
+      monthly = lo * 10000;
+    }
+    const run = payoutOf(monthly);
+    return {
+      monthly, capped,
+      achieved: run.monthlyPayout,
+      startAgeEff: run.startAgeEff,
+      adjusted: !!run.adjusted || run.startAgeEff !== startAge,
+      term: clamp(Math.round(num(sim.term, 10)), 1, 30)
+    };
+  }
+
+  /* ---------------- 표시 ---------------- */
+  const fmtWon = w => NUM.format(Math.round(w || 0)) + '원';
+  function setText(id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; }
+  function setHTML(id, html) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
+
+  function render() {
+    if (!R) return;
+    const r = R;
+    const cost = r.cost;
+    const pct = v => cost > 0 ? `${(v / cost * 100).toFixed(1)}%` : '—';
+    const ok = r.shortfall <= 0;
+
+    /* 입력 패널 쪽 출력 */
+    setText('gapNpsIncomeOut', wonShort(S.npsIncome));
+    setText('gapHousePriceOut', wonShort(S.housePrice));
+    setText('gapNpsYearsOut', `${S.npsYears}년`);
+    setText('gapStartOut', `${S.startAge}세`);
+    setText('gapStartLabel', `${S.startAge}세`);
+    setText('gapNpsOut', S.npsMode === 'direct' ? wonShort(S.npsDirect) : wonShort(r.nps));
+    setText('gapHouseOut', S.houseOn ? wonShort(r.house) : '0원');
+    const chip = $('#gapCostChip');
+    if (chip) chip.textContent = `월 ${wonShort(cost)}`;
+
+    /* 국민연금 힌트 */
+    const npsHint = $('#gapNpsHint');
+    if (npsHint) {
+      if (S.npsMode === 'direct') {
+        npsHint.textContent = '직접 입력한 국민연금 월액을 그대로 사용합니다.';
+      } else if (r.npsRes && !r.npsRes.eligible) {
+        npsHint.textContent = '가입기간 10년(120개월) 미만 — 노령연금 대상이 아니어서 0원으로 계산했습니다(반환일시금).';
+      } else {
+        const parts = [`2026년 A값 ${NUM.format(NPS_A)}원 · 1.29 기준 간이 추정`];
+        const n = Math.max(0, r.npsRes.months - 240);
+        if (n > 0) parts.push(`20년 초과 ${n}개월 가산`);
+        if (r.npsRes.capped) parts.push('가입기간 평균소득 상한 적용');
+        if (r.npsRes.clamped) parts.push(`기준소득월액 ${NUM.format(NPS_MIN)}~${NUM.format(NPS_MAX)}원 범위로 보정`);
+        npsHint.textContent = parts.join(' · ');
+      }
+    }
+
+    /* 주택연금 힌트 */
+    const houseHint = $('#gapHouseHint');
+    if (houseHint) {
+      if (!S.houseOn) {
+        houseHint.textContent = '무주택·미희망 — 0원으로 계산합니다.';
+      } else if (S.houseDirectOn && S.houseDirect > 0) {
+        houseHint.textContent = `직접 입력값 사용 중 (일람표 추정 ${wonShort(r.tableEst)})`;
+      } else if (S.housePrice > 1200000000) {
+        houseHint.textContent = '시세 12억 원 초과분은 12억 원으로 계산합니다(월지급금 산정 상한).';
+      } else if (S.housePrice < 100000000) {
+        houseHint.textContent = '시세 1억 원 미만은 1억 원 기준으로 계산합니다.';
+      } else if (S.houseKind === 'pref' && S.housePrice > 200000000) {
+        houseHint.textContent = '우대형 일람표는 1·2억만 공개 — 2억 초과 구간은 일반형 표로 계산합니다.';
+      } else {
+        houseHint.textContent = `HF 월지급금 일람표(2026.6.1) · ${S.startAge}세 · ${wonShort(S.housePrice)} · ${r.houseKindUsed === 'pref' ? '우대형' : '일반주택 정액형'}`;
+      }
+    }
+
+    /* 큰 숫자 히어로 */
+    const hero = $('#gapHero');
+    if (hero) hero.classList.toggle('is-ok', ok);
+    setText('gapHeroKicker', ok ? '매달 여유 금액' : '매달 부족한 금액');
+    setText('gapShortNum', NUM.format(Math.round(ok ? r.surplus : r.shortfall)));
+    if (ok) {
+      setHTML('gapHeroSub', `현재 계획상 충분해요 — 희망 생활비 <b>${fmtWon(cost)}</b>을 국민연금·주택연금·기타 연금 <b>${fmtWon(r.total)}</b>으로 채우고 매달 <b>${fmtWon(r.surplus)}</b>이 남습니다.`);
+    } else {
+      setHTML('gapHeroSub', `희망 생활비 <b>${fmtWon(cost)}</b> 중 국민연금·주택연금·기타 연금 합계는 <b>${fmtWon(r.total)}</b>. 매달 <b>${fmtWon(r.shortfall)}</b>이 모자랍니다.`);
+    }
+    const facts = [
+      `희망 생활비 ${wonShort(cost)}`,
+      `연금 합계 ${wonShort(r.total)}`,
+      `충족률 ${cost > 0 ? Math.round(r.total / cost * 100) : 0}%`
+    ];
+    setHTML('gapHeroFacts', facts.map(t => `<span class="gap-fact">${t}</span>`).join(''));
+
+    /* 구성 막대 */
+    const base = Math.max(cost, r.total, 1);
+    const w = v => `${(v / base * 100).toFixed(2)}%`;
+    const seg = (id, v) => { const el = document.getElementById(id); if (el) el.style.width = w(v); };
+    seg('gapSegNps', r.nps); seg('gapSegHouse', r.house); seg('gapSegOther', r.other); seg('gapSegShort', r.shortfall);
+    setText('gapLgNps', wonShort(r.nps)); setText('gapLgNpsP', pct(r.nps));
+    setText('gapLgHouse', wonShort(r.house)); setText('gapLgHouseP', pct(r.house));
+    setText('gapLgOther', wonShort(r.other)); setText('gapLgOtherP', pct(r.other));
+    setText('gapLgShort', wonShort(r.shortfall)); setText('gapLgShortP', pct(r.shortfall));
+
+    /* 월 현금 흐름 표 */
+    setText('gtCost', fmtWon(cost)); setText('gtCostP', cost > 0 ? '100%' : '—');
+    setText('gtNps', fmtWon(r.nps)); setText('gtNpsP', pct(r.nps));
+    setText('gtHouse', fmtWon(r.house)); setText('gtHouseP', pct(r.house));
+    setText('gtOther', fmtWon(r.other)); setText('gtOtherP', pct(r.other));
+    setText('gtTotal', fmtWon(r.total)); setText('gtTotalP', pct(r.total));
+    setText('gtShort', ok ? (r.surplus > 0 ? `-${fmtWon(r.surplus)} (여유)` : '0원') : fmtWon(r.shortfall));
+    setText('gtShortP', ok ? '—' : pct(r.shortfall));
+
+    /* 판정 배지 */
+    const badge = $('#gapVerdictBadge');
+    if (badge) {
+      badge.textContent = ok ? '충분해요' : '부족';
+      badge.className = 'mini-badge ' + (ok ? 'em' : 'warn');
+    }
+    const totalBadge = $('#gapTotalBadge');
+    if (totalBadge) totalBadge.textContent = cost > 0 ? `충족 ${Math.round(r.total / cost * 100)}%` : '—';
+
+    /* 1클릭 연결 CTA */
+    const cta = $('#btnGapToSim'), okCard = $('#gapOkCard'), ctaNote = $('#gapCtaNote');
+    if (ok) {
+      if (cta) cta.hidden = true;
+      if (ctaNote) ctaNote.hidden = true;
+      if (okCard) okCard.hidden = false;
+      setText('gapSurplus', fmtWon(r.surplus));
+      setText('gapCtaSub', '현재 계획상 충분해요. 부족액이 없어 추가 납입이 필요하지 않습니다.');
+    } else {
+      const plan = linkPlan(r.shortfall);
+      if (cta) cta.hidden = false;
+      if (ctaNote) ctaNote.hidden = false;
+      if (okCard) okCard.hidden = true;
+      setText('gapCtaSub', '부족액을 비과세 연금 월 수령액으로 받으려면 필요한 월 납입액입니다.');
+      setText('btnGapToSimLabel', plan.capped
+        ? `월 ${NUM.format(plan.monthly)}원(비과세 한도)으로 세팅해 시뮬레이터로 이동`
+        : `비과세 연금 월 ${NUM.format(plan.monthly)}원으로 메우기 — 시뮬레이터로 이동`);
+      if (ctaNote) ctaNote.innerHTML = plan.capped
+        ? `현재 나이 ${S.age}세 · ${S.startAge}세 개시 · ${plan.term}년납 기준으로 월 150만 원(비과세 한도)까지 넣어도 예상 연금은 <b>${fmtWon(plan.achieved)}</b> — 부족액보다 <b>${fmtWon(r.shortfall - plan.achieved)}</b> 모자랍니다. 납입기간을 늘리거나 개시 나이를 조정해 보세요.`
+        : `현재 나이 ${S.age}세 · ${plan.startAgeEff}세 개시 · ${plan.term}년납 기준, 월 <b>${fmtWon(plan.monthly)}</b> 납입 시 예상 월 연금 <b>${fmtWon(plan.achieved)}</b>${plan.adjusted ? ' (시뮬레이터 최소 거치조건으로 개시 나이 보정)' : ''}. 누르면 시뮬레이터의 나이·개시나이·월 납입액이 자동으로 세팅됩니다.`;
+    }
+  }
+
+  /* ---------------- 1클릭 연결 ---------------- */
+  function goSim() {
+    if (!R || R.shortfall <= 0) return;
+    const plan = linkPlan(R.shortfall);
+    if (!window.Sim || !Sim.setDesign) return;
+    Sim.setDesign({ age: clamp(S.age, 0, 60), sex: S.sex, startAge: clamp(S.startAge, 55, 80), monthly: plan.monthly });
+    switchTab('sim');
+    if (plan.capped) toast('비과세 한도 월 150만 원으로 세팅했습니다 — 여전히 일부 부족합니다', 'err');
+    else toast(`시뮬레이터에 ${S.age}세 · 월 ${NUM.format(plan.monthly)}원으로 세팅했습니다`);
+  }
+
+  /* ---------------- 입력 바인딩 ---------------- */
+  function setRange(el, v) {
+    if (!el) return;
+    const min = num(el.min, 0), max = num(el.max, 100);
+    el.value = clamp(v, min, max);
+    paintRange(el);
+  }
+  function paintRange(el) {
+    if (!el) return;
+    const min = num(el.min, 0), max = num(el.max, 100), v = num(el.value, 0);
+    el.style.setProperty('--pct', `${((v - min) / (max - min)) * 100}%`);
+  }
+  function setMoneyInput(el, v) { if (el) el.value = v ? NUM.format(Math.round(v)) : ''; }
+
+  function syncCostChips() {
+    $$('#gapCostChips button').forEach(b => b.classList.toggle('is-on', num(b.dataset.val) === S.cost));
+  }
+  function syncStartUi() {
+    setText('gapStartOut', `${S.startAge}세`);
+    setRange($('#gapStart'), S.startAge);
+    highlight(S.startAge, '#gapStartSeg button');
+  }
+  function syncHousePriceChips() {
+    $$('#gapHousePriceChips button').forEach(b => b.classList.toggle('is-on', num(b.dataset.val) === S.housePrice));
+  }
+
+  function bindMoney(el, apply, maxDigits) {
+    if (!el) return;
+    el.addEventListener('input', () => {
+      const digits = el.value.replace(/[^0-9]/g, '').slice(0, maxDigits || 12);
+      const v = digits ? Number(digits) : 0;
+      apply(v);
+      const caretEnd = document.activeElement === el;
+      el.value = digits ? NUM.format(v) : '';
+      if (caretEnd) { try { const len = el.value.length; el.setSelectionRange(len, len); } catch (e) {} }
+      compute();
+    });
+    el.addEventListener('blur', () => { applyToInputs(); compute(); });
+  }
+
+  function bind() {
+    const ageEl = $('#gapAge');
+    ageEl.addEventListener('input', () => {
+      S.age = clamp(Math.round(num(ageEl.value, 0)), 0, 60);
+      compute();
+    });
+    ageEl.addEventListener('blur', () => { applyToInputs(); compute(); });
+
+    $('#gapSex').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      S.sex = b.dataset.val === 'f' ? 'f' : 'm';
+      highlight(S.sex, '#gapSex button');
+      compute();
+    });
+
+    $('#gapStartSeg').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      S.startAge = clamp(Math.round(num(b.dataset.val, 65)), 55, 80);
+      syncStartUi(); compute();
+    });
+    $('#gapStart').addEventListener('input', (e) => {
+      S.startAge = clamp(Math.round(num(e.target.value, 65)), 55, 80);
+      syncStartUi(); compute();
+    });
+
+    const costEl = $('#gapCost');
+    costEl.addEventListener('input', () => {
+      const digits = costEl.value.replace(/[^0-9]/g, '').slice(0, 10);
+      const v = digits ? Math.min(Number(digits), 50000000) : 0;
+      S.cost = v;
+      costEl.value = digits ? NUM.format(v) : '';
+      setRange($('#gapCostRange'), v);
+      syncCostChips(); compute();
+    });
+    costEl.addEventListener('blur', () => { applyToInputs(); compute(); });
+    $('#gapCostRange').addEventListener('input', (e) => {
+      S.cost = Math.round(num(e.target.value, 2500000));
+      setMoneyInput(costEl, S.cost);
+      paintRange(e.target);
+      syncCostChips(); compute();
+    });
+    $('#gapCostChips').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      S.cost = num(b.dataset.val, 2500000);
+      applyToInputs(); compute();
+    });
+    $$('[data-gap-preset]').forEach(p => p.addEventListener('click', () => {
+      S.cost = num(p.dataset.gapPreset, 2500000);
+      applyToInputs(); compute();
+      toast(`${p.textContent.trim()} 생활비로 설정했습니다`);
+    }));
+
+    $('#gapNpsMode').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      S.npsMode = b.dataset.val === 'direct' ? 'direct' : 'est';
+      applyToInputs(); compute();
+    });
+    const incEl = $('#gapNpsIncome');
+    incEl.addEventListener('input', () => {
+      const digits = incEl.value.replace(/[^0-9]/g, '').slice(0, 9);
+      const v = digits ? Number(digits) : 0;
+      S.npsIncome = v;
+      incEl.value = digits ? NUM.format(v) : '';
+      setRange($('#gapNpsIncomeRange'), v);
+      compute();
+    });
+    incEl.addEventListener('blur', () => { applyToInputs(); compute(); });
+    $('#gapNpsIncomeRange').addEventListener('input', (e) => {
+      S.npsIncome = Math.round(num(e.target.value, 3500000) / 10000) * 10000;
+      setMoneyInput(incEl, S.npsIncome);
+      paintRange(e.target);
+      compute();
+    });
+    $('#gapNpsYears').addEventListener('input', (e) => {
+      S.npsYears = clamp(Math.round(num(e.target.value, 30)), 0, 45);
+      setText('gapNpsYearsOut', `${S.npsYears}년`);
+      $$('#gapNpsYearsChips button').forEach(b => b.classList.toggle('is-on', num(b.dataset.val) === S.npsYears));
+      compute();
+    });
+    $('#gapNpsYearsChips').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      S.npsYears = num(b.dataset.val, 30);
+      setRange($('#gapNpsYears'), S.npsYears);
+      setText('gapNpsYearsOut', `${S.npsYears}년`);
+      $$('#gapNpsYearsChips button').forEach(x => x.classList.toggle('is-on', x === b));
+      compute();
+    });
+    bindMoney($('#gapNpsDirect'), v => { S.npsDirect = v; }, 9);
+
+    $('#gapHouseOn').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      S.houseOn = b.dataset.val !== 'off';
+      applyToInputs(); compute();
+    });
+    const hpEl = $('#gapHousePrice');
+    hpEl.addEventListener('input', () => {
+      const digits = hpEl.value.replace(/[^0-9]/g, '').slice(0, 13);
+      const v = digits ? Number(digits) : 0;
+      S.housePrice = v;
+      hpEl.value = digits ? NUM.format(v) : '';
+      setRange($('#gapHousePriceRange'), v);
+      syncHousePriceChips(); compute();
+    });
+    hpEl.addEventListener('blur', () => { applyToInputs(); compute(); });
+    $('#gapHousePriceRange').addEventListener('input', (e) => {
+      S.housePrice = Math.round(num(e.target.value, 500000000) / 10000000) * 10000000;
+      setMoneyInput(hpEl, S.housePrice);
+      paintRange(e.target);
+      syncHousePriceChips(); compute();
+    });
+    $('#gapHousePriceChips').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      S.housePrice = num(b.dataset.val, 500000000);
+      applyToInputs(); compute();
+    });
+    $('#gapHouseKind').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      S.houseKind = b.dataset.val === 'pref' ? 'pref' : 'gen';
+      highlight(S.houseKind, '#gapHouseKind button');
+      compute();
+    });
+    $('#gapHouseDirectOn').addEventListener('change', (e) => {
+      S.houseDirectOn = e.target.checked;
+      $('#gapHouseDirectBox').hidden = !S.houseDirectOn;
+      compute();
+    });
+    bindMoney($('#gapHouseDirect'), v => { S.houseDirect = v; }, 9);
+    bindMoney($('#gapOther'), v => { S.other = v; }, 9);
+
+    $('#btnResetGap').addEventListener('click', () => reset());
+    $('#btnGapToSim').addEventListener('click', goSim);
+  }
+
+  function applyToInputs() {
+    const ageEl = $('#gapAge'); if (ageEl) ageEl.value = S.age;
+    highlight(S.sex, '#gapSex button');
+    syncStartUi();
+    setMoneyInput($('#gapCost'), S.cost);
+    setRange($('#gapCostRange'), S.cost);
+    syncCostChips();
+    highlight(S.npsMode, '#gapNpsMode button');
+    $('#gapNpsEstBox').hidden = S.npsMode === 'direct';
+    $('#gapNpsDirectBox').hidden = S.npsMode !== 'direct';
+    setMoneyInput($('#gapNpsIncome'), S.npsIncome);
+    setRange($('#gapNpsIncomeRange'), S.npsIncome);
+    setRange($('#gapNpsYears'), S.npsYears);
+    $$('#gapNpsYearsChips button').forEach(b => b.classList.toggle('is-on', num(b.dataset.val) === S.npsYears));
+    setMoneyInput($('#gapNpsDirect'), S.npsDirect);
+    highlight(S.houseOn ? 'on' : 'off', '#gapHouseOn button');
+    $('#gapHouseBox').hidden = !S.houseOn;
+    setMoneyInput($('#gapHousePrice'), S.housePrice);
+    setRange($('#gapHousePriceRange'), S.housePrice);
+    syncHousePriceChips();
+    highlight(S.houseKind, '#gapHouseKind button');
+    $('#gapHouseDirectOn').checked = S.houseDirectOn;
+    $('#gapHouseDirectBox').hidden = !S.houseDirectOn;
+    setMoneyInput($('#gapHouseDirect'), S.houseDirect);
+    setMoneyInput($('#gapOther'), S.other);
+  }
+
+  let saveT = null;
+  function saveDebounced() {
+    clearTimeout(saveT);
+    saveT = setTimeout(() => {
+      store.set(KEYS.gap, S);
+      markSaved();
+    }, 260);
+  }
+
+  function init() {
+    bind();
+    applyToInputs();
+    compute();
+    ['#gapAge', '#gapCost', '#gapCostRange', '#gapNpsIncome', '#gapNpsIncomeRange', '#gapNpsYears',
+     '#gapNpsYearsChips', '#gapNpsMode', '#gapNpsDirect', '#gapHouseOn', '#gapHousePrice', '#gapHousePriceRange',
+     '#gapHousePriceChips', '#gapHouseKind', '#gapHouseDirectOn', '#gapHouseDirect', '#gapOther',
+     '#gapSex', '#gapStart', '#gapStartSeg', '#gapCostChips'].forEach(sel => {
+      const el = $(sel);
+      if (el) el.addEventListener('input', saveDebounced);
+      if (el) el.addEventListener('click', saveDebounced);
+    });
+    $$('[data-gap-preset]').forEach(p => p.addEventListener('click', saveDebounced));
+  }
+
+  function reset(opts = {}) {
+    S = Object.assign({}, DEFAULTS);
+    normalize();
+    store.set(KEYS.gap, S);
+    applyToInputs();
+    compute();
+    if (!opts.silent) toast('노후 조건을 초기화했습니다');
+  }
+
+  return { init, render: compute, reset, state: () => S, result: () => R };
+})();
+
+window.Gap = Gap;
 
 /* ================= _src/30.board.js ================= */
 /* =========================================================
